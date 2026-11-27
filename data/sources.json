@@ -330,6 +330,20 @@
    "publisher": "내 손안에 서울",
    "title": "서울시 청년월세지원 신청 방법·서류",
    "url": "https://mediahub.seoul.go.kr/archives/2014747"
+  },
+  {
+   "id": "insight-rent-2608",
+   "tier": 2,
+   "publisher": "인사이트 (한국부동산원 인용)",
+   "title": "서울 아파트 평균 전셋값 6억3663만원, 평균 월세 164만원 (2026년 8월)",
+   "url": "https://www.insight.co.kr/news/575564"
+  },
+  {
+   "id": "kbmaeil-rent-2609",
+   "tier": 2,
+   "publisher": "경북매일 (한국부동산원 인용)",
+   "title": "서울 아파트 평균 월세 166만1천원 (2026년 9월)",
+   "url": "https://kbmaeil.com/article/20261020500003"
   }
  ]
 }

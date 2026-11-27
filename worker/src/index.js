@@ -1,9 +1,10 @@
 // 집길 실거래가 서버 (Cloudflare Worker)
 // 국토교통부 아파트 매매 실거래가 API를 불러와 평형(59·84㎡) × 연식(10년 이내·10~20년·20년 초과)별 평균을 계산해요.
-// 사용: GET /stats?lawd=11440&months=6
+// 사용: GET /stats?lawd=11440&months=6 (매매)  ·  GET /rent?lawd=11440&months=3 (전월세)
 // 비밀값: DATA_GO_KR_KEY (공공데이터포털 일반 인증키, Decoding 키)
 
 const ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade';
+const RENT_ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent';
 
 export default {
   async fetch(request, env, ctx) {
@@ -14,7 +15,8 @@ export default {
       'Content-Type': 'application/json; charset=utf-8',
     };
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
-    if (url.pathname !== '/stats') return json({ error: 'not_found' }, 404, cors);
+    const kind = url.pathname === '/stats' ? 'sale' : url.pathname === '/rent' ? 'rent' : null;
+    if (!kind) return json({ error: 'not_found' }, 404, cors);
 
     const lawd = url.searchParams.get('lawd') || '';
     const months = Math.min(12, Math.max(1, parseInt(url.searchParams.get('months') || '6', 10)));
@@ -23,15 +25,17 @@ export default {
 
     // 12시간 캐시: 같은 지역은 하루 두 번만 공공데이터포털을 불러요
     const cache = caches.default;
-    const cacheKey = new Request(`https://cache.jipgil/stats?lawd=${lawd}&months=${months}`);
+    const cacheKey = new Request(`https://cache.jipgil/${kind}?lawd=${lawd}&months=${months}`);
     const hit = await cache.match(cacheKey);
     if (hit) return new Response(hit.body, { headers: { ...cors, 'X-Cache': 'HIT' } });
 
     try {
       const ymds = recentMonths(months);
-      const lists = await Promise.all(ymds.map((ymd) => fetchMonth(env.DATA_GO_KR_KEY, lawd, ymd)));
+      const meta = { lawd, months, from: ymds[ymds.length - 1], to: ymds[0] };
+      const ep = kind === 'sale' ? ENDPOINT : RENT_ENDPOINT, parse = kind === 'sale' ? parseItems : parseRentItems;
+      const lists = await Promise.all(ymds.map((ymd) => fetchMonth(env.DATA_GO_KR_KEY, lawd, ymd, ep, parse)));
       const trades = lists.flat();
-      const body = summarize(trades, { lawd, months, from: ymds[ymds.length - 1], to: ymds[0] });
+      const body = kind === 'sale' ? summarize(trades, meta) : summarizeRent(trades, meta);
       const res = json(body, 200, { ...cors, 'Cache-Control': 'public, max-age=43200' });
       ctx.waitUntil(cache.put(cacheKey, res.clone()));
       return res;
@@ -56,16 +60,16 @@ export function recentMonths(n, now = new Date()) {
   return out;
 }
 
-async function fetchMonth(key, lawd, ymd) {
+async function fetchMonth(key, lawd, ymd, ep = ENDPOINT, parse = parseItems) {
   const all = [];
   for (let page = 1; page <= 10; page++) {
     const q = new URLSearchParams({ serviceKey: key, LAWD_CD: lawd, DEAL_YMD: ymd, numOfRows: '1000', pageNo: String(page) });
-    const r = await fetch(`${ENDPOINT}?${q}`);
+    const r = await fetch(`${ep}?${q}`);
     if (!r.ok) throw new Error(`공공데이터포털 응답 ${r.status}`);
     const xml = await r.text();
     const code = tag(xml, 'resultCode');
     if (code && code !== '00' && code !== '000') throw new Error(`공공데이터포털 오류 ${code} ${tag(xml, 'resultMsg') || ''}`);
-    const items = parseItems(xml);
+    const items = parse(xml);
     all.push(...items);
     const total = parseInt(tag(xml, 'totalCount') || '0', 10);
     if (all.length >= total || items.length === 0) break;
@@ -133,4 +137,43 @@ export function summarize(trades, meta) {
     .sort((x, y) => y.avg - x.avg).slice(0, 5);
   return { ...meta, count: trades.length, grid, top, updated: new Date().toISOString(),
     source: '국토교통부 아파트 매매 실거래가 (공공데이터포털)' };
+}
+
+// 전월세 <item> → 계약 목록 (보증금·월세 단위: 만원, 월세 0이면 전세)
+export function parseRentItems(xml) {
+  const out = [];
+  const re = /<item>([\s\S]*?)<\/item>/g;
+  let m;
+  while ((m = re.exec(xml))) {
+    const it = m[1];
+    const deposit = parseInt(tag(it, 'deposit').replace(/[,\s]/g, ''), 10);
+    const rent = parseInt((tag(it, 'monthlyRent') || '0').replace(/[,\s]/g, ''), 10) || 0;
+    const area = parseFloat(tag(it, 'excluUseAr'));
+    if (!area || (!deposit && !rent)) continue;
+    out.push({ name: tag(it, 'aptNm'), dong: tag(it, 'umdNm'), deposit: deposit || 0, rent, area,
+      built: parseInt(tag(it, 'buildYear'), 10), year: parseInt(tag(it, 'dealYear'), 10), renew: tag(it, 'contractType') === '갱신' });
+  }
+  return out;
+}
+
+export function summarizeRent(list, meta) {
+  const j = {}, w = {};
+  const add = (G, a, g, t) => {
+    G[a] = G[a] || {};
+    const c = (G[a][g] = G[a][g] || { dep: 0, rent: 0, n: 0 });
+    c.dep += t.deposit; c.rent += t.rent; c.n++;
+  };
+  let nj = 0, nw = 0;
+  for (const t of list) {
+    const G = t.rent > 0 ? w : j;
+    if (t.rent > 0) nw++; else nj++;
+    const a = areaKey(t.area), g = ageKey(t);
+    for (const ak of [a, 'all']) {
+      if (!ak) continue;
+      for (const gk of [g, 'any']) if (gk) add(G, ak, gk, t);
+    }
+  }
+  const fin = (G) => { for (const a in G) for (const g in G[a]) { const c = G[a][g]; G[a][g] = { dep: Math.round(c.dep / c.n), rent: Math.round(c.rent / c.n), n: c.n }; } return G; };
+  return { ...meta, count: list.length, jeonseCount: nj, monthlyCount: nw, monthlyShare: list.length ? Math.round(nw / list.length * 1000) / 10 : null,
+    jeonse: fin(j), monthly: fin(w), updated: new Date().toISOString(), source: '국토교통부 아파트 전월세 실거래가 (공공데이터포털)' };
 }

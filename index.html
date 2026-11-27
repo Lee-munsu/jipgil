@@ -220,6 +220,16 @@ body.has-dock .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
 .mrange{background:var(--peach);border-radius:18px;padding:14px 16px}.mrange span{display:block;font-size:13px;color:var(--mute);font-weight:700}.mrange b{display:block;font-size:clamp(26px,6.4vw,36px);font-weight:800;color:var(--coralink);line-height:1.25}.mrange small{display:block;font-size:13px;color:var(--mute)}
 .mbar{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:14px 0 6px}.mbar .band{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--coral);opacity:.85;transition:left .5s var(--ease),width .5s var(--ease)}.mbar .me{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink,#2b2b2b);transition:left .5s var(--ease)}
 .mhave{margin:6px 0 4px;font-size:14px;padding:10px 12px;border-radius:12px}.mhave.ok{background:#e3f4e6}.mhave.mid{background:var(--butter)}.mhave.bad{background:#ffe3dc}
+.naver .nv-h{display:flex;gap:12px;align-items:center}.nv-logo{flex:none;width:40px;height:40px;border-radius:12px;background:#03c75a;color:#fff;display:grid;place-items:center;font:800 20px/1 "Gothic A1",sans-serif}
+.nv-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}.nv-btns .btn{flex:1 1 140px;text-align:center;text-decoration:none}.nv-btns .btn.pri{background:#03c75a;border-color:#03c75a;color:#fff}.nv-tips{margin:6px 0 0}
+.sits.inv .sit{background:linear-gradient(160deg,#fff,#fff3e8)}
+.field select{width:100%;min-height:48px;border:0;border-radius:14px;padding:0 12px;background:var(--soft);font-size:16px;color:var(--ink)}
+.lcf.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.lcf.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lcf.two .field label{font-size:12px}}
+.vc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:20px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh);border-left:6px solid var(--line)}.vc b{font-size:16px}.vc p{margin:4px 0 0;font-size:14px;line-height:1.6}.vdot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--line)}
+.vc.ok{border-left-color:#3aa76d}.vc.ok .vdot{background:#3aa76d}.vc.mid{border-left-color:#f0b429}.vc.mid .vdot{background:#f0b429}.vc.bad{border-left-color:#e5533d}.vc.bad .vdot{background:#e5533d}
+.stl{list-style:none;margin:0;padding:0}.stl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.stl li:last-child{border:0}.stl .sn{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--mute);display:grid;place-items:center;font:400 14px "Jua",sans-serif}.stl li.past{opacity:.55}.stl li.now .sn{background:var(--coral);color:#fff}.stl li.now{background:var(--peach);border-radius:12px;padding:10px;border:0}.stl p{margin:4px 0 0;font-size:14px}
+.scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scn div{background:var(--soft);border-radius:14px;padding:10px 12px}.scn span{display:block;font-size:12px;color:var(--mute);font-weight:700}.scn b{font-size:18px;font-weight:800;color:#1f7a4a}.scn .neg b{color:#b3261e}
+.mlist li.tot{border-bottom:2px solid var(--line)}
 .mh{margin:16px 0 8px;font-size:15px}
 .mleg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:0 0 4px}.mleg i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-right:5px;vertical-align:middle}.mleg .l1{background:var(--coral)}.mleg .l2{width:3px;height:12px;background:var(--ink)}
 .mopt{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.mopt.off{opacity:.55}.mo-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mo-h b{font-size:15px}
@@ -280,7 +290,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const won=v=>{if(v==null)return '?';if(v>=10000){const e=Math.floor(v/10000),r=v%10000;return e+'억'+(r?' '+r.toLocaleString()+'만':'')+'원'}return v.toLocaleString()+'만원'};
-const CAT={buy:'집 구입',jeonse:'전세',monthly:'월세',save:'저축·청약'};
+const CAT={buy:'집 구입',jeonse:'전세',monthly:'월세',save:'저축·청약',redev:'재개발·재건축 투자',auction:'경매 투자'};
 const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 let D=null,termRe=null,U=null,R=null;
@@ -326,6 +336,8 @@ const IC={
  buy:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
  jeonse:'<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/>',
  marry:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ redev:'<path d="M3 21h18M5 21V10l4-3 4 3v11M13 21V6l3-2 3 2v15"/><path d="M8 13h2M8 17h2M15 9h2M15 13h2M15 17h2"/>',
+ auction:'<path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',
  baby:'<circle cx="12" cy="9" r="5"/><path d="M10 9h.01M14 9h.01M10.5 11.2a2 2 0 0 0 3 0M7 20c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
 const HOUSE='<svg class="house" viewBox="0 0 240 220" aria-hidden="true"><ellipse cx="120" cy="204" rx="96" ry="10" fill="var(--line)"/><circle cx="190" cy="46" r="22" fill="#ffc861"/><rect x="48" y="96" width="144" height="104" rx="18" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><path d="M30 104 120 30l90 74" fill="none" stroke="#ff7a59" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="146" y="40" width="20" height="36" rx="5" fill="#ff7a59"/><rect x="102" y="140" width="36" height="60" rx="12" fill="#ff7a59"/><circle cx="130" cy="172" r="3" fill="#fff"/><rect x="66" y="122" width="26" height="26" rx="7" fill="#ffc861"/><rect x="152" y="122" width="26" height="26" rx="7" fill="#ffc861"/><path d="M79 122v26M66 135h26M165 122v26M152 135h26" stroke="var(--card)" stroke-width="3"/><path d="M22 200c0-14 10-22 18-22s16 8 16 22" fill="#ffd9c9"/><path d="M190 200c0-18 12-26 20-26s16 9 16 26" fill="#ffd9c9"/></svg>';
@@ -335,6 +347,8 @@ function home(){U=null;$('#restart').hidden=true;dockOn(false);
   '<h2 class="q-title disp rv" style="--i:1">지금 어떤 상황이세요?</h2><div class="sits">'+
   [['buy','처음 집 사요','구입 대출 · 세금 감면'],['jeonse','전세·월세 구해요','전세대출 · 월세 지원'],['marry','결혼 예정이에요','신혼부부 우대'],['baby','아이가 생겼어요','신생아 특례']].map((s,i)=>'<button class="sit rv" style="--i:'+(i+2)+'" type="button" data-s="'+s[0]+'"><span class="ic">'+svg(s[0])+'</span><b>'+s[1]+'</b><span>'+s[2]+'</span></button>').join('')+
   '<button class="sit wide rv" style="--i:6" type="button" data-s="none"><b>잘 모르겠어요, 처음부터 물어봐 주세요</b>'+ARROW+'</button></div>'+
+  '<h2 class="q-title disp rv" style="--i:7;margin-top:28px">투자를 알아보고 있어요</h2><div class="sits inv">'+
+  [['redev','재개발·재건축','규제 판정 · 분담금 계산'],['auction','경매','입찰가 · 권리분석']].map((s,i)=>'<button class="sit rv" style="--i:'+(i+8)+'" type="button" data-s="'+s[0]+'"><span class="ic">'+svg(s[0])+'</span><b>'+s[1]+'</b><span>'+s[2]+'</span></button>').join('')+'</div>'+
   (saved?'<div class="resume rv" style="--i:7"><button class="btn" type="button" id="resume">지난번 결과 다시 보기</button></div>':'')+
   '<p class="trust rv" style="--i:8"><span>정책 '+D.p.policies.length+'개</span><span>출처 '+D.s.sources.length+'개</span><span>'+esc(D.p.version)+' 기준</span></p>';
   reveal($('#app'));window.scrollTo({top:0})}
@@ -353,11 +367,13 @@ const W=[
  {k:'region',q:'어디에 살거나 살 예정인가요?',grid:1,o:[['서울','서울'],['경기','경기'],['인천','인천'],['부산','부산'],['대구','대구'],['대전','대전'],['광주','광주'],['울산','울산'],['세종','세종'],['기타','그 외 도 지역']]},
  {k:'district',q:'어느 구·시인가요?',hint:'목록에서 고르면 규제지역 여부와 동네 시세를 정확히 알려드려요.',grid:1,dyn:u=>[...(D.rg.regions[u.region]||[]).map(d=>[d.name,d.name]),['','잘 모르겠어요']],if:u=>!!D.rg.regions[u.region]},
  {k:'housePrice',q:'생각하는 집값은 얼마쯤인가요?',num:'만원',hint:'5억이면 50000. 아직 모르면 아래 "잘 모르겠어요"를 눌러 주세요.',pre:'price',skip:1,if:u=>u.goal==='buy'},
+ {k:'houses',q:'지금 가진 집은 몇 채인가요?',hint:'분양권·입주권도 집 수에 넣어 주세요. 대출과 취득세가 달라져요.',o:[['0','없어요'],['1','1채'],['2','2채 이상']],if:u=>isInv(u)},
  {k:'home',q:'집을 가진 적이 있나요?',o:[['never','한 번도 없어요'],['past','예전에 있었지만 지금은 없어요'],['now','지금 집이 있어요']]},
  {k:'alone',q:'부모님과 따로 사시나요?',o:[['y','네, 따로 살아요'],['n','같이 살아요']],if:u=>u.goal==='monthly'&&u.age<=34}];
-const SIT={buy:[{goal:'buy'},['goal']],jeonse:[{},[],['jeonse','monthly']],marry:[{married:true,newlywed:true},['mar']],baby:[{children:1,newborn:true},['kids','nb']],none:[{},[]]};
+const INVSKIP=['goal','age','mar','kids','nb','housePrice','home','alone'];
+const SIT={redev:[{goal:'redev'},INVSKIP],auction:[{goal:'auction'},INVSKIP],buy:[{goal:'buy'},['goal']],jeonse:[{},[],['jeonse','monthly']],marry:[{married:true,newlywed:true},['mar']],baby:[{children:1,newborn:true},['kids','nb']],none:[{},[]]};
 let wz=null;
-function applyA(u,k,v){if(v==='skip'){delete u[k];return}({district:()=>{if(!v){delete u.district;delete u.lawd;delete u.regulated;return}const d=(D.rg.regions[u.region]||[]).find(x=>x.name===v);u.district=v;u.lawd=d&&d.code;u.regulated=!!(d&&d.regulated)},mar:()=>{u.married=v!=='single';u.newlywed=v==='new'},kids:()=>{u.children=+v},nb:()=>{u.newborn=v==='y'},home:()=>{u.homeless=v!=='now';u.firstHome=v==='never'},alone:()=>{u.livingAlone=v==='y'}}[k]||(()=>{u[k]=W.find(s=>s.k===k).num?Math.max(0,+v):v}))()}
+function applyA(u,k,v){if(v==='skip'){delete u[k];return}({district:()=>{if(!v){delete u.district;delete u.lawd;delete u.regulated;return}const d=(D.rg.regions[u.region]||[]).find(x=>x.name===v);u.district=v;u.lawd=d&&d.code;u.regulated=!!(d&&d.regulated)},mar:()=>{u.married=v!=='single';u.newlywed=v==='new'},kids:()=>{u.children=+v},nb:()=>{u.newborn=v==='y'},home:()=>{u.homeless=v!=='now';u.firstHome=v==='never'},alone:()=>{u.livingAlone=v==='y'},houses:()=>{u.houses=+v;u.homeless=v==='0';u.firstHome=v==='0'}}[k]||(()=>{u[k]=W.find(s=>s.k===k).num?Math.max(0,+v):v}))()}
 function startWiz(key){dockOn(false);const s=SIT[key]||SIT.none;wz={u:{...s[0]},skip:new Set(s[1]),goals:s[2],i:0,hist:[],dir:'r'};$('#restart').hidden=false;stepWiz(0);window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
 const vis=i=>{const s=W[i];return !wz.skip.has(s.k)&&(!s.if||s.if(wz.u))};
 function stepWiz(i){while(i<W.length&&!vis(i))i++;if(i>=W.length){const u=wz.u;wz=null;showResults(u);return}wz.i=i;const s=W[i];
@@ -401,15 +417,15 @@ const numHtml=n=>'<div><span class="l">'+n[0]+'</span><b>'+esc(n[1])+'<span data
 function tags(u){const a=[];if(u.age!=null)a.push(u.age+'세');a.push(u.married===false?'미혼':u.newlywed?'신혼·결혼 예정':u.married?'기혼':'');
   if(u.myIncome!=null)a.push('본인 '+won(u.myIncome));if(u.married&&u.spouseIncome!=null)a.push('배우자 '+won(u.spouseIncome));
   if(u.netAssets!=null)a.push('순자산 '+won(u.netAssets));if(u.children)a.push('자녀 '+u.children+'명');if(u.newborn)a.push('2년 내 출산');if(u.region)a.push(u.region+(u.district?' '+u.district:''));if(u.housePrice)a.push('집값 '+won(u.housePrice));
-  if(u.goal)a.push(CAT[u.goal]);a.push(u.homeless?'무주택':'유주택');return a.filter(Boolean)}
-function showResults(u0){store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#restart').hidden=false;
+  if(u.goal)a.push(CAT[u.goal]);a.push(u.houses!=null?(u.houses?'보유 주택 '+u.houses+(u.houses>=2?'채 이상':'채'):'무주택'):u.homeless?'무주택':'유주택');return a.filter(Boolean)}
+function showResults(u0){if(isInv(u0))return showInvest(u0);buildDock(SECS);store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#restart').hidden=false;
   const list=D.p.policies.filter(p=>!p.region||p.region===u.region).map(p=>({p,j:judge(p,u)}));
   const rank=x=>x.p.category===u.goal?0:1;list.sort((a,b)=>rank(a)-rank(b));
   const yes=list.filter(x=>x.j.ok===true),may=list.filter(x=>x.j.ok===null),no=list.filter(x=>x.j.ok===false);
   R={u,list,yes,may};
   let h='';
   h+='<div class="prof rv"><div class="tags">'+tags(u).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+(u0.homeless==null?'<p class="note">집 보유 여부를 답하지 않아 무주택으로 가정했어요.</p>':'')+'<button class="btn" type="button" id="redo">조건 다시 입력하기</button></div>';
-  h+=ruleSec(u);
+  if(mKind(u)==='buy')h+=ruleSec(u);
   const ry=recommend(yes,u),rm=recommend(may,u),top=ry.slice(0,3),rest=ry.slice(3);
   h+='<section class="blk" id="s-rec"><h2 class="h2 disp rv">이 제도부터 알아보세요 <span class="up" data-n="'+yes.length+'">'+yes.length+'</span>개</h2><p class="sub rv">받을 수 있는 제도를 <b>추천 순서</b>대로 놓았어요. 내 목표에 맞는지, 금리·한도, 내 상황 전용인지로 순위를 매겼어요. 누르면 신청 방법이 나와요.</p>';
   h+=top.length?'<div class="recs">'+top.map((x,i)=>'<button class="rec rv" style="--i:'+i+'" type="button" data-p="'+x.p.id+'"><span class="rank">'+(i+1)+'</span><h3>'+esc(x.p.name)+'</h3><span class="why">'+esc(x.why)+'</span><div class="nums">'+keyNums(x.p).map(numHtml).join('')+'</div><span class="more">신청 방법 보기 →</span></button>').join('')+'</div>'
@@ -420,7 +436,7 @@ function showResults(u0){store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#
   h+='</section>'+moneySec(u,yes);
   h+=priceSec(u)+safeSec(u)+changeSec(u,[...yes,...may].map(x=>x.p.id))+roadSec(u);
   h+='<div class="again rv"><button class="btn pri" type="button" id="redo2">다른 조건으로 다시 보기</button></div>';
-  $('#app').innerHTML=h;foldify();reveal($('#app'));dockOn(true);spy();window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  $('#app').innerHTML=h;$$('#dock [data-go]').forEach(a=>a.style.display=document.getElementById(a.dataset.go)?'':'none');foldify();reveal($('#app'));dockOn(true);spy();window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
   if(u.goal==='buy'||u.goal==='save')calcScore();if($('#ck'))ckRes();if($('#lc'))calcLoan();else calcMoney();liveStats(u)}
 function rowItem(x,k,rk){const p=x.p,nm=keyNums(p)[0];const fail=k==='no'?(x.j.rows.find(r=>r.cls==='n')||{}).label:'';
   const sub=k==='no'?'안 맞는 조건: '+fail:k==='q'?(x.j.rows.filter(r=>r.cls==='q').map(r=>r.label)[0]||p.summary):p.summary;
@@ -550,10 +566,127 @@ function calcMoney(){const box=$('#mnout');if(!box||!R||!R.u)return;const u=R.u,
       h+='<details class="fold mfold"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>보증금</span><b>'+wm(dep)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 이사 등</span><b>50만원 ~ 200만원</b></li></ul></details>'}}
   box.innerHTML=h}
 
+/* ---------- 투자: 재개발·재건축 / 경매 ---------- */
+const isInv=u=>u&&(u.goal==='redev'||u.goal==='auction');
+const ICN={rule:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/>',stage:'<path d="M4 18h4v-4h4v-4h4V6h4"/>',chk:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',price:'<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',gavel:'<path d="m14 13-8.5 8.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>'};
+const RD_SECS=[['s-rd-rule','규제판정',ICN.rule],['s-rd-calc','수익계산',ICN.calc],['s-rd-stage','사업단계',ICN.stage],['s-price','시세',ICN.price],['s-chk','체크',ICN.chk]];
+const AU_SECS=[['s-au-rule','규제',ICN.rule],['s-au-bid','입찰가',ICN.gavel],['s-au-right','권리분석',ICN.key],['s-au-local','지역',ICN.map],['s-price','시세',ICN.price]];
+const dsv=v=>v?String(v):'';
+function taxPct(p,after,reg){const b=p<=60000?1:p<=90000?(p/10000*2/3-3):3;return after<=1?b*1.1:after===2?(reg?8.4:b*1.1):(reg?12.4:8.4)}
+function sel(id,opts,val){return '<select id="'+id+'">'+opts.map(o=>'<option value="'+esc(o[0])+'"'+(String(o[0])===String(val)?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>'}
+function fld(id,label,val,ph,extra){return '<div class="field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(extra==='date'?'date':'number')+'" '+(extra==='date'?'':'inputmode="decimal" min="0" ')+'value="'+esc(dsv(val))+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+'></div>'}
+function vcard(kind,title,body){return '<div class="vc '+kind+' rv"><span class="vdot" aria-hidden="true"></span><div><b>'+title+'</b><p>'+body+'</p></div></div>'}
+const regRef=()=>srcHtml(['daum-toheo-1015','herald-toheo-2611','newspim-toheo-2611']);
+function afterPrice(u){const L=D.pr.local.regions[u.region];if(!L)return null;return parseWon(L.newer&&L.newer.v)||parseWon(L.p84&&L.p84.v)||parseWon(L.avg&&L.avg.v)}
+function marketPrice(u){const L=D.pr.local.regions[u.region];if(!L)return null;return parseWon(L.p84&&L.p84.v)||parseWon(L.avg&&L.avg.v)}
+
+function showInvest(u0){store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#restart').hidden=false;R={u,list:[],yes:[],may:[]};
+  const rd=u.goal==='redev';let h='';
+  h+='<div class="prof rv"><div class="tags">'+tags(u).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><p class="note">'+(rd?'재개발·재건축 투자 도구예요. 아래 칸의 숫자를 바꾸면 바로 다시 계산돼요.':'경매 투자 도구예요. 아래 칸의 숫자를 바꾸면 바로 다시 계산돼요.')+' 투자 판단은 본인 책임이고, 큰 결정 전에는 변호사·세무사·조합에 꼭 확인하세요.</p><button class="btn" type="button" id="redo">조건 다시 입력하기</button></div>';
+  h+=rd?rdRule(u)+rdCalc(u)+rdStage(u)+priceSec(u)+rdCheck(u):auRule(u)+auBid(u)+auRight(u)+auLocal(u)+priceSec(u);
+  h+='<div class="again rv"><button class="btn pri" type="button" id="redo2">다른 조건으로 다시 보기</button></div>';
+  buildDock(rd?RD_SECS:AU_SECS);
+  $('#app').innerHTML=h;$$('#dock [data-go]').forEach(a=>a.style.display=document.getElementById(a.dataset.go)?'':'none');foldify();reveal($('#app'));dockOn(true);spy();window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  if(rd){rdJudge();rdCalcRun()}else{auBidRun();auRightRun()}liveStats(u)}
+
+/* 재개발·재건축 */
+function rdRule(u){const S=D.inv.stages;
+  return '<section class="blk" id="s-rd-rule"><h2 class="h2 disp rv">내 지역 규제 판정</h2><p class="sub rv">'+esc(regionName(u)||'내 지역')+' · '+(u.zone==='regulated'?'투기과열지구·조정대상지역':'비규제지역')+(u.zoneGuess?' (구·시를 고르지 않아 비규제로 가정했어요)':'')+'</p>'+
+  '<form id="rdf" class="card lcf rv" onsubmit="return false"><div class="field"><label for="rd-type">어떤 사업인가요?</label>'+sel('rd-type',[['redev','재개발 (빌라·단독주택 구역)'],['recon','재건축 (낡은 아파트)']],'redev')+'</div><div class="field"><label for="rd-stage">지금 사업 단계는요?</label>'+sel('rd-stage',S.map(s=>[s.id,s.name]),'union')+'</div><p class="sub" style="margin:0">단계를 모르면 서울은 정비사업 정보몽땅, 그 외 지역은 시·구청 누리집에서 구역 이름으로 찾아보세요.</p></form><div id="rdout"></div></section>'}
+function rdJudge(){const o=$('#rdout');if(!o)return;const u=R.u,reg=u.zone==='regulated',T=$('#rd-type').value,st=D.inv.stages.find(s=>s.id===$('#rd-stage').value);
+  const blk=reg&&st[T==='redev'?'rd':'rc']==='block',when=T==='redev'?'관리처분계획인가':'조합설립인가';
+  const after=(u.houses||0)+1,tx=taxPct(50000,after,reg);let h='';
+  h+=blk?vcard('bad','지금 사면 입주권을 못 받을 수 있어요','투기과열지구에서는 '+(T==='redev'?'재개발은 관리처분계획인가':'재건축은 조합설립인가')+' 뒤에 산 사람에게 조합원 지위가 넘어가지 않아요. 새 아파트 대신 <b>현금청산</b> 대상이 돼요. 파는 사람이 1주택자로 10년 이상 보유·5년 이상 거주한 경우 같은 법정 예외만 가능해요. 공동명의라면 <b>공유자 모두</b>가 예외 요건을 갖춰야 해요. 계약 전에 조합에 서면으로 확인하세요.')
+   :reg?vcard('mid','아직은 조합원 지위를 넘겨받을 수 있어요','이 지역은 투기과열지구라 <b>'+when+'</b> 뒤부터는 사도 입주권을 못 받아요. 그 전에 잔금·등기까지 끝내야 해요. 인가 날짜가 가까우면 일정이 빠듯해요.')
+   :vcard('ok','조합원 지위 양도 제한이 없어요','투기과열지구가 아니라서 단계와 관계없이 사면 조합원 지위를 넘겨받아요. 다만 규제지역은 바뀔 수 있으니 계약 직전에 다시 확인하세요.');
+  h+=reg?vcard('mid','토지거래허가: '+(T==='recon'?'구청 허가 + 2년 실거주':'구역마다 달라요'),T==='recon'?'재건축 아파트는 토지거래허가구역 대상이에요. 사기 전에 구청 허가를 받고, 4개월 안에 들어가 2년 동안 직접 살아야 해요. 세입자를 끼고 사는 갭투자는 원칙적으로 막혀 있어요.':'이번 토허구역은 <b>아파트</b>(같은 단지 안 연립·다세대 포함)가 대상이에요. 재개발 구역의 빌라·단독주택은 보통 해당하지 않지만, 서울시가 신속통합기획 후보지 등을 따로 묶은 곳이 있어요. 토지이음에 주소를 넣어 꼭 확인하세요.')+'<p class="sub rv" style="margin:-4px 4px 10px">서울 전역·경기 12곳의 지정 기간은 2026년 12월 31일까지이고, 정부가 12월에 연장 여부를 정해요. 구리·동탄·기흥은 2027년 말까지예요.</p>'
+   :vcard('ok','토지거래허가 대상이 아니에요','실거주 의무 없이 살 수 있어요. 다만 지자체가 정비구역 주변을 따로 지정하는 경우가 있어 토지이음에서 확인하세요.');
+  h+=vcard(u.houses>=1&&u.capital?'bad':'mid','대출',(u.houses>=1&&u.capital?'수도권에서 집이 있는 사람이 집을 더 사는 주택담보대출은 원칙적으로 막혀 있어요(기존 집 처분 조건 등 예외만). 현금 위주로 계산하세요.':reg?'규제지역은 LTV 40%, 주담대 최대 6억원(집값 15억 초과 4억, 25억 초과 2억)이에요.':'비규제지역 LTV는 70%예요.')+' 재개발 구역의 낡은 빌라는 감정가가 낮아 대출이 거의 안 나오는 경우가 많아요. 이주비 대출은 관리처분 뒤 조합을 통해 따로 나와요.');
+  h+=vcard(after>=2&&reg?'bad':'mid','세금','사면 집이 <b>'+after+'채</b>가 돼요. 취득세는 '+(after>=2&&reg?'조정대상지역 중과로 약 <b>'+tx.toFixed(1)+'%</b>':'약 1~3%대(집값에 따라)')+'예요. 철거 뒤 입주권도 <b>주택 수에 들어가요</b>(취득세·양도세 판단).'+(T==='recon'?' 재건축은 조합원 1인당 평균 이익이 8천만원을 넘으면 넘는 부분의 10~50%를 <b>초과이익환수 부담금</b>으로 낼 수 있어요.':''));
+  h+=srcHtml(['mt-transfer-2607','newdaily-transfer-2607','daum-toheo-1015','herald-toheo-2611','newspim-toheo-2611',...(T==='recon'?['koreancenter-rechwan']:[])]);
+  o.innerHTML=h;reveal(o);rdStageRun()}
+function rdCalc(u){const ap=afterPrice(u);
+  return '<section class="blk" id="s-rd-calc"><h2 class="h2 disp rv">분담금·수익 계산기</h2><p class="sub rv">매물 정보지나 조합 자료의 숫자를 넣으면 권리가액, 분담금, 총투자금, 기대 차익을 계산해요.</p>'+
+  '<form id="rdc" class="card lcf two rv" onsubmit="return false">'+fld('rc-price','매수가 (만원)','','예: 70000')+fld('rc-appr','감정평가액 (만원)','','조합 통지서·매물 정보')+fld('rc-ratio','비례율 (%)',100,'보통 90~110')+fld('rc-sale','조합원 분양가 (만원)','','받을 평형 기준')+fld('rc-after','완공 후 예상 시세 (만원)',ap||'','주변 신축 84㎡')+fld('rc-years','입주까지 남은 기간 (년)',11)+fld('rc-rate','금리·기회비용 (%)',4.5)+'</form>'+
+  (ap?'<p class="sub rv" style="margin:6px 4px 0">예상 시세는 '+esc(u.region)+' 신축(또는 84㎡) 평균으로 채웠어요. 주변 새 아파트 실거래가로 바꿔 넣으면 더 정확해요.</p>':'')+'<div id="rcout" class="card rv"></div></section>'}
+function rdCalcRun(){const o=$('#rcout');if(!o)return;const g=id=>+(($('#'+id)||{}).value||0),u=R.u;
+  const price=g('rc-price'),appr=g('rc-appr'),ratio=g('rc-ratio')||100,sale=g('rc-sale'),after=g('rc-after'),yrs=g('rc-years'),rate=g('rc-rate');
+  if(!price||!appr||!sale){o.innerHTML='<p class="sub" style="margin:0">매수가, 감정평가액, 조합원 분양가를 넣으면 계산해요. 감정평가액·분양가를 모르면 조합 정보공개 자료(서울은 정비사업 정보몽땅의 추정 분담금)에서 찾을 수 있어요.</p>';return}
+  const reg=u.zone==='regulated',right=appr*ratio/100,prem=price-right,share=sale-right,tax=price*taxPct(price,(u.houses||0)+1,reg)/100;
+  const total=price+Math.max(share,0)+tax-(share<0?-share:0);
+  const run=(y,sh)=>{const t=price+sh+tax,int=(price+tax)*rate/100*y;return{t,int,gain:after?after-t-int:null}};
+  const base=run(yrs,share),late=run(yrs+2,share),up=run(yrs,share+Math.abs(sale)*0.1),both=run(yrs+2,share+Math.abs(sale)*0.1);
+  const row=(l,r,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><span>'+l+'</span><b>'+r+'</b></li>';const sg=v=>v==null?'-':(v<0?'−':'+')+wm(Math.abs(v));
+  let h='<div class="mrange"><span>기대 차익 (기본 시나리오)</span><b'+(base.gain!=null&&base.gain<0?' style="color:#b3261e"':'')+'>'+(base.gain==null?'예상 시세를 넣어 주세요':sg(base.gain))+'</b><small>완공 후 시세 − 총투자금 − '+yrs+'년 동안의 이자·기회비용</small></div>';
+  h+='<ul class="mlist">'+row('권리가액 (감정평가액 × 비례율)',wm(right))+row('프리미엄 (매수가 − 권리가액)',(prem<0?'−':'')+wm(Math.abs(prem)))+row(share>=0?'추가 분담금 (분양가 − 권리가액)':'돌려받는 돈 (권리가액 − 분양가)',wm(Math.abs(share)))+row('취득세 (보유 '+(u.houses||0)+'채 기준)',wm(tax))+row('<b>총투자금</b>',wm(price+share+tax),'tot')+row('지금 필요한 돈 (매수가 + 취득세)',wm(price+tax))+row('입주 때 필요한 돈 (분담금)',share>0?wm(share):'없음')+row('이자·기회비용 ('+rate+'% × '+yrs+'년)',wm(base.int))+'</ul>';
+  if(after)h+='<h4 class="mh">이런 일이 생기면</h4><div class="scn">'+[['기본',base],['2년 늦어지면',late],['분담금 +분양가 10%',up],['둘 다',both]].map(s=>'<div class="'+(s[1].gain<0?'neg':'')+'"><span>'+s[0]+'</span><b>'+sg(s[1].gain)+'</b></div>').join('')+'</div><p class="sub" style="margin:8px 0 0">공사비가 오르면 비례율이 떨어지고 분담금이 늘어요. 정비사업은 늦어지는 경우가 많아서 "2년 늦어지면"도 꼭 보세요.</p>';
+  if(prem>0&&right>0)h+='<p class="sub" style="margin:8px 0 0">프리미엄이 권리가액의 '+Math.round(prem/right*100)+'%예요. 같은 구역 다른 매물과 비교해 보세요.</p>';
+  o.innerHTML=h}
+function rdStage(u){const L=D.inv.links.filter(l=>!l.only||l.only===u.region);
+  return '<section class="blk" id="s-rd-stage"><h2 class="h2 disp rv">사업 단계 진단</h2><p class="sub rv">위에서 고른 단계 기준으로, 입주까지 남은 기간과 이 단계의 위험이에요.</p><div id="stout" class="card rv"></div><p class="sub rv" style="margin:6px 4px 0">'+esc(D.inv.stageNote)+'</p>'+
+  '<div class="card rv" style="margin-top:12px"><h3 style="margin:0 0 6px">우리 지역 정비사업 바로 찾기</h3>'+L.filter(l=>!/경매|등기/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div>'+srcHtml(['seoul-period','seoul-cleanup'])+'</section>'}
+function rdStageRun(){const o=$('#stout');if(!o||!$('#rd-stage'))return;const cur=$('#rd-stage').value,T=$('#rd-type').value,reg=R.u.zone==='regulated',S=D.inv.stages,ci=S.findIndex(s=>s.id===cur);
+  o.innerHTML='<ol class="stl">'+S.map((s,i)=>'<li class="'+(i<ci?'past':i===ci?'now':'')+'"><span class="sn">'+(i+1)+'</span><div><b>'+esc(s.name)+(reg&&s[T==='redev'?'rd':'rc']==='block'&&(i===0||S[i-1][T==='redev'?'rd':'rc']!=='block')?' <span class="badge b-no">여기부터 양도 제한</span>':'')+'</b>'+(i===ci?'<p>입주까지 <b>'+esc(s.left)+'</b> · '+esc(s.risk)+'</p>':'')+'</div></li>').join('')+'</ol>';
+  const y=$('#rc-years');if(y&&!y.dataset.touched){y.value=S[ci].yl;rdCalcRun()}}
+function rdCheck(u){const items=['토지이음에 주소를 넣어 정비구역·토지거래허가구역 지정 여부 확인','조합 정보공개 자료로 총회 결과·추정 분담금·비례율 확인 (서울은 정비사업 정보몽땅)','매도인이 조합원 지위 양도 예외 요건(보유·거주 기간 등)을 갖췄는지 서류로 확인','재개발은 권리산정기준일 이후 지분을 쪼갠 물건이면 입주권이 안 나올 수 있어요. 조합에 확인','등기부등본으로 근저당·압류·가처분 확인 (인터넷등기소)','관리처분 전이면 감정평가액이 아직 추정치라는 점 감안하기','이주비 대출 조건과 이사·임시 거주 비용 미리 계산','현금청산 대상이 되면 감정가 수준만 받는다는 점 이해하기'];
+  return '<section class="blk" id="s-chk"><h2 class="h2 disp rv">계약 전 체크리스트</h2><div class="card rv"><ul class="chk">'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div><div class="card rv"><h3 style="margin:0 0 6px">바로가기</h3>'+D.inv.links.filter(l=>!l.only||l.only===u.region).filter(l=>!/경매/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></section>'}
+
+/* 경매 */
+function auRule(u){const reg=u.zone==='regulated',after=(u.houses||0)+1;
+  let h='<section class="blk" id="s-au-rule"><h2 class="h2 disp rv">내 지역 경매 규제</h2><p class="sub rv">'+esc(regionName(u)||'내 지역')+' · '+(reg?'토지거래허가구역·투기과열지구':'비규제지역')+'</p>';
+  h+=reg?vcard('ok','경매는 토지거래허가가 필요 없어요','이 지역에서 일반 매매로 아파트를 사면 구청 허가와 2년 실거주가 필요하지만, <b>경매로 낙찰받으면 허가 대상이 아니라 실거주 의무가 없어요</b>. 그래서 이 지역 경매에 사람이 몰려 낙찰가가 높아지는 경향이 있어요.'):vcard('ok','일반 매매와 같은 규칙이에요','이 지역은 토지거래허가구역이 아니라 경매와 매매의 차이가 크지 않아요.');
+  h+=vcard(u.houses>=1&&u.capital?'bad':'mid','경락잔금대출',(u.houses>=1&&u.capital?'수도권에서 집이 있는 사람의 추가 주택 대출은 원칙적으로 막혀 있어요. 잔금(보통 낙찰 후 약 1~2달 안)을 현금으로 낼 수 있어야 해요.':'낙찰 잔금을 위한 대출도 일반 주담대 규제를 그대로 받아요. '+(reg?'규제지역은 LTV 40%, 최대 6억원이에요.':'비규제지역 LTV는 70%예요.')+(reg?' 대출을 받으면 대출 조건에 따라 6개월 안에 전입해야 할 수 있어요.':''))+' 낙찰 뒤 잔금을 못 내면 <b>입찰보증금(최저가의 10%)을 잃어요</b>. 입찰 전에 은행 상담부터 받으세요.');
+  h+=vcard(after>=2&&reg?'bad':'mid','세금','낙찰받으면 집이 <b>'+after+'채</b>가 돼요. 취득세는 '+(after>=2&&reg?'조정대상지역 중과로 약 '+taxPct(50000,after,reg).toFixed(1)+'%':'약 1~3%대')+'예요. 일반 매매와 같은 세율이에요.');
+  h+=vcard('mid','경매만의 추가 비용','명도(기존 거주자 내보내기) 비용·기간, 밀린 관리비 중 공용부분, 수리비가 더 들어요. 집 안을 미리 볼 수 없어서 수리비는 넉넉히 잡으세요.');
+  return h+srcHtml(['newsis-auction-toheo','daum-toheo-1015','herald-toheo-2611'])+'</section>'}
+function auBid(u){const A=D.inv.auction,cut=A.cut[u.region]||A.cut['기타'],mk=marketPrice(u);const inc=u.householdIncome!=null?u.householdIncome:(u.myIncome||'');
+  return '<section class="blk" id="s-au-bid"><h2 class="h2 disp rv">입찰가 계산기</h2><p class="sub rv">감정가와 시세를 넣으면 이번 회차 최저가, 내가 쓸 수 있는 최대 입찰가, 필요한 현금을 계산해요.</p>'+
+  '<form id="auf" class="card lcf two rv" onsubmit="return false">'+fld('au-appr','감정가 (만원)','','매각물건명세서')+'<div class="field"><label for="au-fail">유찰 횟수</label>'+sel('au-fail',[0,1,2,3,4,5].map(n=>[n,n?n+'번 유찰':'신건 (처음)']),0)+'</div><div class="field"><label for="au-cut">저감률</label>'+sel('au-cut',[[20,'20%'],[30,'30%']],cut)+'</div>'+fld('au-mk','지금 시세 (만원)',mk||'','같은 단지 최근 실거래')+fld('au-mv','명도·이사비 (만원)',300)+fld('au-fix','수리비 (만원)',500)+fld('au-extra','떠안을 돈 (만원)',0,'아래 권리분석 결과')+fld('au-margin','목표 안전마진 (%)',10)+fld('au-inc','연소득 (만원, 대출 계산)',inc)+fld('au-bidv','내 입찰가 (만원, 비우면 추천값)','','')+'</form>'+
+  (mk?'<p class="sub rv" style="margin:6px 4px 0">시세는 '+esc(u.region)+' 84㎡ 평균으로 채웠어요. 같은 단지 실거래가로 바꿔 넣으세요.</p>':'')+'<p class="sub rv" style="margin:4px 4px 0">'+esc(A.cutNote)+'</p><div id="auout" class="card rv"></div>'+srcHtml(['albup-cut'])+'</section>'}
+function auBidRun(){const o=$('#auout');if(!o)return;const g=id=>+(($('#'+id)||{}).value||0),u=R.u,A=D.inv.auction;
+  const appr=g('au-appr'),fail=g('au-fail'),cut=g('au-cut'),mk=g('au-mk'),mv=g('au-mv'),fix=g('au-fix'),ex=g('au-extra'),mg=g('au-margin'),inc=g('au-inc');
+  if(!appr||!mk){o.innerHTML='<p class="sub" style="margin:0">감정가와 지금 시세를 넣으면 계산해요.</p>';return}
+  const reg=u.zone==='regulated',tp=taxPct(mk,(u.houses||0)+1,reg)/100,min=appr*Math.pow(1-cut/100,fail),next=min*(1-cut/100),dep=min*0.1;
+  const rt=(A.rates[u.region]||A.rates['전국']),avg=appr*rt.v/100,maxB=(mk*(1-mg/100)-mv-fix-ex)/(1+tp);
+  const sug=maxB<min?null:Math.min(maxB,Math.max(min,avg));const bid=g('au-bidv')||sug||min;
+  const noLoan=u.houses>=1&&u.capital;const loan=noLoan||!inc?0:bankLim(Math.min(bid,appr),inc,0,u).lim;
+  const cost=bid*(1+tp)+mv+fix+ex,cash=Math.max(0,cost-loan),safe=mk-cost;
+  let h='<div class="mrange"><span>최대 입찰가 (안전마진 '+mg+'% 남기는 선)</span><b>'+(maxB>0?wm(maxB):'계산 불가')+'</b><small>시세에서 마진·명도·수리·인수금액·취득세를 빼고 거꾸로 계산했어요</small></div>';
+  h+=maxB<min?vcard('bad','이번 회차는 목표 수익이 안 나와요','최저가 '+wm(min)+'가 최대 입찰가보다 높아요. 유찰되면 다음 회차 최저가는 <b>'+wm(next)+'</b>예요.'):avg>maxB?vcard('mid','낙찰 확률은 낮을 수 있어요',esc(u.region in A.rates?u.region:'전국')+' 평균 낙찰가율('+rt.v+'%, '+esc(rt.when)+')로 보면 보통 '+wm(avg)+' 안팎에서 낙찰돼요. 내 최대 입찰가가 그보다 낮아요.'):vcard('ok','입찰해 볼 만해요','최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이에서 쓰면 돼요. 지역 평균 낙찰가 수준('+wm(avg)+')이 이 범위 안에 있어요.');
+  h+='<ul class="mlist">'+[['이번 회차 최저매각가',wm(min)],['입찰보증금 (최저가의 10%, 입찰 당일 수표)',wm(dep)],['지역 평균 낙찰가율로 본 예상 낙찰가',wm(avg)+' ('+rt.v+'%)'],['<b>내 입찰가로 계산</b>',wm(bid)],['+ 취득세 (약 '+(tp*100).toFixed(1)+'%)',wm(bid*tp)],['+ 명도·수리·떠안을 돈',wm(mv+fix+ex)],['<b>총비용</b>',wm(cost)],['− 경락잔금대출',noLoan?'어려워요 (보유 주택)':inc?wm(loan):'연소득을 넣어 주세요'],['<b>필요한 현금</b>',wm(cash)],['시세 대비 남는 돈',(safe<0?'−':'')+wm(Math.abs(safe))+' ('+Math.round(safe/mk*100)+'%)']].map(r=>'<li><span>'+r[0]+'</span><b>'+r[1]+'</b></li>').join('')+'</ul>';
+  if(u.netAssets!=null)h+='<p class="mhave '+(u.netAssets>=cash?'ok':'bad')+'">내 순자산 <b>'+wm(u.netAssets)+'</b> → '+(u.netAssets>=cash?'필요한 현금을 낼 수 있어요':'약 '+wm(cash-u.netAssets)+' 부족해요')+'</p>';
+  o.innerHTML=h+srcHtml([rt.src])}
+function smallTier(u){return u.region==='서울'?'서울':['경기','인천','세종'].includes(u.region)?'과밀':['부산','대구','대전','광주','울산'].includes(u.region)?'광역':'기타'}
+function auRight(u){const T=D.inv.auction.small;
+  return '<section class="blk" id="s-au-right"><h2 class="h2 disp rv">권리분석 도우미</h2><p class="sub rv">세입자가 있는 집이면, 낙찰자가 보증금을 떠안는지 계산해요. 날짜는 등기부등본과 매각물건명세서에 나와요.</p>'+
+  '<form id="arf" class="card lcf two rv" onsubmit="return false">'+fld('ar-base','말소기준권리 날짜','','','date')+fld('ar-mv','세입자 전입신고일','','','date')+fld('ar-fix','세입자 확정일자 (없으면 비움)','','','date')+fld('ar-dep','세입자 보증금 (만원)','','예: 20000')+'<div class="field"><label for="ar-ask">세입자가 배당요구를 했나요?</label>'+sel('ar-ask',[['y','했어요'],['n','안 했어요']],'y')+'</div><div class="field"><label for="ar-tier">소액임차인 지역 기준</label>'+sel('ar-tier',Object.entries(T).map(([k,v])=>[k,v.label]),smallTier(u))+'</div>'+fld('ar-bid','예상 낙찰가 (만원)','','위 계산기 입찰가')+fld('ar-sen','세입자보다 앞선 채권 (만원)',0,'근저당 등 합계')+'</form>'+
+  '<details class="fold rv"><summary>말소기준권리가 뭐예요?</summary><div class="card"><p style="margin:0">등기부의 근저당·가압류·압류·담보가등기·경매개시결정 가운데 <b>가장 날짜가 빠른 것</b>이에요. 이 날짜보다 늦은 권리는 낙찰되면 모두 지워지고, 이보다 <b>먼저 전입한 세입자</b>는 대항력이 있어서 보증금을 다 못 받으면 낙찰자가 떠안아요.</p></div></details>'+
+  '<div id="arout" class="card rv"></div><div class="card rv"><h3 style="margin:0 0 6px">세입자 말고도 떠안을 수 있는 것</h3><ul class="chk"><li>말소기준권리보다 앞선 전세권·가처분·가등기</li><li>유치권(공사대금 등)·법정지상권 신고</li><li>밀린 관리비 중 공용부분</li><li>매각물건명세서에 "인수"라고 적힌 모든 권리</li></ul><p class="sub" style="margin:6px 0 0">'+esc(D.inv.auction.smallNote)+'</p></div>'+srcHtml(['thecheck-small'])+'</section>'}
+function auRightRun(){const o=$('#arout');if(!o)return;const v=id=>($('#'+id)||{}).value||'',n=id=>+v(id)||0;
+  const base=v('ar-base'),mv=v('ar-mv'),fix=v('ar-fix'),dep=n('ar-dep'),ask=v('ar-ask')==='y',T=D.inv.auction.small[v('ar-tier')],sen=n('ar-sen');
+  let bid=n('ar-bid');if(!bid){const b=+(($('#au-bidv')||{}).value||0);bid=b}
+  if(!base||!mv||!dep){o.innerHTML='<p class="sub" style="margin:0">말소기준권리 날짜, 전입신고일, 보증금을 넣으면 판정해요. 세입자가 없으면 이 칸은 비워 두세요.</p>';return}
+  const plus1=d=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+1);return x.toISOString().slice(0,10)};
+  const dk=mv<base,small=dep<=T.cap,pool=bid?bid*0.99:0,sp=small?Math.min(T.pay,dep,pool/2):0;
+  let got=sp,note=[];if(small)note.push('소액임차인이라 '+wm(sp)+'을 가장 먼저 받아요');
+  if(ask&&fix){const eff=fix>plus1(mv)?fix:plus1(mv),first=eff<base;const room=Math.max(0,pool-sp-(first?0:sen));got+=Math.min(dep-sp,room);note.push(first?'확정일자가 말소기준권리보다 빨라 1순위로 배당받아요':'확정일자 순위가 말소기준권리보다 늦어요'+(sen?'':' (앞선 채권 금액을 넣으면 더 정확해요)'))}
+  else if(!ask)note.push('배당요구를 안 해서 법원 배당을 받지 않아요');else note.push('확정일자가 없어 순위 배당은 못 받아요');
+  if(!bid)note.push('예상 낙찰가를 넣으면 배당 금액이 정확해져요');
+  const take=dk?Math.max(0,dep-(ask?got:0)):0;
+  let h=dk?vcard(take>0?'bad':'ok','대항력 있는 세입자예요',(take>0?'낙찰자가 약 <b>'+wm(take)+'</b>을 떠안아요. 입찰가를 그만큼 낮춰야 해요.':'보증금을 배당으로 모두 받아서 낙찰자가 떠안을 돈이 없어요.')+' 전입일('+esc(mv)+')이 말소기준권리('+esc(base)+')보다 빨라요.'):vcard('ok','대항력 없는 세입자예요','전입일이 말소기준권리 날짜와 같거나 늦어서, 보증금을 다 못 받아도 낙찰자가 떠안지 않아요. 다만 집을 비워 달라고 협의(명도)해야 해요.');
+  h+='<ul class="mlist"><li><span>세입자가 배당으로 받을 돈 (추정)</span><b>'+(bid?wm(got):'낙찰가 필요')+'</b></li><li><span><b>낙찰자가 떠안을 돈</b></span><b>'+(take>0?wm(take):'없음')+'</b></li></ul><ul class="chk">'+note.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+  if(take>0)h+='<button class="btn pri" type="button" id="ar-apply" data-v="'+Math.round(take)+'" style="margin-top:8px">입찰가 계산기에 반영하기</button>';
+  h+='<p class="sub" style="margin:8px 0 0">경매 비용(약 1%)만 먼저 뺀 단순 계산이에요. 당해세·임금채권 등이 있으면 달라져요. 큰 금액은 꼭 전문가에게 확인하세요.</p>';
+  o.innerHTML=h}
+function auLocal(u){const A=D.inv.auction,rt=A.rates[u.region],cut=A.cut[u.region]||A.cut['기타'];
+  return '<section class="blk" id="s-au-local"><h2 class="h2 disp rv">'+esc(u.region||'우리')+' 경매 시장</h2><div class="ptiles rv">'+[['아파트 낙찰가율',rt?rt.v+'%':'자료 없음',rt?rt.when:'공개된 지역 수치를 찾지 못했어요'],['전국 아파트 낙찰가율',A.rates['전국'].v+'%',A.rates['전국'].when],['유찰 시 저감률',cut+'%','관할 법원마다 달라요']].map(t=>'<div class="ptile"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></div>').join('')+'</div>'+
+  '<div class="card rv"><h3 style="margin:0 0 6px">이 숫자, 이렇게 써요</h3><ul class="chk"><li>낙찰가율이 100% 안팎이면 감정가 수준에서 낙찰돼요. 감정가가 시세보다 낮을 때만 이득이에요</li><li>낙찰가율이 낮은 지역은 유찰을 기다려 볼 만하지만, 다른 사람도 같은 생각을 해요</li><li>감정가는 보통 몇 달 전 시세 기준이라 지금 시세와 꼭 비교하세요</li></ul></div>'+
+  '<div class="card rv"><h3 style="margin:0 0 6px">물건 찾기·서류 확인</h3>'+D.inv.links.filter(l=>/경매|등기|실거래/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div>'+srcHtml(['hk-auction-2610','kmib-auction-2610'])+'</section>'}
+
 /* ---------- 실거래가 서버 (배포 버전) ---------- */
 let API='';
 function loadConfig(){fetch('data/config.json').then(r=>r.ok?r.json():{}).then(c=>{API=(c&&c.apiBase)||'';if(R&&R.u)liveStats(R.u)}).catch(()=>{})}
-function liveStats(u){const box=$('#live');if(!box)return;
+function liveStats(u){const box=$('#live');if(!box)return;if(mKind(u)!=='buy')return liveRent(u,box);
   if(!API||!u.lawd){box.innerHTML='<div class="card soft"><h3 style="margin:0 0 6px">'+esc(regionName(u)||'우리 동네')+' 평형·연식별 평균</h3><p style="margin:0 0 8px">'+(u.district&&!u.lawd?'이 지역은 2026년 행정구역 개편으로 새 지역코드를 확인하는 중이에요.':'배포 버전에서는 국토부 실거래가로 최근 6개월 59㎡·84㎡ × 10년 이내·10~20년·20년 넘은 아파트 평균을 바로 계산해 보여드려요.')+'</p><details class="fold" style="margin:0"><summary>지금 직접 찾아보는 방법</summary><ol class="how"><li>국토교통부 실거래가 공개시스템에 들어가요</li><li>아파트 → 매매를 고르고 시·군·구와 동을 선택해요</li><li>단지를 고르면 전용면적별 최근 거래가가 나와요</li><li>단지 정보의 준공연도로 연식을 확인해요</li></ol><a class="lnk" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><b>실거래가 공개시스템 열기</b>'+EXT+'</a></details></div>';return}
   box.innerHTML='<div class="card"><p class="sub" style="margin:0">최근 실거래가를 불러오는 중이에요...</p></div>';
   fetch(API.replace(/\/$/,'')+'/stats?lawd='+encodeURIComponent(u.lawd)+'&months=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
@@ -563,6 +696,26 @@ function liveStats(u){const box=$('#live');if(!box)return;
     h+='<details class="fold"><summary>이 숫자, 이렇게 써요</summary><ul class="chk"><li>위 대출 계산기의 집값에 84㎡·59㎡ 평균을 넣어 필요한 내 돈을 계산해 보세요</li><li>같은 평형의 10년 이내와 20년 넘은 아파트 차이가 이 동네의 "신축 프리미엄"이에요</li><li>59㎡와 84㎡ 차이가 나중에 넓혀 갈 때 필요한 추가 자금이에요</li><li>평균은 거래된 집들의 평균이라 단지별 시세는 꼭 따로 확인하세요</li></ul></details></div>';
     box.innerHTML=h}).catch(()=>{box.innerHTML='<div class="card"><p class="sub" style="margin:0">실거래가 서버에 연결하지 못했어요. 잠시 후 다시 열어 주세요.</p></div>'})}
 
+/* ---------- 네이버 부동산 맞춤 링크 ---------- */
+function naverCard(u){const k=mKind(u),rn=regionName(u),q=rn||'',tt=k==='jeonse'?'전세':k==='monthly'?'월세':'매매';
+  const land=q?'https://m.land.naver.com/search/result/'+encodeURIComponent(q):'https://land.naver.com';
+  const srch='https://search.naver.com/search.naver?query='+encodeURIComponent((q?q+' ':'')+'아파트 '+tt+' 매물');
+  const tips=[];tips.push('지도 위 <b>필터</b>에서 거래방식을 <b>'+tt+'</b>로 바꾸세요');
+  if(k==='buy'&&U&&U.housePrice)tips.push('가격은 <b>'+esc(won(U.housePrice))+'</b> 이하로 걸러 보세요');
+  if(k==='buy')tips.push('면적은 <b>59㎡·84㎡</b>(전용)로 골라 아래 평균과 비교해 보세요');
+  if(k==='jeonse')tips.push('보증금이 매매가의 <b>70%를 넘는 집</b>은 깡통전세 위험이 있어요. 아래 사기 예방을 꼭 보세요');
+  if(k==='monthly')tips.push('관리비도 함께 확인하세요. 월세가 싸도 관리비가 비싼 집이 있어요');
+  return '<div class="card naver rv"><div class="nv-h"><span class="nv-logo" aria-hidden="true">N</span><div><h3 style="margin:0">'+esc(q||'우리 동네')+' '+tt+' 매물 보러 가기</h3><p class="sub" style="margin:0">네이버 부동산에서 지금 나와 있는 집을 봐요</p></div></div>'+
+   '<div class="nv-btns"><a class="btn pri" href="'+land+'" target="_blank" rel="noopener">네이버 부동산에서 보기</a><a class="btn" href="'+srch+'" target="_blank" rel="noopener">네이버 검색으로 보기</a></div><ul class="chk nv-tips">'+tips.map(t=>'<li>'+t+'</li>').join('')+'</ul><p class="sub" style="margin:4px 0 0">매물 가격은 집주인이 부르는 값(호가)이에요. 실제 거래가는 아래 평균과 비교하세요.</p></div>'}
+function liveRent(u,box){const k=mKind(u);
+  if(!API||!u.lawd){box.innerHTML='<div class="card soft"><h3 style="margin:0 0 6px">'+esc(regionName(u)||'우리 동네')+' 평형·연식별 '+(k==='jeonse'?'전세':'월세')+' 평균</h3><p style="margin:0">'+(u.district&&!u.lawd?'이 지역은 2026년 행정구역 개편으로 새 지역코드를 확인하는 중이에요.':'배포 버전에서는 국토부 전월세 실거래가로 최근 3개월 59㎡·84㎡ × 연식별 '+(k==='jeonse'?'전세 보증금':'보증금·월세')+' 평균을 바로 보여드려요.')+'</p></div>';return}
+  box.innerHTML='<div class="card"><p class="sub" style="margin:0">최근 전·월세 실거래를 불러오는 중이에요...</p></div>';
+  fetch(API.replace(/\/$/,'')+'/rent?lawd='+encodeURIComponent(u.lawd)+'&months=3').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    const w=v=>v==null?'-':v>=10000?(Math.round(v/1000)/10)+'억':Math.round(v).toLocaleString()+'만';const AG=[['new','10년 이내'],['mid','10~20년'],['old','20년 넘음']],AR=[['59','59㎡'],['84','84㎡'],['all','전체']];
+    const G=k==='jeonse'?d.jeonse:d.monthly;const cell=c=>!c||!c.n?'<div class="gc"><b>-</b><small>0건</small></div>':'<div class="gc"><b>'+(k==='jeonse'?w(c.dep):w(c.rent))+'</b><small>'+(k==='monthly'?'보증 '+w(c.dep)+' · ':'')+esc(c.n)+'건</small></div>';
+    let h='<div class="card"><h3 style="margin:0 0 2px">'+esc(regionName(u))+' 최근 '+esc(d.months)+'개월 '+(k==='jeonse'?'전세 보증금':'월세')+' 평균</h3><p class="sub" style="margin:0 0 10px">국토부 전월세 실거래 '+esc(k==='jeonse'?d.jeonseCount:d.monthlyCount)+'건 · '+esc(d.from)+'~'+esc(d.to)+' 계약'+(d.monthlyShare!=null?' · 이 동네 월세 비중 '+esc(d.monthlyShare)+'%':'')+'</p><div class="grid3"><div></div>'+AG.map(a=>'<div class="gh">'+a[1]+'</div>').join('')+AR.map(a=>'<div class="gh">'+a[1]+'</div>'+AG.map(g=>cell((G[a[0]]||{})[g[0]])).join('')).join('')+'</div>';
+    h+='<details class="fold"><summary>이 숫자, 이렇게 써요</summary><ul class="chk"><li>'+(k==='jeonse'?'위 "필요한 돈"의 보증금 칸에 원하는 평형 평균을 넣어 필요한 내 돈을 계산해 보세요':'원하는 평형 평균과 매물 월세를 비교해 너무 비싸게 나온 집을 걸러 보세요')+'</li><li>평균은 새 계약과 갱신 계약이 섞여 있어요. 갱신 계약은 시세보다 낮은 경우가 많아요</li><li>매매 평균 대비 전세 평균이 70%를 넘으면 깡통전세 위험을 더 꼼꼼히 확인하세요</li></ul></details></div>';
+    box.innerHTML=h}).catch(()=>{box.innerHTML='<div class="card"><p class="sub" style="margin:0">실거래가 서버에 연결하지 못했어요. 잠시 후 다시 열어 주세요.</p></div>'})}
 /* ---------- 우리 동네 시세 ---------- */
 const pct=v=>v==null?'자료 없음':(v>0?'+':'')+v.toFixed(2)+'%';
 const cls=v=>v>0?'up':v<0?'dn':'';
@@ -572,10 +725,15 @@ let prMode='sale';
 function priceSec(u){const P=D.pr,L=P.local,r=u.region&&L.regions[u.region]?u.region:'기타',R0=L.regions[r];
   const ms=P.sido.sale[r],mj=P.sido.jeonse[r];const nm=r==='기타'?'전국':r;
   const tile=(lab,o)=>'<div class="ptile'+(o?'':' none')+'"><span>'+esc(lab)+'</span><b>'+(o?esc(o.v):'자료 없음')+'</b>'+(o?'<small>'+esc(o.when)+'</small>':'<small>공개된 최신 자료를 찾지 못했어요</small>')+'</div>';
-  let h='<section class="blk" id="s-price"><h2 class="h2 disp rv">'+esc(regionName(u)||nm)+' 아파트 시세</h2><p class="sub rv">'+esc(L.note)+'</p>';
+  const rk=mKind(u)!=='buy',RT=(L.rent||{})[r];
+  let h='<section class="blk" id="s-price"><h2 class="h2 disp rv">'+esc(regionName(u)||nm)+' 아파트 '+(rk?'전·월세 ':'')+'시세</h2><p class="sub rv">'+esc(rk?'전세 보증금과 월세 평균, 그리고 매물을 바로 볼 수 있는 링크예요.':L.note)+'</p>'+naverCard(u);
   const pre=u.district?nm+' 전체 ':'';
   h+='<div class="card rv"><div class="wk"><span>'+esc(pre)+'이번 주 매매</span><b class="'+cls(ms)+'">'+(r==='기타'?pct((P.summary.find(x=>x.label==='전국 매매')||{}).value):pct(ms))+'</b><span>'+esc(pre)+'전세</span><b class="'+cls(mj)+'">'+(r==='기타'?pct((P.summary.find(x=>x.label==='전국 전세')||{}).value):pct(mj))+'</b></div><p class="sub" style="margin:4px 0 0">'+esc(P.title)+' · '+esc(P.week)+' · 지난주 대비</p></div>';
   const T=[[pre+'평균 거래가',R0.avg],[pre+'84㎡ (국민평형)',R0.p84],[pre+'59㎡ (소형)',R0.p59],[R0.newer&&R0.newer.label,R0.newer],[R0.older&&R0.older.label,R0.older]];const miss=[['84㎡',R0.p84],['59㎡',R0.p59],['연식별(신축·20년 넘은 아파트)',R0.newer]].filter(x=>!x[1]).map(x=>x[0]);
+  if(rk){h+=RT?'<div class="ptiles rv">'+[[pre+'아파트 전세 평균',RT.jeonse],[pre+'월세 평균 (월)',RT.mrent],[pre+'월세 보증금 평균',RT.mdep]].filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div>':'<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 아파트 전·월세 평균 금액은 공개된 최신 자료를 찾지 못했어요. 아래 실거래 평균(배포 버전)이나 네이버 부동산 매물로 확인하세요.</p>';
+    h+='<div id="live" class="rv" style="margin-top:12px"></div><details class="fold rv"><summary>참고: '+esc(nm)+' 매매 시세</summary><div class="ptiles">'+T.filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div></details>';
+    const ids=[...new Set([...(RT?Object.values(RT).map(o=>o.src):[]),...P.sido.src])];
+    h+='<details class="fold rv"><summary>실거래가·매물 사이트 바로가기</summary><div class="card">'+P.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>'+srcHtml(ids)+'</section>';return h}
   h+='<div class="ptiles rv">'+T.filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div>';
   if(miss.length)h+='<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 '+esc(miss.join(', '))+' 평균은 공개된 최신 자료를 찾지 못했어요. 대장아파트나 관심 단지는 KB부동산에서 확인하세요.</p>';
   h+='<div id="live" class="rv" style="margin-top:12px"></div>';
@@ -610,7 +768,7 @@ function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';cons
 
 /* ---------- 이동 메뉴 ---------- */
 const SECS=[['s-rule','대출규칙','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>'],['s-rec','추천','<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],['s-money','필요한 돈','<circle cx="12" cy="12" r="9"/><path d="M8.5 9l2 6 1.5-4 1.5 4 2-6M8 12h8"/>'],['s-price','시세','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'],['s-safe','사기예방','<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'],['s-chg','바뀐점','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['s-road','순서','<path d="M6 4h12M6 12h12M6 20h12"/><circle cx="3" cy="4" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="20" r="1"/>']];
-function buildDock(){const d=$('#dock');d.innerHTML='<div class="dk-in">'+SECS.map(s=>'<a href="#'+s[0]+'" data-go="'+s[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s[2]+'</svg><span>'+s[1]+'</span></a>').join('')+'<button type="button" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위</span></button></div>'}
+function buildDock(L){L=L||SECS;const d=$('#dock');d.innerHTML='<div class="dk-in">'+L.map(s=>'<a href="#'+s[0]+'" data-go="'+s[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s[2]+'</svg><span>'+s[1]+'</span></a>').join('')+'<button type="button" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위</span></button></div>'}
 function dockOn(on){$('#dock').classList.toggle('on',on);document.body.classList.toggle('has-dock',on);$('#prog').style.display=on?'':'none'}
 window.addEventListener('scroll',()=>{if(!document.body.classList.contains('has-dock'))return;const h=document.documentElement.scrollHeight-innerHeight;$('#prog i').style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
 
@@ -700,7 +858,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(t.dataset.pv!==undefined&&wz){$('#wv').value=t.dataset.pv;t.style.background='var(--coral)';t.style.color='#fff';setTimeout(()=>answer(t.dataset.pv),RM?0:200);return}
   if(t.id==='wback'&&wz){const h=wz.hist.pop();wz.u=h.u;wz.dir='l';stepWiz(h.i);return}
   if(t.id==='wstop'&&wz){const u=wz.u;wz=null;showResults(u);return}
-  if(t.id==='redo'||t.id==='redo2'){startWiz('none');return}
+  if(t.id==='redo'||t.id==='redo2'){startWiz(U&&isInv(U)?U.goal:'none');return}
+  if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;auBidRun();jump('s-au-bid')}return}
   if(t.id==='home'){wz=null;home();return}
   if(t.id==='restart'){startWiz('none');return}
   if(t.dataset.p){openSheet(t.dataset.p);return}
@@ -715,13 +874,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
 $('#ov').addEventListener('click',closeSheet);
 document.addEventListener('toggle',e=>{if(e.target.open)e.target.querySelectorAll('.rv:not(.in)').forEach((x,i)=>setTimeout(()=>x.classList.add('in'),RM?0:i*60))},true);
 document.addEventListener('submit',e=>{if(e.target.id==='wnum'){e.preventDefault();answer($('#wv').value)}if(e.target.id==='sc'||e.target.id==='lc')e.preventDefault()});
-document.addEventListener('input',e=>{if(e.target.closest('#mnf'))calcMoney();if(e.target.closest('#lc'))calcLoan();if(e.target.closest('#sc'))calcScore()});
+document.addEventListener('input',e=>{const f=e.target.closest('form');if(f){if(f.id==='rdf')rdJudge();if(f.id==='rdc'){if(e.target.id==='rc-years')e.target.dataset.touched=1;rdCalcRun()}if(f.id==='auf'){auBidRun();auRightRun()}if(f.id==='arf')auRightRun()}if(e.target.closest('#mnf'))calcMoney();if(e.target.closest('#lc'))calcLoan();if(e.target.closest('#sc'))calcScore()});
 document.addEventListener('change',e=>{if(e.target.closest('#ck')){store.set('jg-ck',Object.fromEntries($$('#ck input').map(x=>[x.dataset.i,x.checked])));ckRes()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))closeSheet();$('#tip').classList.remove('on')}});
 
 /* ---------- 시작 ---------- */
-Promise.all(['policies','changelog','glossary','sources','prices','fraud','regions','loanrules'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw new Error(n);return r.json()})))
- .then(([p,c,g,s,pr,fr,rg,lr])=>{D={p,c,g,s,pr,fr,rg,lr,src:Object.fromEntries(s.sources.map(x=>[x.id,x]))};loadConfig();[pr.sources,fr.sources,rg.sources,lr.sources].forEach(o=>Object.entries(o).forEach(([k,v])=>D.src[k]={id:k,...v}));
+Promise.all(['policies','changelog','glossary','sources','prices','fraud','regions','loanrules','invest'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw new Error(n);return r.json()})))
+ .then(([p,c,g,s,pr,fr,rg,lr,inv])=>{D={p,c,g,s,pr,fr,rg,lr,inv,src:Object.fromEntries(s.sources.map(x=>[x.id,x]))};loadConfig();[pr.sources,fr.sources,rg.sources,lr.sources,inv.sources].forEach(o=>Object.entries(o).forEach(([k,v])=>D.src[k]={id:k,...v}));
    buildTerms();buildDock();$('#ver').textContent='데이터 기준일 '+p.version+' · 시세 '+pr.week+' · 정책 변경 마지막 확인 '+c.lastChecked;
    $('#slist').innerHTML=[1,2].map(t=>'<p><b>'+(t===1?'1차 출처 (정부·공공기관)':'2차 출처 (언론·정리 사이트)')+'</b></p>'+Object.values(D.src).filter(x=>x.tier===t).map(x=>'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a> · '+esc(x.publisher)+'</p>').join('')).join('');
    home()})
