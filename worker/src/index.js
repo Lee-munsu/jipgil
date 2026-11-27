@@ -37,7 +37,7 @@ export default {
       const trades = lists.flat();
       const body = kind === 'sale' ? summarize(trades, meta) : summarizeRent(trades, meta);
       const res = json(body, 200, { ...cors, 'Cache-Control': 'public, max-age=43200' });
-      ctx.waitUntil(cache.put(cacheKey, res.clone()));
+      if (trades.length) ctx.waitUntil(cache.put(cacheKey, res.clone())); // 빈 결과는 저장하지 않아요
       return res;
     } catch (e) {
       return json({ error: '실거래가를 불러오지 못했어요', detail: String(e.message || e) }, 502, cors);
@@ -65,10 +65,14 @@ async function fetchMonth(key, lawd, ymd, ep = ENDPOINT, parse = parseItems) {
   for (let page = 1; page <= 10; page++) {
     const q = new URLSearchParams({ serviceKey: key, LAWD_CD: lawd, DEAL_YMD: ymd, numOfRows: '1000', pageNo: String(page) });
     const r = await fetch(`${ep}?${q}`);
-    if (!r.ok) throw new Error(`공공데이터포털 응답 ${r.status}`);
     const xml = await r.text();
+    const api = ep === ENDPOINT ? '매매' : '전월세';
+    if (!r.ok) throw new Error(`${api} API 응답 ${r.status}: ${xml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120)}`);
+    const auth = tag(xml, 'returnAuthMsg') || tag(xml, 'errMsg');
+    if (auth && !/NORMAL/.test(auth)) throw new Error(`${api} API 인증 오류: ${auth} ${tag(xml, 'returnReasonCode')}`);
     const code = tag(xml, 'resultCode');
-    if (code && code !== '00' && code !== '000') throw new Error(`공공데이터포털 오류 ${code} ${tag(xml, 'resultMsg') || ''}`);
+    if (code && code !== '00' && code !== '000') throw new Error(`${api} API 오류 ${code} ${tag(xml, 'resultMsg') || ''}`);
+    if (!/<items|<item>/.test(xml)) throw new Error(`${api} API 응답 형식이 달라요: ${xml.replace(/\s+/g, ' ').slice(0, 120)}`);
     const items = parse(xml);
     all.push(...items);
     const total = parseInt(tag(xml, 'totalCount') || '0', 10);
