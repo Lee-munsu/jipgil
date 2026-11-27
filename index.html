@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>집길 부동산 길잡이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 동네 언니·형이 차근차근 알려주는 말투. 따뜻하지만 숫자는 정확하게.
+   IDEA: 손님을 맞는 작은 집 — 문을 열면(상황 선택) 몇 가지를 묻고, 나에게 맞는 혜택을 상자처럼 하나씩 꺼내 보여줘요.
+   PICTURE: 첫 화면의 둥근 집 그림(코랄 지붕, 노란 창). 결과 화면은 추천 카드 3장이 주인공.
+   COLOUR and TYPE: 아이보리 바탕, 코랄 하나, 버터 노랑 보조. 제목 Jua(둥근 글꼴), 본문·숫자 Gothic A1.
+   LAYOUT: 가운데 한 기둥(최대 720px). 결과는 위에 섹션 바로가기, 상세는 아래에서 올라오는 시트. */
+:root{color-scheme:light;
+--bg:#fbf6ef;--card:#ffffff;--ink:#2e2622;--mute:#7a6c63;
+--line:#f0e5d9;--soft:#f7efe5;--coral:#ff7a59;--coralink:#c4471f;
+--peach:#ffe9df;--butter:#fff3cf;--butterink:#8a6400;--blue:#4c74d6;
+--sh:0 1px 2px rgba(80,50,30,.06),0 8px 24px rgba(80,50,30,.08);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Gothic A1",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--coralink)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4.5vw,16px)}
+.disp{font-family:"Jua","Gothic A1",sans-serif;font-weight:400;letter-spacing:-.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:inline-flex;align-items:center;gap:8px;font:400 24px/1 "Jua",sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;padding:8px 0;min-height:44px}
+.logo svg{width:28px;height:28px}
+.ghost{border:0;background:none;color:var(--mute);font-size:14px;font-weight:700;cursor:pointer;min-height:44px;padding:0 6px}
+.btn{border:0;border-radius:16px;padding:12px 20px;min-height:48px;cursor:pointer;font-weight:700;font-size:15px;background:var(--soft);transition:transform .15s var(--ease),background .2s}
+.btn:active,.sit:active,.opt:active,.row-item:active,.rec:active{transform:scale(.97)}
+.btn.pri{background:var(--coral);color:#fff}
+.btn:focus-visible,.sit:focus-visible,.opt:focus-visible,.row-item:focus-visible,.rec:focus-visible,.chip:focus-visible,.term:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center;padding:18px 0 8px}
+.hero h1{font-size:clamp(32px,6.4vw,48px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{color:var(--mute);margin:0;font-size:16px}
+.house{width:100%;max-width:260px;justify-self:center;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.q-title{font-size:22px;margin:26px 0 12px}
+.sits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sit{border:0;background:var(--card);border-radius:24px;padding:18px;min-height:128px;cursor:pointer;text-align:left;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px;transition:transform .2s var(--ease),box-shadow .2s}
+.sit:hover{transform:translateY(-3px)}
+.sit .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--peach)}
+.sit .ic svg{width:24px;height:24px;color:var(--coralink)}
+.sit:nth-child(2) .ic,.sit:nth-child(4) .ic{background:var(--butter)}.sit:nth-child(2) .ic svg,.sit:nth-child(4) .ic svg{color:var(--butterink)}
+.sit b{font:400 21px/1.25 "Jua",sans-serif}.sit span{font-size:14px;color:var(--mute)}
+.sit.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;background:var(--soft);box-shadow:none}
+.sit.wide b{font-size:18px}.sit.wide svg{width:22px;height:22px;flex:none;color:var(--mute)}
+.resume{margin-top:12px;display:flex;justify-content:center}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;color:var(--mute);font-size:13px;margin:22px 0 8px}
+/* wizard */
+.wiz{background:var(--card);border-radius:28px;padding:22px 20px 18px;box-shadow:var(--sh);margin-top:8px;overflow:hidden}
+.wtop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.bar{flex:1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--coral);border-radius:4px;transition:width .45s var(--ease)}
+.wcount{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+.wq{font-size:clamp(24px,5vw,30px);line-height:1.3;margin:0 0 6px}
+.whint{color:var(--mute);font-size:14px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid transparent;background:var(--soft);border-radius:18px;padding:16px 18px;min-height:56px;text-align:left;cursor:pointer;font-weight:700;font-size:16px;transition:background .2s,border-color .2s,transform .15s var(--ease)}
+.opt:hover{border-color:var(--coral)}
+.opt.picked{background:var(--coral);color:#fff}
+.numbox{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:18px;padding:6px 8px 6px 18px}
+.numbox input::-webkit-outer-spin-button,.numbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.numbox input{-moz-appearance:textfield;appearance:textfield;flex:1;border:0;outline:0;background:none;font-size:22px;font-weight:800;min-height:52px}
+.numbox span{color:var(--mute);font-weight:700}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chip{border:0;background:var(--peach);color:var(--coralink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:700;font-size:14px;transition:transform .15s var(--ease),background .2s}
+.wfoot{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+.in-r{animation:inR .4s var(--ease)}.in-l{animation:inL .4s var(--ease)}
+@keyframes inR{from{opacity:0;transform:translateX(36px)}}@keyframes inL{from{opacity:0;transform:translateX(-36px)}}
+/* results */
+.snav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin:0 calc(-1 * max(4.5vw,16px));padding:10px max(4.5vw,16px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.snav a{flex:none;text-decoration:none;color:var(--mute);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center;transition:background .25s,color .25s}
+.snav a.on{background:var(--ink);color:var(--bg)}
+.prof{background:var(--card);border-radius:24px;padding:16px 18px;box-shadow:var(--sh);margin:6px 0 8px}
+.prof .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.prof .tags span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
+.prof .note{color:var(--mute);font-size:13px;margin:0 0 10px}
+section.blk{padding:26px 0 6px}
+.h2{font-size:clamp(24px,5vw,30px);line-height:1.25;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.recs{display:grid;gap:12px}
+.rec{border:0;width:100%;text-align:left;cursor:pointer;background:var(--card);border-radius:26px;padding:20px;box-shadow:var(--sh);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;transition:transform .2s var(--ease)}
+.rec:hover{transform:translateY(-3px)}
+.rank{grid-row:1/span 3;width:44px;height:44px;border-radius:14px;background:var(--coral);color:#fff;display:grid;place-items:center;font:400 22px "Jua",sans-serif}
+.rec:nth-child(2) .rank{background:#ffa07f}.rec:nth-child(3) .rank{background:#ffc3a8;color:#7a3a22}
+.rec h3{margin:0;font-size:19px;line-height:1.35}
+.why{display:inline-flex;align-self:start;justify-self:start;background:var(--butter);color:var(--butterink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px}
+.nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
+.nums .l{display:block;font-size:12px;color:var(--mute);font-weight:500}.rec>*:not(.rank){grid-column:2}.nums div b{font-size:20px;font-weight:800;white-space:nowrap}
+.more{color:var(--coralink);font-size:14px;font-weight:700;margin-top:6px}
+.list{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden}
+.row-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;text-align:left;cursor:pointer;padding:16px 18px;border-bottom:1px solid var(--line);min-height:64px;transition:background .2s,transform .15s var(--ease)}
+.row-item:last-child{border-bottom:0}.row-item:hover{background:var(--soft)}
+.row-item .t{flex:1}.row-item .t b{display:block;font-size:16px}.row-item .t span{display:block;font-size:13px;color:var(--mute)}
+.row-item svg{width:18px;height:18px;color:var(--mute);flex:none}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.b-ok{background:var(--peach);color:var(--coralink)}.b-q{background:var(--butter);color:var(--butterink)}.b-no{background:var(--soft);color:var(--mute)}.b-cat{background:var(--soft);color:var(--mute)}
+details.fold{margin-top:12px}details.fold>summary{cursor:pointer;color:var(--mute);font-weight:700;padding:10px 4px;min-height:44px;list-style:none}
+details.fold>summary::before{content:"＋ "}details.fold[open]>summary::before{content:"－ "}
+.card{background:var(--card);border-radius:24px;padding:18px 20px;box-shadow:var(--sh);margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.kpi{background:var(--card);border-radius:20px;padding:14px;box-shadow:var(--sh)}
+.kpi span{display:block;font-size:13px;color:var(--mute);font-weight:500}.kpi b{display:block;font-size:clamp(22px,5vw,28px);font-weight:800;white-space:nowrap}.kpi small{display:block;font-size:12px;color:var(--mute)}
+.kpi.me{background:var(--peach);box-shadow:none}
+.up{color:var(--coralink)}.dn{color:var(--blue)}
+.dv{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.dv .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dv.me .lab{font-weight:800}.dv b{text-align:right;white-space:nowrap}
+.track{position:relative;height:12px;background:var(--soft);border-radius:6px}.track::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute);opacity:.4}
+.track i{position:absolute;top:0;bottom:0;border-radius:6px;width:0;transition:width .9s var(--ease) .1s}.in .track i{width:var(--w)}
+.track i.u{background:var(--coral)}.track i.d{background:var(--blue)}.track i.z{background:var(--mute)}
+.tog{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px}
+.tog button{border:0;background:none;border-radius:999px;padding:6px 14px;min-height:36px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mute);transition:background .25s,color .25s}
+.tog button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.lnk{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:16px;padding:12px 16px;margin:8px 0;text-decoration:none;color:var(--ink);min-height:52px;transition:transform .15s var(--ease)}
+.lnk:active{transform:scale(.98)}.lnk b{font-size:15px}.lnk span{display:block;font-size:13px;color:var(--mute)}.lnk svg{width:18px;height:18px;flex:none;color:var(--coralink)}
+.tl{position:relative;padding-left:22px}.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--line);border-radius:1px}
+.tl .card{position:relative}.tl .card::before{content:"";position:absolute;left:-22px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--bg)}
+.tl .card.soon::before{background:var(--butterink)}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.ba>span:not(.arr){background:var(--soft);border-radius:12px;padding:8px 10px}.ba .bef{color:var(--mute);text-decoration:line-through}.ba .arr{color:var(--coral);font-weight:800}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps>li{position:relative;padding:0 0 14px 52px;counter-increment:s}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:36px;height:36px;border-radius:12px;background:var(--peach);color:var(--coralink);display:grid;place-items:center;font:400 18px "Jua",sans-serif}
+.steps>li::after{content:"";position:absolute;left:17px;top:42px;bottom:2px;width:2px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps details>summary{cursor:pointer;list-style:none;font-weight:800;font-size:17px;padding:6px 0;min-height:44px}
+.steps details>summary::after{content:" ＋";color:var(--mute);font-weight:500}.steps details[open]>summary::after{content:" －"}
+.steps ul{margin:4px 0 8px;padding-left:18px;color:var(--ink)}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck label:last-child{border:0}.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--coral)}
+.ckbar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin:6px 0 4px}.ckbar i{display:block;height:100%;background:var(--coral);transition:width .4s var(--ease)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.field{margin:0 0 12px}.field label{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:4px}
+.field input{width:100%;min-height:48px;border:0;border-radius:14px;padding:0 14px;background:var(--soft);font-size:16px}
+.big{font:800 clamp(56px,12vw,80px)/1 "Gothic A1",sans-serif;color:var(--coral)}
+.meter{height:10px;background:var(--soft);border-radius:5px;margin:4px 0 10px;overflow:hidden}.meter i{display:block;height:100%;background:var(--coral);border-radius:5px;transition:width .5s var(--ease)}
+.src{font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px}.src a{text-decoration:none;color:var(--mute)}.src a b{color:var(--coralink)}
+.term{border:0;background:none;padding:0;color:inherit;border-bottom:1.5px dashed var(--coral);cursor:help;font:inherit}
+.again{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:28px 0 8px}
+footer{color:var(--mute);font-size:13px;padding:24px 0 48px;border-top:1px solid var(--line);margin-top:24px}
+footer details summary{cursor:pointer;font-weight:700;min-height:44px;padding:10px 0}
+footer .sl p{margin:6px 0}
+
+/* dock & progress */
+.prog{position:fixed;left:0;right:0;top:0;height:3px;z-index:15;background:transparent}.prog i{display:block;height:100%;width:0;background:var(--coral);border-radius:0 3px 3px 0}
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(560px,calc(100% - 20px));z-index:12;transition:transform .45s var(--ease)}
+.dock.on{transform:translate(-50%,0)}.sheet-open .dock{transform:translate(-50%,140%)}
+.dk-in{display:flex;gap:2px;background:rgba(46,38,34,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:6px;overflow-x:auto;scrollbar-width:none;box-shadow:0 10px 30px rgba(46,38,34,.25)}
+.dk-in a,.dk-in button{flex:1 1 0;min-width:0;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 1px;min-height:52px;border-radius:16px;color:#d9ccc1;text-decoration:none;font-size:10.5px;letter-spacing:-.02em;font-weight:700;border:0;background:none;cursor:pointer;transition:background .25s,color .25s,transform .15s var(--ease)}
+.dk-in svg{width:20px;height:20px}.dk-in a.on{background:var(--coral);color:#fff}.dk-in a:active,.dk-in button:active{transform:scale(.94)}
+.dk-in button{color:#fff;background:rgba(255,255,255,.08)}
+body.has-dock footer{padding-bottom:110px}
+@media(min-width:1100px){.dock{left:auto;right:max(20px,calc((100vw - 720px)/2 - 190px));top:50%;bottom:auto;width:156px;transform:translate(220%,-50%)}.dock.on{transform:translate(0,-50%)}.sheet-open .dock{transform:translate(220%,-50%)}
+ .dk-in a,.dk-in button{flex:none}.dk-in{flex-direction:column;background:#fff;box-shadow:var(--sh);border-radius:24px;padding:8px}.dk-in a,.dk-in button{flex-direction:row;justify-content:flex-start;gap:10px;font-size:14px;min-height:44px;color:var(--mute);padding:8px 12px}
+ .dk-in a.on{background:var(--peach);color:var(--coralink)}.dk-in button{background:var(--soft);border-radius:12px;color:var(--ink);margin-top:4px}body.has-dock footer{padding-bottom:48px}}
+/* safety */
+.r333{display:grid;gap:10px}
+.stg{background:var(--soft);border-radius:18px;padding:12px 14px 10px 54px;position:relative}
+.stg .sn{position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:10px;background:var(--coral);color:#fff;display:grid;place-items:center;font:400 17px "Jua",sans-serif}
+.stg b{font-size:16px}.stg ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.types{display:grid;gap:10px}
+.type{background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:4px 18px}
+.type summary{cursor:pointer;list-style:none;padding:12px 0;min-height:52px;display:flex;flex-direction:column}
+.type summary b{font-size:16px}.type summary b::after{content:" ＋";color:var(--coral)}.type[open] summary b::after{content:" －"}
+.type summary span{font-size:13px;color:var(--mute)}
+.type p{margin:0 0 8px;font-size:15px}.type .pv{background:var(--peach);border-radius:12px;padding:10px 12px}
+ul.chk{list-style:none;padding:0;margin:0}ul.chk li{position:relative;padding:5px 0 5px 28px;font-size:15px}ul.chk li::before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--peach);color:var(--coralink);display:grid;place-items:center;font-size:12px;font-weight:800}
+.help{background:var(--butter);box-shadow:none}
+.tels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tel{background:#fff;border-radius:16px;padding:10px 12px}.tel b{display:block;font-size:20px;font-weight:800;white-space:nowrap;color:var(--coralink)}.tel span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+@media(max-width:400px){.tels{grid-template-columns:minmax(0,1fr)}}
+
+/* fold */
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sec-h h2{margin:0}
+.tgl{flex:none;display:inline-flex;align-items:center;gap:4px;border:0;background:var(--card);box-shadow:var(--sh);border-radius:999px;padding:0 12px 0 14px;min-height:40px;font-size:13px;font-weight:800;color:var(--mute);cursor:pointer;transition:transform .15s var(--ease)}
+.tgl svg{width:18px;height:18px;transition:transform .35s var(--ease)}.closed .tgl svg{transform:rotate(-90deg)}.tgl:active{transform:scale(.95)}
+.sec-b{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s var(--ease)}
+.closed .sec-b{grid-template-rows:0fr}
+.sec-in{min-height:0;overflow:hidden;padding:8px 14px 30px;margin:0 -14px -30px;transition:padding .45s var(--ease),margin .45s var(--ease)}
+.closed .sec-in{padding-top:0;padding-bottom:0;margin-bottom:0}
+section.blk.closed{padding-bottom:4px}
+.foldall{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* region grid in wizard */
+.opts.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* local price */
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.wk span{color:var(--mute);font-size:13px;font-weight:700;grid-row:1}.wk b{font-size:28px;font-weight:800;grid-row:2;white-space:nowrap}
+.ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ptile{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--sh)}
+.ptile:first-child{grid-column:1/-1;background:var(--peach);box-shadow:none}
+.ptile span{display:block;font-size:13px;color:var(--mute);font-weight:700}.ptile b{display:block;font-size:clamp(19px,4.6vw,24px);font-weight:800;line-height:1.3;margin:2px 0}.ptile small{display:block;font-size:12px;color:var(--mute);line-height:1.4}
+.ptile.none b{color:var(--mute);font-size:16px}.ptiles .ptile:nth-child(even):last-child{grid-column:1/-1}
+.lead{margin-top:12px}.lead h3{font-size:20px;margin:8px 0 2px}
+/* hot fraud */
+.type.hot{border:2px solid var(--coral)}.type.hot summary span{color:var(--coralink);font-weight:700}
+/* fab + dict */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:13;display:flex;align-items:center;gap:6px;border:0;background:var(--coral);color:#fff;border-radius:999px;padding:0 18px 0 14px;height:52px;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 8px 22px rgba(255,122,89,.45);transition:bottom .45s var(--ease),transform .15s var(--ease)}
+.fab svg{width:22px;height:22px}.fab:active{transform:scale(.94)}
+body.has-dock .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+.sheet-open .fab{transform:scale(0);pointer-events:none}
+@media(min-width:1100px){body.has-dock .fab{bottom:24px}.fab{right:max(20px,calc((100vw - 720px)/2 - 190px))}}
+.dsearch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:16px;padding:0 14px;box-shadow:var(--sh);margin:10px 0 4px}
+.dsearch svg{width:20px;height:20px;color:var(--mute);flex:none}.dsearch input{flex:1;border:0;outline:0;background:none;font-size:17px;min-height:52px}
+.dlist{display:grid;gap:8px;margin-top:10px}
+.dterm{background:var(--card);border-radius:16px;box-shadow:var(--sh);overflow:hidden}
+.dterm button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;text-align:left;padding:12px 16px;min-height:52px;cursor:pointer}
+.dterm button b{font-size:16px}.dterm button span{flex:1;font-size:13px;color:var(--mute)}.dterm button svg{width:18px;height:18px;color:var(--mute);margin-left:auto;transition:transform .3s var(--ease)}
+.dterm p{display:none;margin:0;padding:0 16px 14px;font-size:15px}.dterm.open p{display:block;animation:inR .3s var(--ease)}.dterm.open button svg{transform:rotate(180deg)}
+
+/* rules */
+.rtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.rt{background:var(--soft);border-radius:16px;padding:12px 14px}.rt span{display:block;font-size:12px;color:var(--mute);font-weight:700}.rt b{display:block;font-size:24px;font-weight:800;line-height:1.25}.rt small{display:block;font-size:12px;color:var(--mute);line-height:1.35}
+.lcf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lres{background:var(--peach);border-radius:18px;padding:14px 16px;margin-top:4px}.lres span,.lneed span{display:block;font-size:13px;color:var(--mute);font-weight:700}.lres b{display:block;font-size:clamp(30px,7vw,40px);font-weight:800;color:var(--coralink);line-height:1.2}.lres small,.lneed small{display:block;font-size:13px;color:var(--mute)}
+.lbars{display:grid;gap:6px;margin:12px 0}.lb{display:grid;grid-template-columns:6.5em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:13px}.lb i{display:block;height:10px;border-radius:5px;background:var(--line);transition:width .5s var(--ease)}.lb.on i{background:var(--coral)}.lb.on span,.lb.on b{color:var(--coralink);font-weight:800}.lb b{text-align:right;white-space:nowrap}
+.rk{flex:none;width:28px;height:28px;border-radius:9px;background:var(--soft);color:var(--mute);display:grid;place-items:center;font:400 15px "Jua",sans-serif}
+.mrange{background:var(--peach);border-radius:18px;padding:14px 16px}.mrange span{display:block;font-size:13px;color:var(--mute);font-weight:700}.mrange b{display:block;font-size:clamp(26px,6.4vw,36px);font-weight:800;color:var(--coralink);line-height:1.25}.mrange small{display:block;font-size:13px;color:var(--mute)}
+.mbar{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:14px 0 6px}.mbar .band{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--coral);opacity:.85;transition:left .5s var(--ease),width .5s var(--ease)}.mbar .me{position:absolute;top:-5px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink,#2b2b2b);transition:left .5s var(--ease)}
+.mhave{margin:6px 0 4px;font-size:14px;padding:10px 12px;border-radius:12px}.mhave.ok{background:#e3f4e6}.mhave.mid{background:var(--butter)}.mhave.bad{background:#ffe3dc}
+.mh{margin:16px 0 8px;font-size:15px}
+.mleg{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:0 0 4px}.mleg i{display:inline-block;width:12px;height:8px;border-radius:3px;margin-right:5px;vertical-align:middle}.mleg .l1{background:var(--coral)}.mleg .l2{width:3px;height:12px;background:var(--ink)}
+.mopt{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}.mopt.off{opacity:.55}.mo-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.mo-h b{font-size:15px}
+.mo-n{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 2px;font-size:13px;color:var(--mute)}.mo-n b{color:var(--ink,#2b2b2b);font-size:15px;font-weight:800}.mopt small{display:block;font-size:12px;color:var(--mute)}
+.mben{font-size:13px;background:var(--soft);border-radius:12px;padding:8px 12px;margin:8px 0}
+.mfold{margin-top:10px}.mlist{list-style:none;padding:0;margin:8px 0 0}.mlist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.mlist b{white-space:nowrap}
+
+.lneed{background:var(--butter);border-radius:16px;padding:12px 16px}.lneed b{display:block;font-size:24px;font-weight:800}
+.card.soft{background:var(--soft);box-shadow:none}
+.grid3{display:grid;grid-template-columns:4em repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.gh{font-size:12px;font-weight:800;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center}
+.gc{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;box-shadow:var(--sh)}.gc b{display:block;font-size:16px;font-weight:800}.gc small{font-size:11px;color:var(--mute)}
+@media(max-width:600px){.lcf{grid-template-columns:minmax(0,1fr)}}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
+.rv.in{opacity:1;transform:none}
+/* sheet */
+.ov{position:fixed;inset:0;background:rgba(40,25,15,.38);opacity:0;pointer-events:none;transition:opacity .3s;z-index:20}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:min(680px,100%);max-height:90vh;transform:translate(-50%,104%);transition:transform .45s var(--ease);background:var(--bg);border-radius:28px 28px 0 0;z-index:21;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(40,25,15,.18)}
+.sheet.on{transform:translate(-50%,0)}
+.sh-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 4px 20px}
+.grab{position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--line)}
+.xbtn{border:0;background:var(--soft);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;margin-top:6px}
+.sh-body{overflow-y:auto;padding:0 20px 28px;overscroll-behavior:contain}
+.sh-body h2{font-size:clamp(26px,5.4vw,32px);line-height:1.25;margin:4px 0 6px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+.tile{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}.tile span{display:block;font-size:12px;color:var(--mute);font-weight:700}.tile b{display:block;font-size:15px;line-height:1.45;margin-top:2px}
+.sh-sec{margin:20px 0 0}.sh-sec h4{font-size:15px;margin:0 0 8px;color:var(--coralink)}
+.call{background:var(--butter);color:var(--ink);border-radius:16px;padding:12px 14px;font-size:15px}
+ul.cond{list-style:none;padding:0;margin:0}ul.cond li{position:relative;padding:4px 0 4px 30px;font-size:15px}
+ul.cond li::before{position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800}
+li.y::before{content:"✓";background:var(--peach);color:var(--coralink)}li.n::before{content:"✕";background:var(--soft);color:var(--mute)}li.q::before{content:"?";background:var(--butter);color:var(--butterink)}
+li.n{color:var(--mute);text-decoration:line-through}
+ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
+ul.docs{list-style:none;padding:0;margin:0;display:grid;gap:6px}ul.docs li{background:var(--card);border-radius:12px;padding:8px 12px;font-size:14px;box-shadow:var(--sh)}
+#tip{position:fixed;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;pointer-events:none;width:min(520px,calc(100% - 24px));background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 18px;z-index:30;transition:opacity .25s,transform .3s var(--ease)}
+#tip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#tip button{float:right;border:0;background:none;color:inherit;font-size:22px;min-width:44px;min-height:32px;cursor:pointer}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr) 108px;gap:8px}.hero .house{max-width:108px}.hero h1{font-size:34px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.score{grid-template-columns:minmax(0,1fr)}.ba{grid-template-columns:minmax(0,1fr)}.ba .arr{display:none}.sit{min-height:116px;padding:16px}.sit b{font-size:19px}.dv{grid-template-columns:5.2em minmax(0,1fr) 4.4em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.track i{width:var(--w)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><button class="logo" id="home" type="button" aria-label="처음으로"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 15 16 6l11 9" fill="none" stroke="#ff7a59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 13.5V26h16V13.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="13" y="17" width="6" height="9" rx="2" fill="#ffc861"/></svg>집길</button><button class="ghost" id="restart" type="button" hidden>처음부터 다시</button></header>
+  <main id="app"><p class="sub" id="status">불러오는 중이에요...</p></main>
+  <footer><p>집길은 공개 자료를 모아 정리한 참고용 정보예요. 실제 자격·금리·한도는 기금e든든, 한국주택금융공사, 은행, 지자체 공고에서 꼭 확인하세요. 대출이나 투자를 권하지 않아요.</p><p id="ver"></p><details><summary>참고한 출처 전체 보기</summary><div class="sl" id="slist"></div></details></footer>
+</div>
+<button class="fab" id="dictbtn" type="button" aria-label="부동산 용어 사전 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>용어</span></button>
+<div class="prog" id="prog" style="display:none"><i></i></div><nav class="dock" id="dock" aria-label="결과 바로가기"></nav>
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><span class="grab"></span><div class="sh-top"><span></span><button class="xbtn" id="shx" type="button" aria-label="닫기">×</button></div><div class="sh-body" id="shb"></div></div>
+<div id="tip" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const won=v=>{if(v==null)return '?';if(v>=10000){const e=Math.floor(v/10000),r=v%10000;return e+'억'+(r?' '+r.toLocaleString()+'만':'')+'원'}return v.toLocaleString()+'만원'};
+const CAT={buy:'집 구입',jeonse:'전세',monthly:'월세',save:'저축·청약'};
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+const EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+let D=null,termRe=null,U=null,R=null;
+
+/* ---------- 규칙 판정 ---------- */
+function ev(r,u){
+  if(r.all||r.any){const k=r.all?'all':'any',res=r[k].map(x=>ev(x,u));
+    if(k==='all')return res.includes(false)?false:res.includes(null)?null:true;
+    return res.includes(true)?true:res.includes(null)?null:false}
+  if(r.check===false)return null;
+  const v=u[r.field];if(v===undefined||v===null)return r.optional?true:null;
+  return r.op==='lte'?v<=r.value:r.op==='gte'?v>=r.value:v===r.value}
+const desc=r=>r.all?[...new Set(r.all.map(desc))].join(' + '):r.any?r.any.map(desc).map((s,i)=>i?s.replace(/^또는\s*/,''):s).join(' 또는 '):r.label;
+function judge(p,u){return{ok:ev(p.rules,u),rows:p.rules.all.map(r=>{const o=ev(r,u);const om=!r.all&&!r.any&&r.optional&&u[r.field]==null;return{label:desc(r),cls:o===false?'n':(o===null||om)?'q':'y',est:r.estimate}})}}
+function derive(u0){const u={...u0};
+  if(u.married===false){u.spouseIncome=0;u.newlywed=false;if(u.children==null&&u.newborn==null){u.children=0;u.newborn=false}if(u.myIncome!=null&&u.householdIncome==null)u.householdIncome=u.myIncome}
+  if(u.myIncome!=null&&u.spouseIncome!=null&&u.householdIncome==null)u.householdIncome=u.myIncome+u.spouseIncome;
+  if(u.married&&u.myIncome!=null&&u.spouseIncome!=null)u.lowerIncome=Math.min(u.myIncome,u.spouseIncome);
+  else if(u.married===false&&u.myIncome!=null)u.lowerIncome=u.myIncome;
+  if(u.homeless==null)u.homeless=true;if(u.firstHome==null&&u.homeless)u.firstHome=true;
+  if(u.region)u.capital=['서울','경기','인천'].includes(u.region);
+  u.zone=(u.region==='서울'||u.regulated)?'regulated':u.capital?'capital':'local';u.zoneGuess=u.region==='경기'&&!u.district;
+  if(u.newborn&&!u.children)u.children=1;
+  return u}
+
+/* ---------- 용어 ---------- */
+function buildTerms(){const t=D.g.terms.map(x=>x.term).sort((a,b)=>b.length-a.length);termRe=new RegExp('('+t.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','g')}
+const lt=s=>esc(s).replace(termRe,m=>'<button type="button" class="term" data-t="'+m+'">'+m+'</button>');
+function showTip(t){const g=D.g.terms.find(x=>x.term===t);if(!g)return;const tip=$('#tip');tip.innerHTML='<button type="button" id="tipx" aria-label="닫기">×</button><b>'+esc(g.term)+'</b>'+(g.full?' · '+esc(g.full):'')+'<p style="margin:6px 0 0">'+esc(g.short)+'</p>';tip.classList.add('on');clearTimeout(showTip.t);showTip.t=setTimeout(()=>tip.classList.remove('on'),7000)}
+
+/* ---------- 모션 도우미 ---------- */
+let io=null;
+function reveal(root){const els=[...(root||document).querySelectorAll('.rv:not(.in)')];
+  if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));countUp(root);return}
+  if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');countUp(e.target);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(e=>io.observe(e))}
+function countUp(root){(root||document).querySelectorAll('[data-n]:not([data-done])').forEach(el=>{el.dataset.done=1;const to=+el.dataset.n,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  if(RM){el.textContent=pre+to.toFixed(dec)+suf;return}const t0=performance.now(),dur=800;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=pre+(to*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+
+/* ---------- 홈 ---------- */
+const IC={
+ buy:'<path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+ jeonse:'<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l2 2M14 9l2 2"/>',
+ marry:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ baby:'<circle cx="12" cy="9" r="5"/><path d="M10 9h.01M14 9h.01M10.5 11.2a2 2 0 0 0 3 0M7 20c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
+const HOUSE='<svg class="house" viewBox="0 0 240 220" aria-hidden="true"><ellipse cx="120" cy="204" rx="96" ry="10" fill="var(--line)"/><circle cx="190" cy="46" r="22" fill="#ffc861"/><rect x="48" y="96" width="144" height="104" rx="18" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><path d="M30 104 120 30l90 74" fill="none" stroke="#ff7a59" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="146" y="40" width="20" height="36" rx="5" fill="#ff7a59"/><rect x="102" y="140" width="36" height="60" rx="12" fill="#ff7a59"/><circle cx="130" cy="172" r="3" fill="#fff"/><rect x="66" y="122" width="26" height="26" rx="7" fill="#ffc861"/><rect x="152" y="122" width="26" height="26" rx="7" fill="#ffc861"/><path d="M79 122v26M66 135h26M165 122v26M152 135h26" stroke="var(--card)" stroke-width="3"/><path d="M22 200c0-14 10-22 18-22s16 8 16 22" fill="#ffd9c9"/><path d="M190 200c0-18 12-26 20-26s16 9 16 26" fill="#ffd9c9"/></svg>';
+function home(){U=null;$('#restart').hidden=true;dockOn(false);
+  const saved=store.get('jg-profile');
+  $('#app').innerHTML='<div class="hero rv"><div><h1 class="disp">내 상황에 맞는<br><em>집 지원</em>,<br>쉽게 찾아요</h1><p>몇 가지만 답하면 받을 수 있는 대출·지원금과 신청 방법을 알려드려요.</p></div>'+HOUSE+'</div>'+
+  '<h2 class="q-title disp rv" style="--i:1">지금 어떤 상황이세요?</h2><div class="sits">'+
+  [['buy','처음 집 사요','구입 대출 · 세금 감면'],['jeonse','전세·월세 구해요','전세대출 · 월세 지원'],['marry','결혼 예정이에요','신혼부부 우대'],['baby','아이가 생겼어요','신생아 특례']].map((s,i)=>'<button class="sit rv" style="--i:'+(i+2)+'" type="button" data-s="'+s[0]+'"><span class="ic">'+svg(s[0])+'</span><b>'+s[1]+'</b><span>'+s[2]+'</span></button>').join('')+
+  '<button class="sit wide rv" style="--i:6" type="button" data-s="none"><b>잘 모르겠어요, 처음부터 물어봐 주세요</b>'+ARROW+'</button></div>'+
+  (saved?'<div class="resume rv" style="--i:7"><button class="btn" type="button" id="resume">지난번 결과 다시 보기</button></div>':'')+
+  '<p class="trust rv" style="--i:8"><span>정책 '+D.p.policies.length+'개</span><span>출처 '+D.s.sources.length+'개</span><span>'+esc(D.p.version)+' 기준</span></p>';
+  reveal($('#app'));window.scrollTo({top:0})}
+
+/* ---------- 진단 ---------- */
+const PRE={price:[30000,50000,70000,90000,120000,150000],income:[2000,3000,4000,5000,6000,8000],spouse:[0,2000,3000,4000,5000,6000],assets:[0,3000,5000,10000,20000,30000]};
+const W=[
+ {k:'goal',q:'무엇을 하고 싶으세요?',o:[['buy','집 사기'],['jeonse','전세 구하기'],['monthly','월세 살기'],['save','청약·저축 준비']]},
+ {k:'age',q:'만 나이가 어떻게 되세요?',num:'세',hint:'만 나이로 적어 주세요.'},
+ {k:'mar',q:'결혼하셨나요?',o:[['single','아직 안 했어요'],['new','결혼 7년 이내 또는 결혼 예정'],['old','결혼한 지 7년 넘었어요']]},
+ {k:'myIncome',q:'본인 연소득(세전)은 얼마인가요?',num:'만원',hint:'4천만원이면 4000. 소득이 없으면 0이에요.',pre:'income'},
+ {k:'spouseIncome',q:'배우자 연소득은요?',num:'만원',hint:'소득이 없으면 0이에요.',pre:'spouse',if:u=>u.married},
+ {k:'netAssets',q:'순자산은 얼마쯤인가요?',num:'만원',hint:'예금·보증금 등 가진 돈에서 빚을 뺀 금액이에요. 1억이면 10000.',pre:'assets'},
+ {k:'kids',q:'자녀가 있나요?',o:[['0','없어요'],['1','1명'],['2','2명 이상']]},
+ {k:'nb',q:'최근 2년 안에 출산(입양)했나요?',o:[['y','네'],['n','아니요']],if:u=>u.children>0},
+ {k:'region',q:'어디에 살거나 살 예정인가요?',grid:1,o:[['서울','서울'],['경기','경기'],['인천','인천'],['부산','부산'],['대구','대구'],['대전','대전'],['광주','광주'],['울산','울산'],['세종','세종'],['기타','그 외 도 지역']]},
+ {k:'district',q:'어느 구·시인가요?',hint:'목록에서 고르면 규제지역 여부와 동네 시세를 정확히 알려드려요.',grid:1,dyn:u=>[...(D.rg.regions[u.region]||[]).map(d=>[d.name,d.name]),['','잘 모르겠어요']],if:u=>!!D.rg.regions[u.region]},
+ {k:'housePrice',q:'생각하는 집값은 얼마쯤인가요?',num:'만원',hint:'5억이면 50000. 아직 모르면 아래 "잘 모르겠어요"를 눌러 주세요.',pre:'price',skip:1,if:u=>u.goal==='buy'},
+ {k:'home',q:'집을 가진 적이 있나요?',o:[['never','한 번도 없어요'],['past','예전에 있었지만 지금은 없어요'],['now','지금 집이 있어요']]},
+ {k:'alone',q:'부모님과 따로 사시나요?',o:[['y','네, 따로 살아요'],['n','같이 살아요']],if:u=>u.goal==='monthly'&&u.age<=34}];
+const SIT={buy:[{goal:'buy'},['goal']],jeonse:[{},[],['jeonse','monthly']],marry:[{married:true,newlywed:true},['mar']],baby:[{children:1,newborn:true},['kids','nb']],none:[{},[]]};
+let wz=null;
+function applyA(u,k,v){if(v==='skip'){delete u[k];return}({district:()=>{if(!v){delete u.district;delete u.lawd;delete u.regulated;return}const d=(D.rg.regions[u.region]||[]).find(x=>x.name===v);u.district=v;u.lawd=d&&d.code;u.regulated=!!(d&&d.regulated)},mar:()=>{u.married=v!=='single';u.newlywed=v==='new'},kids:()=>{u.children=+v},nb:()=>{u.newborn=v==='y'},home:()=>{u.homeless=v!=='now';u.firstHome=v==='never'},alone:()=>{u.livingAlone=v==='y'}}[k]||(()=>{u[k]=W.find(s=>s.k===k).num?Math.max(0,+v):v}))()}
+function startWiz(key){dockOn(false);const s=SIT[key]||SIT.none;wz={u:{...s[0]},skip:new Set(s[1]),goals:s[2],i:0,hist:[],dir:'r'};$('#restart').hidden=false;stepWiz(0);window.scrollTo({top:0,behavior:RM?'auto':'smooth'})}
+const vis=i=>{const s=W[i];return !wz.skip.has(s.k)&&(!s.if||s.if(wz.u))};
+function stepWiz(i){while(i<W.length&&!vis(i))i++;if(i>=W.length){const u=wz.u;wz=null;showResults(u);return}wz.i=i;const s=W[i];
+  const tot=W.filter((_,x)=>vis(x)).length,done=wz.hist.length;
+  const opts=s.dyn?s.dyn(wz.u):s.k==='goal'&&wz.goals?s.o.filter(o=>wz.goals.includes(o[0])):s.o;
+  let h='<div class="wiz"><div class="wtop"><div class="bar"><i style="width:'+Math.round(done/Math.max(tot,1)*100)+'%"></i></div><span class="wcount">'+(done+1)+' / '+tot+'</span></div><div class="in-'+wz.dir+'"><h2 class="wq disp">'+esc(s.q)+'</h2>'+(s.hint?'<p class="whint">'+esc(s.hint)+'</p>':'<p class="whint"></p>');
+  h+=opts?'<div class="opts'+(s.grid?' g2':'')+'">'+opts.map(o=>'<button class="opt" type="button" data-a="'+esc(o[0])+'">'+esc(o[1])+'</button>').join('')+'</div>'
+   :'<form id="wnum"><div class="numbox"><input id="wv" type="number" inputmode="numeric" min="0" required aria-label="'+esc(s.q)+'"><span>'+esc(s.num)+'</span><button class="btn pri" type="submit">다음</button></div>'+(s.pre?'<div class="presets">'+PRE[s.pre].map(v=>'<button class="chip" type="button" data-pv="'+v+'">'+(v===0?'0원':won(v))+'</button>').join('')+(s.skip?'<button class="chip" type="button" data-pv="skip" style="background:var(--soft);color:var(--mute)">잘 모르겠어요</button>':'')+'</div>':'')+'</form>';
+  h+='</div><div class="wfoot">'+(wz.hist.length?'<button class="btn" type="button" id="wback">이전</button>':'<span></span>')+'<button class="ghost" type="button" id="wstop">여기까지만 답하고 결과 보기</button></div></div>';
+  $('#app').innerHTML=h;const inp=$('#wv');if(inp&&!('ontouchstart' in window))inp.focus()}
+function answer(v,btn){const s=W[wz.i];if(btn){btn.classList.add('picked');$$('.opt').forEach(b=>b.disabled=true)}
+  setTimeout(()=>{wz.hist.push({i:wz.i,u:{...wz.u}});applyA(wz.u,s.k,v);wz.dir='r';stepWiz(wz.i+1)},btn&&!RM?220:0)}
+
+/* ---------- 추천 ---------- */
+const minRate=s=>{const m=String(s||'').match(/(\d+(?:\.\d+)?)\s*(?:~|%)/);return m?+m[1]:null};
+const maxLim=s=>{const m=String(s||'').match(/(\d+(?:\.\d+)?)\s*억/);return m?+m[1]:0};
+function recommend(list,u){return list.map(x=>{const p=x.p,b=p.benefit;let s=0;const why=[];
+  if(p.category===u.goal)s+=60;else if(['buy','jeonse','monthly'].includes(p.category))s-=30;
+  if(/newborn/.test(p.id)){s+=25;why.push('아이가 있는 가구 전용이라 조건이 가장 좋아요')}
+  else if(/newlywed/.test(p.id)){s+=18;why.push('신혼부부 전용 상품이에요')}
+  else if(p.id==='butim-youth'){s+=15;why.push('청년 전용이라 금리가 더 낮아요')}
+  if(p.region){s+=12;why.push(p.region+'에 살면 더 받는 지원이에요')}
+  if(/이자/.test(b.rate||'')){s+=14;why.push('대출 이자를 대신 내줘요')}
+  else if(b.amount&&p.category==='monthly'){s+=20;why.push('갚지 않아도 되는 현금 지원이에요')}
+  else{const r=minRate(b.rate);if(r!=null){s+=(5-r)*10;why.push('금리가 연 '+r+'%부터 시작해요')}}
+  s+=maxLim(b.limit)*2;
+  if(p.id==='first-home-tax'){s+=8;why.unshift('집 살 때 내는 세금을 바로 깎아줘요')}
+  if(p.category==='save'&&u.goal!=='save')s-=12;
+  return{...x,s,why:why[0]||'조건이 모두 맞아요'}}).sort((a,b)=>b.s-a.s)}
+const dec=n=>(String(n).split('.')[1]||'').length;
+function keyNums(p){const b=p.benefit,out=[];const r=minRate(b.rate),l=maxLim(b.limit);
+  if(/이자/.test(b.rate||'')){const m=b.rate.match(/(\d+(?:\.\d+)?)%/);if(m)out.push(['이자 지원','최대 연 ',+m[1],'%',dec(+m[1])])}
+  else if(r!=null)out.push(['금리','연 ',r,'%~',dec(r)]);
+  if(l)out.push(['한도','최대 ',l,'억원',dec(l)]);
+  const a=String(b.amount||'').match(/월 최대 (\d+)만원/);if(a)out.push(['지원','월 ',+a[1],'만원',0]);
+  const t=String(b.amount||'').match(/최대 (\d+)만원 감면/);if(t)out.push(['감면','최대 ',+t[1],'만원',0]);
+  return out.slice(0,2)}
+const numHtml=n=>'<div><span class="l">'+n[0]+'</span><b>'+esc(n[1])+'<span data-n="'+n[2]+'" data-dec="'+n[4]+'">'+n[2]+'</span>'+esc(n[3])+'</b></div>';
+
+/* ---------- 결과 ---------- */
+function tags(u){const a=[];if(u.age!=null)a.push(u.age+'세');a.push(u.married===false?'미혼':u.newlywed?'신혼·결혼 예정':u.married?'기혼':'');
+  if(u.myIncome!=null)a.push('본인 '+won(u.myIncome));if(u.married&&u.spouseIncome!=null)a.push('배우자 '+won(u.spouseIncome));
+  if(u.netAssets!=null)a.push('순자산 '+won(u.netAssets));if(u.children)a.push('자녀 '+u.children+'명');if(u.newborn)a.push('2년 내 출산');if(u.region)a.push(u.region+(u.district?' '+u.district:''));if(u.housePrice)a.push('집값 '+won(u.housePrice));
+  if(u.goal)a.push(CAT[u.goal]);a.push(u.homeless?'무주택':'유주택');return a.filter(Boolean)}
+function showResults(u0){store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#restart').hidden=false;
+  const list=D.p.policies.filter(p=>!p.region||p.region===u.region).map(p=>({p,j:judge(p,u)}));
+  const rank=x=>x.p.category===u.goal?0:1;list.sort((a,b)=>rank(a)-rank(b));
+  const yes=list.filter(x=>x.j.ok===true),may=list.filter(x=>x.j.ok===null),no=list.filter(x=>x.j.ok===false);
+  R={u,list,yes,may};
+  let h='';
+  h+='<div class="prof rv"><div class="tags">'+tags(u).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+(u0.homeless==null?'<p class="note">집 보유 여부를 답하지 않아 무주택으로 가정했어요.</p>':'')+'<button class="btn" type="button" id="redo">조건 다시 입력하기</button></div>';
+  h+=ruleSec(u);
+  const ry=recommend(yes,u),rm=recommend(may,u),top=ry.slice(0,3),rest=ry.slice(3);
+  h+='<section class="blk" id="s-rec"><h2 class="h2 disp rv">이 제도부터 알아보세요 <span class="up" data-n="'+yes.length+'">'+yes.length+'</span>개</h2><p class="sub rv">받을 수 있는 제도를 <b>추천 순서</b>대로 놓았어요. 내 목표에 맞는지, 금리·한도, 내 상황 전용인지로 순위를 매겼어요. 누르면 신청 방법이 나와요.</p>';
+  h+=top.length?'<div class="recs">'+top.map((x,i)=>'<button class="rec rv" style="--i:'+i+'" type="button" data-p="'+x.p.id+'"><span class="rank">'+(i+1)+'</span><h3>'+esc(x.p.name)+'</h3><span class="why">'+esc(x.why)+'</span><div class="nums">'+keyNums(x.p).map(numHtml).join('')+'</div><span class="more">신청 방법 보기 →</span></button>').join('')+'</div>'
+   :'<div class="card rv"><p style="margin:0">지금 조건으로 모두 맞는 제도는 아직 없어요. 아래 "확인이 필요한 제도"를 살펴보거나 조건을 다시 입력해 보세요.</p></div>';
+  if(rest.length)h+='<h3 class="rv" style="margin:22px 0 8px">그다음 순위</h3><div class="list rv">'+rest.map((x,i)=>rowItem(x,'ok',i+4)).join('')+'</div>';
+  if(rm.length)h+='<h3 class="rv" style="margin:22px 0 8px">확인이 필요한 제도 '+rm.length+'개</h3><p class="sub rv">답하지 않은 조건이 있거나 기관 공고 확인이 필요해요. 이것도 추천 순서예요.</p><div class="list rv">'+rm.map(x=>rowItem(x,'q')).join('')+'</div>';
+  if(no.length)h+='<details class="fold rv"><summary>조건이 맞지 않는 제도 '+no.length+'개</summary><div class="list">'+no.map(x=>rowItem(x,'no')).join('')+'</div></details>';
+  h+='</section>'+moneySec(u,yes);
+  h+=priceSec(u)+safeSec(u)+changeSec(u,[...yes,...may].map(x=>x.p.id))+roadSec(u);
+  h+='<div class="again rv"><button class="btn pri" type="button" id="redo2">다른 조건으로 다시 보기</button></div>';
+  $('#app').innerHTML=h;foldify();reveal($('#app'));dockOn(true);spy();window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  if(u.goal==='buy'||u.goal==='save')calcScore();if($('#ck'))ckRes();if($('#lc'))calcLoan();else calcMoney();liveStats(u)}
+function rowItem(x,k,rk){const p=x.p,nm=keyNums(p)[0];const fail=k==='no'?(x.j.rows.find(r=>r.cls==='n')||{}).label:'';
+  const sub=k==='no'?'안 맞는 조건: '+fail:k==='q'?(x.j.rows.filter(r=>r.cls==='q').map(r=>r.label)[0]||p.summary):p.summary;
+  return '<button class="row-item" type="button" data-p="'+p.id+'">'+(rk?'<span class="rk">'+rk+'</span>':'')+'<span class="t"><b>'+esc(p.name)+'</b><span>'+esc(sub)+'</span></span>'+(nm&&k!=='no'?'<span class="badge b-ok">'+esc(nm[1]+nm[2]+nm[3])+'</span>':k==='q'?'<span class="badge b-q">확인 필요</span>':'')+ARROW+'</button>'}
+
+/* ---------- 상세 시트 ---------- */
+let lastFocus=null;
+function openSheet(id){const p=D.p.policies.find(x=>x.id===id);if(!p)return;const a=p.apply||{};const j=U?judge(p,derive(U)):null;
+  const st=j?(j.ok===true?'<span class="badge b-ok">받을 수 있어요</span>':j.ok===null?'<span class="badge b-q">확인이 필요해요</span>':'<span class="badge b-no">조건이 안 맞아요</span>'):'';
+  const ben={limit:'한도',rate:'금리',amount:'지원 내용',how:'신청',extra:'추가 혜택'};
+  const chs=D.c.entries.filter(e=>e.policy===id).sort((x,y)=>y.date.localeCompare(x.date));
+  let h='<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">'+st+'<span class="badge b-cat">'+CAT[p.category]+'</span>'+(p.region?'<span class="badge b-cat">'+esc(p.region)+'</span>':'')+'</div><h2 class="disp" id="shTitle">'+esc(p.name)+'</h2><p style="margin:0">'+lt(p.summary)+'</p>';
+  h+='<div class="tiles">'+Object.entries(p.benefit).map(([k,v])=>'<div class="tile"><span>'+(ben[k]||k)+'</span><b>'+lt(v)+'</b></div>').join('')+'</div>';
+  if(a.when)h+='<div class="call"><b>언제 신청해요?</b><br>'+esc(a.when)+'</div>';
+  h+='<div class="sh-sec"><h4>'+(j?'내 조건 확인':'자격 조건')+'</h4><ul class="cond">'+(j?j.rows:p.rules.all.map(r=>({label:desc(r),cls:'q'}))).map(r=>'<li class="'+r.cls+'">'+lt(r.label)+(r.est?' (추정)':'')+'</li>').join('')+'</ul>'+(p.notes?'<p class="sub" style="margin:8px 0 0">'+lt(p.notes)+'</p>':'')+'</div>';
+  if(a.steps)h+='<div class="sh-sec"><h4>신청 방법 · '+esc(a.where||'')+'</h4><ol class="how">'+a.steps.map(s=>'<li>'+lt(s)+'</li>').join('')+'</ol></div>';
+  if(a.docs)h+='<div class="sh-sec"><h4>준비 서류</h4><ul class="docs">'+a.docs.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ul><p class="sub" style="margin:6px 0 0">은행·기관마다 조금씩 달라요. 방문 전에 꼭 확인하세요.</p></div>';
+  if(a.tip)h+='<div class="sh-sec"><h4>알아두면 좋아요</h4><p style="margin:0">'+lt(a.tip)+'</p></div>';
+  if(a.links)h+='<div class="sh-sec"><h4>공식 사이트에서 신청·확인</h4>'+a.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><b>'+esc(l.name)+'</b>'+EXT+'</a>').join('')+(a.contact?'<p class="sub" style="margin:6px 0 0">문의: '+esc(a.contact)+'</p>':'')+'</div>';
+  if(chs.length)h+='<div class="sh-sec"><h4>최근 바뀐 점</h4>'+chs.map(e=>'<p style="margin:4px 0"><b>'+esc(e.date)+' '+esc(e.status)+'</b> · '+esc(e.title)+': '+esc(e.after)+'</p>').join('')+'</div>';
+  h+='<div class="sh-sec"><h4>출처</h4>'+srcHtml([...new Set([...(p.sources||[]),...(a.sources||[])])])+'</div>';
+  $('#shb').innerHTML=h;$('#shb').scrollTop=0;lastFocus=document.activeElement;
+  $('#ov').classList.add('on');$('#sheet').classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('sheet-open');setTimeout(()=>$('#shx').focus(),60)}
+function closeSheet(){$('#ov').classList.remove('on');$('#sheet').classList.remove('on');document.body.style.overflow='';document.body.classList.remove('sheet-open');if(lastFocus)lastFocus.focus({preventScroll:true})}
+const srcHtml=ids=>'<div class="src">'+ids.map(i=>{const s=D.src[i];return s?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener"><b>'+(s.tier===1?'1차':'2차')+'</b> '+esc(s.publisher)+'</a>':''}).join('')+'</div>';
+
+
+/* ---------- 대출 기본 규칙 ---------- */
+function regionName(u){return (u.region&&u.region!=='기타'?u.region:'')+(u.district?' '+u.district:'')}
+function ruleSec(u){const L=D.lr,z=L.zones[u.zone||'local'],buy=u.goal==='buy'||u.goal==='save';const rn=regionName(u)||'내 지역';
+  let h='<section class="blk" id="s-rule"><h2 class="h2 disp rv">내 대출 기본 규칙</h2><p class="sub rv">'+esc(rn)+(u.zoneGuess?' · 구·시를 고르지 않아 수도권 비규제로 가정했어요':'')+'</p>';
+  h+='<div class="card rule rv"><span class="badge b-ok"'+(u.zone==='regulated'?' style="background:#ffd9cb"':'')+'>'+esc(z.name)+'</span><div class="rtiles">'+
+   [['LTV (집값 대비)',z.ltv+'%','집값의 '+z.ltv+'%까지'],['DSR (소득 대비)',L.dsr.bank+'%','은행권 기준 · 2금융 '+L.dsr.nonbank+'%'],['스트레스 금리','+'+z.stress+'%p','한도 계산 때 금리에 더해요'],['주담대 상한',z.cap?'최대 6억원':'상한 없음',z.cap?'15억 초과 4억, 25억 초과 2억':'LTV·DSR 안에서']].map(t=>'<div class="rt"><span>'+lt(t[0])+'</span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></div>').join('')+'</div><p class="sub" style="margin:10px 0 0">'+esc(z.note)+'</p></div>';
+  if(buy){const hp=u.housePrice||hpGuess(u)||'';const inc=u.householdIncome!=null?u.householdIncome:(u.myIncome!=null?u.myIncome:'');
+    h+='<div class="card rv"><h3 style="margin:0 0 4px">나는 얼마까지 빌릴 수 있을까?</h3><p class="sub" style="margin:0 0 10px">'+esc(L.assume.text)+'</p><form id="lc" class="lcf"><div class="field"><label for="lc-p">집값 (만원)</label><input id="lc-p" type="number" inputmode="numeric" min="0" value="'+esc(hp)+'" placeholder="예: 70000"></div><div class="field"><label for="lc-i">연소득 (만원, 부부 합산)</label><input id="lc-i" type="number" inputmode="numeric" min="0" value="'+esc(inc)+'"></div><div class="field"><label for="lc-d">다른 대출 연 상환액 (만원)</label><input id="lc-d" type="number" inputmode="numeric" min="0" value="0"></div></form><div id="lcout"></div></div>'}
+  else h+='<div class="card rv"><p style="margin:0">'+lt(L.jeonse)+'</p></div>';
+  h+='<p class="sub rv" style="margin:4px 2px 0">'+lt(L.policyNote)+'</p>'+srcHtml(['korea-1015-2025','newsis-1015-ltv','newsis-1015-stress','kuki-0630','applyhome-reg','wiki-reg-0701'])+'</section>';
+  return h}
+function annuity(rate,years){const r=rate/100/12,n=years*12;return r/(1-Math.pow(1+r,-n))*12}
+function bankLim(p,inc,debt,u){const L=D.lr,z=L.zones[u.zone||'local'];const ltv=p*z.ltv/100;let cap=Infinity;if(z.cap){const c=L.caps.find(c=>c.upTo==null||p<=c.upTo);cap=c.cap}
+  const f=annuity(L.assume.rate+z.stress,L.assume.years);const dsr=Math.max(0,(inc*L.dsr.bank/100-debt)/f);
+  const parts=[['LTV 한도',ltv],['주담대 상한',cap],['DSR 한도',dsr]].filter(x=>isFinite(x[1]));const by=parts.reduce((a,b)=>b[1]<a[1]?b:a,parts[0]);return{lim:Math.max(0,by[1]),by,parts}}
+function calcLoan(){if(!$('#lc'))return;calcMoney();const L=D.lr,u=R.u,z=L.zones[u.zone||'local'];const p=+($('#lc-p').value||0),inc=+($('#lc-i').value||0),debt=+($('#lc-d').value||0);
+  const w=v=>v>=10000?(Math.round(v/1000)/10)+'억원':Math.round(v).toLocaleString()+'만원';
+  if(!p||!inc){$('#lcout').innerHTML='<p class="sub" style="margin:0">집값과 연소득을 넣으면 계산해 드려요.</p>';return}
+  const ltv=p*z.ltv/100;let cap=Infinity;if(z.cap){const c=L.caps.find(c=>c.upTo==null||p<=c.upTo);cap=c.cap}
+  const f=annuity(L.assume.rate+z.stress,L.assume.years);const dsr=Math.max(0,(inc*L.dsr.bank/100-debt)/f);
+  const parts=[['LTV 한도',ltv],['주담대 상한',cap],['DSR 한도',dsr]].filter(x=>isFinite(x[1]));
+  const by=parts.reduce((a,b)=>b[1]<a[1]?b:a,parts[0]);const lim=Math.max(0,by[1]);const mx=Math.max(...parts.map(y=>y[1]),1);
+  const need=Math.max(0,p-lim),have=u.netAssets;
+  $('#lcout').innerHTML='<div class="lres"><span>대략 빌릴 수 있는 금액</span><b>'+w(lim)+'</b><small>'+esc(by[0])+'가 가장 작아서 이 금액이 한도가 돼요</small></div><div class="lbars">'+parts.map(x=>'<div class="lb'+(x===by?' on':'')+'"><span>'+esc(x[0])+'</span><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(0)+'%"></i><b>'+w(x[1])+'</b></div>').join('')+'</div>'+
+   '<div class="lneed"><span>필요한 내 돈 (취득세·중개비 별도)</span><b>'+w(need)+'</b>'+(have!=null?'<small>'+(have>=need?'순자산 '+w(have)+'으로 충분해요':'순자산 '+w(have)+' 기준 약 '+w(need-have)+' 부족해요')+'</small>':'')+'</div>'}
+
+/* ---------- 필요한 돈 (대출 + 혜택 종합) ---------- */
+const rg=(a,b)=>wm(a)===wm(b)?wm(a):wm(a)+' ~ '+wm(b);
+const wm=v=>{v=Math.max(0,v);return v>=10000?(Math.round(v/1000)/10)+'억원':Math.round(v).toLocaleString()+'만원'};
+function parseWon(t){t=String(t||'').replace(/,/g,'');const e=t.match(/(\d+(?:\.\d+)?)\s*억/);let v=e?+e[1]*10000:0;const r=e?t.slice(t.indexOf('억')+1):t;const c=r.match(/(\d+)\s*천만/);if(c)v+=+c[1]*1000;else{const m=r.match(/(\d+)\s*만/);if(m)v+=+m[1]}return v||null}
+function hpGuess(u){const L=D.pr&&D.pr.local&&D.pr.local.regions[u.region];if(!L)return null;return parseWon(L.p84&&L.p84.v)||parseWon(L.avg&&L.avg.v)}
+function midRate(t){t=String(t||'');const m=t.match(/(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)/);if(m)return Math.round((+m[1]+ +m[2])/2*100)/100;const o=t.match(/(\d+(?:\.\d+)?)\s*%/);return o?+o[1]:null}
+const pLtv=u=>u.firstHome&&u.zone==='local'?.8:.7;
+const BUYP={'didimdol-general':{price:u=>u.children>=2?60000:50000,lim:()=>20000,ltv:()=>.7},
+ 'didimdol-first':{price:u=>u.children>=2?60000:50000,lim:()=>24000,ltv:pLtv},
+ 'didimdol-newlywed':{price:()=>60000,lim:()=>32000,ltv:pLtv},
+ 'didimdol-newborn':{price:()=>90000,lim:()=>40000,ltv:pLtv},
+ 'bogeumjari':{price:()=>60000,lim:u=>u.firstHome?42000:36000,ltv:pLtv,rate:5.2}};
+const JEP={'butim-general':{cap:u=>u.zone==='local'?8000:12000,ratio:.7,dep:u=>u.zone==='local'?20000:30000},
+ 'butim-youth':{cap:()=>15000,ratio:.8,dep:u=>u.zone==='local'?20000:30000},
+ 'butim-newlywed':{cap:u=>u.zone==='local'?16000:25000,ratio:.8,dep:u=>u.zone==='local'?30000:40000},
+ 'butim-newborn':{cap:()=>24000,ratio:.8,dep:u=>u.zone==='local'?40000:50000},
+ 'seoul-youth-deposit':{cap:()=>20000,ratio:.9,sub:3.0,own:1.0},
+ 'seoul-newlywed-deposit':{cap:()=>30000,ratio:.9,sub:4.5,own:0}};
+const BANK_J=4.0;
+function acqTax(p){const r=p<=60000?1:p<=90000?(p/10000*2/3-3):3;return p*r*1.1/100}
+function brokBuy(p){return p*(p<5000?.6:p<20000?.5:p<90000?.4:p<120000?.5:p<150000?.6:.7)/100}
+function brokLease(p){return p*(p<5000?.5:p<10000?.4:p<60000?.3:p<120000?.4:p<150000?.5:.6)/100}
+function mKind(u){return u.goal==='jeonse'?'jeonse':u.goal==='monthly'?'monthly':'buy'}
+function moneySec(u,yes){const k=mKind(u);
+  let h='<section class="blk" id="s-money"><h2 class="h2 disp rv">필요한 돈은 얼마일까?</h2><p class="sub rv">빌릴 수 있는 돈과 받을 수 있는 혜택을 합쳐서, <b>내 돈이 얼마나 있어야 하는지</b> 범위로 보여드려요.</p><div class="card rv">';
+  if(k==='buy')h+='<p class="sub" style="margin:0 0 10px">위 <b>내 대출 기본 규칙</b> 계산기의 집값·소득으로 계산해요. 거기서 숫자를 바꾸면 여기도 바로 바뀌어요.'+(!u.housePrice&&hpGuess(u)?' 집값을 고르지 않아 '+esc(u.region)+' 84㎡ 평균(약 '+wm(hpGuess(u))+')으로 넣었어요.':'')+'</p>';
+  else h+='<form id="mnf" class="lcf" onsubmit="return false"><div class="field"><label for="mn-d">보증금 (만원)</label><input id="mn-d" type="number" inputmode="numeric" min="0" placeholder="'+(k==='jeonse'?'예: 30000':'예: 1000')+'"></div>'+(k==='monthly'?'<div class="field"><label for="mn-r">월세 (만원)</label><input id="mn-r" type="number" inputmode="numeric" min="0" placeholder="예: 60"></div>':'')+'</form>';
+  h+='<div id="mnout"></div></div></section>';return h}
+function optRow(o,best){return '<div class="mopt'+(o.loan==null?' off':'')+'"><div class="mo-h"><b>'+esc(o.name)+'</b>'+(o.tag?'<span class="badge b-ok">'+esc(o.tag)+'</span>':'')+'</div>'+
+  (o.loan==null?'<small>'+esc(o.why)+'</small>':'<div class="mo-n"><span>대출 <b>'+wm(o.loan)+'</b></span><span>내 돈 <b>'+rg(o.lo,o.hi)+'</b></span><span>'+(o.io?'월 이자':'월 상환')+' <b>약 '+wm(o.pay)+'</b></span></div><small>'+esc(o.note||'')+'</small>')+'</div>'}
+function rangeHtml(lo,hi,have,sub){const mx=Math.max(hi,have||0)*1.12||1;
+  let h='<div class="mrange"><span>필요한 내 돈</span><b>약 '+rg(lo,hi)+'</b><small>'+esc(sub)+'</small></div>';
+  h+='<div class="mbar" aria-hidden="true"><i class="band" style="left:'+(lo/mx*100).toFixed(1)+'%;width:'+Math.max(1.5,(hi-lo)/mx*100).toFixed(1)+'%"></i>'+(have!=null?'<i class="me" style="left:'+(Math.min(have,mx)/mx*100).toFixed(1)+'%"></i>':'')+'</div>'+(have!=null?'<div class="mleg"><span><i class="l1"></i>필요한 돈 범위</span><span><i class="l2"></i>내 순자산</span></div>':'');
+  if(have!=null)h+='<p class="mhave '+(have>=hi?'ok':have>=lo?'mid':'bad')+'">내 순자산 <b>'+wm(have)+'</b> → '+(have>=hi?'어떤 방법이든 충분해요':have>=lo?'대출을 많이 받는 방법이면 가능해요 (최대 '+wm(hi-have)+' 부족할 수 있어요)':'약 '+rg(lo-have,hi-have)+' 부족해요')+'</p>';
+  return h}
+function calcMoney(){const box=$('#mnout');if(!box||!R||!R.u)return;const u=R.u,yes=R.yes||[],k=mKind(u),has=id=>yes.some(x=>x.p.id===id),L=D.lr;let h='';
+  if(k==='buy'){const p=+(($('#lc-p')||{}).value||0),inc=+(($('#lc-i')||{}).value||0),debt=+(($('#lc-d')||{}).value||0);
+    if(!p){box.innerHTML='<p class="sub" style="margin:0">위 계산기에 집값을 넣으면 계산해 드려요.</p>';return}
+    const tax=acqTax(p),br=brokBuy(p),cut=has('first-home-tax')&&p<=120000?200:0,eLo=150,eHi=400;
+    const cLo=tax+br*.7+eLo-cut,cHi=tax+br+eHi-cut;const opts=[];
+    if(inc){const b=bankLim(p,inc,debt,u);opts.push({name:'은행 주택담보대출',loan:b.lim,rate:L.assume.rate,note:b.by[0]+'가 한도 · 금리 연 '+L.assume.rate+'% 가정'})}
+    else opts.push({name:'은행 주택담보대출',loan:null,why:'위 계산기에 연소득을 넣으면 계산돼요'});
+    yes.filter(x=>BUYP[x.p.id]).forEach(x=>{const c=BUYP[x.p.id],cap=c.price(u);
+      if(p>cap){opts.push({name:x.p.name,loan:null,why:'집값 '+wm(cap)+' 이하 집만 가능해요'});return}
+      const r=c.rate||midRate(x.p.benefit.rate)||4;let loan=Math.min(c.lim(u),p*c.ltv(u)),nt='LTV '+Math.round(c.ltv(u)*100)+'% · 최대 '+wm(c.lim(u))+' · 금리 중간값 연 '+r+'%';
+      if(inc){const dti=Math.max(0,(inc*.6-debt)/annuity(r,30));if(dti<loan){loan=dti;nt+=' · DTI 60%가 한도'}}
+      opts.push({name:x.p.name,loan,rate:r,note:nt,pol:1})});
+    const ok=opts.filter(o=>o.loan!=null);ok.forEach(o=>{o.lo=p-o.loan+cLo;o.hi=p-o.loan+cHi;o.pay=o.loan*annuity(o.rate,30)/12});
+    if(!ok.length){box.innerHTML=opts.map(o=>optRow(o)).join('');return}
+    const mxL=ok.reduce((a,b)=>b.loan>a.loan?b:a),mnP=ok.reduce((a,b)=>b.rate<a.rate?b:a);mxL.tag='내 돈 가장 적게';if(mnP!==mxL)mnP.tag='이자 가장 적게';
+    const lo=Math.min(...ok.map(o=>o.lo)),hi=Math.max(...ok.map(o=>o.hi));
+    h+=rangeHtml(lo,hi,u.netAssets,ok.length>1?'어떤 대출을 고르는지와 부대비용에 따라 달라져요':'부대비용에 따라 달라져요');
+    h+='<h4 class="mh">대출 방법별로 보면</h4>'+opts.map(o=>optRow(o)).join('');
+    const bens=[];if(cut)bens.push('생애최초 취득세 감면 −200만원');ok.filter(o=>o.pol).forEach(o=>bens.push(o.name+' 저금리'));
+    if(bens.length)h+='<p class="mben">반영한 혜택: '+bens.map(esc).join(' · ')+'</p>';
+    h+='<details class="fold mfold"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>집값</span><b>'+wm(p)+'</b></li><li><span>− 대출 (방법에 따라)</span><b>'+wm(Math.min(...ok.map(o=>o.loan)))+' ~ '+wm(mxL.loan)+'</b></li><li><span>+ 취득세·지방교육세</span><b>'+wm(tax)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 등기·이사 등</span><b>'+wm(eLo)+' ~ '+wm(eHi)+'</b></li>'+(cut?'<li><span>− 생애최초 취득세 감면</span><b>200만원</b></li>':'')+'</ul><p class="sub" style="margin:6px 0 0">취득세는 1주택·전용 85㎡ 이하 기준이에요. 정책대출과 은행 주담대는 보통 함께 받을 수 없어서 하나를 고르는 것으로 계산했어요. 실제 한도는 감정가·신용·심사에 따라 달라져요.</p></details>'}
+  else{const dep=+(($('#mn-d')||{}).value||0),rent=+(($('#mn-r')||{}).value||0);
+    if(!dep){box.innerHTML='<p class="sub" style="margin:0">보증금을 넣으면 계산해 드려요.</p>';return}
+    if(k==='jeonse'){const br=brokLease(dep),cLo=br*.7+100,cHi=br+dep*.003+300,cap=u.zone==='local'?32000:40000,opts=[];
+      opts.push({name:'은행 전세대출',loan:Math.min(dep*.8,cap),rate:BANK_J,io:1,note:'보증금의 80%, 최대 '+wm(cap)+' · 금리 연 '+BANK_J+'% 가정'});
+      yes.filter(x=>JEP[x.p.id]).forEach(x=>{const c=JEP[x.p.id];if(c.dep&&dep>c.dep(u)){opts.push({name:x.p.name,loan:null,why:'보증금 '+wm(c.dep(u))+' 이하 집만 가능해요'});return}
+        const r=c.sub!=null?Math.max(c.own,BANK_J-c.sub):(midRate(x.p.benefit.rate)||3);opts.push({name:x.p.name,loan:Math.min(c.cap(u),dep*c.ratio),rate:r,io:1,pol:1,note:'보증금의 '+Math.round(c.ratio*100)+'%, 최대 '+wm(c.cap(u))+' · '+(c.sub!=null?'이자 지원 후 연 '+r+'% (최대 지원 기준)':'금리 중간값 연 '+r+'%')})});
+      const ok=opts.filter(o=>o.loan!=null);ok.forEach(o=>{o.lo=dep-o.loan+cLo;o.hi=dep-o.loan+cHi;o.pay=o.loan*o.rate/100/12});
+      const mxL=ok.reduce((a,b)=>b.loan>a.loan?b:a),mnP=ok.reduce((a,b)=>b.pay<a.pay?b:a);mxL.tag='내 돈 가장 적게';if(mnP!==mxL)mnP.tag='이자 가장 적게';
+      h+=rangeHtml(Math.min(...ok.map(o=>o.lo)),Math.max(...ok.map(o=>o.hi)),u.netAssets,'어떤 전세대출을 고르는지와 부대비용에 따라 달라져요');
+      h+='<h4 class="mh">대출 방법별로 보면</h4>'+opts.map(o=>optRow(o)).join('');
+      if(has('gyeonggi-local')||has('busan-newlywed'))h+='<p class="mben">지자체 이자 지원도 받을 수 있어요. 시·군 공고에서 금액을 확인하면 월 이자가 더 줄어요.</p>';
+      h+='<details class="fold mfold"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>보증금</span><b>'+wm(dep)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 전세보증보험 (2년, 많게 잡으면)</span><b>0 ~ '+wm(dep*.003)+'</b></li><li><span>+ 이사 등</span><b>100만원 ~ 300만원</b></li></ul><p class="sub" style="margin:6px 0 0">전세대출은 보통 이자만 내다가 계약이 끝날 때 원금을 갚아요. 은행 한도는 보증기관과 소득 심사에 따라 줄 수 있어요.</p></details>'}
+    else{const base=dep+rent*100,br=brokLease(base<5000?dep+rent*70:base),cLo=dep+br*.7+50,cHi=dep+br+200;
+      const mayHas=id=>(R.may||[]).some(x=>x.p.id===id),q=id=>has(id)?'':' (확인 필요)';
+      const sup=(has('youth-rent')||mayHas('youth-rent'))?{m:20,n:24,name:'청년월세 지원'+q('youth-rent')}:(has('seoul-youth-rent')||mayHas('seoul-youth-rent'))?{m:20,n:12,name:'서울 청년월세'+q('seoul-youth-rent')}:null;
+      h+=rangeHtml(cLo,cHi,u.netAssets,'중개보수와 이사비에 따라 달라져요');
+      if(rent){const s=sup?Math.min(rent,sup.m):0;h+='<div class="mopt"><div class="mo-h"><b>매달 내는 월세</b>'+(sup?'<span class="badge b-ok">'+esc(sup.name)+'</span>':'')+'</div><div class="mo-n"><span>월세 <b>'+wm(rent)+'</b></span>'+(sup?'<span>지원 후 <b>'+wm(rent-s)+'</b></span><span>총 지원 <b>'+wm(s*sup.n)+'</b></span>':'')+'</div><small>'+(sup?sup.n+'개월 동안 매달 '+wm(s)+'을 돌려받아요. 두 지원은 함께 받을 수 없어요.':'지금 조건으로 받을 수 있는 월세 지원은 없어요.')+'</small></div>'}
+      h+='<details class="fold mfold"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>보증금</span><b>'+wm(dep)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 이사 등</span><b>50만원 ~ 200만원</b></li></ul></details>'}}
+  box.innerHTML=h}
+
+/* ---------- 실거래가 서버 (배포 버전) ---------- */
+let API='';
+function loadConfig(){fetch('data/config.json').then(r=>r.ok?r.json():{}).then(c=>{API=(c&&c.apiBase)||'';if(R&&R.u)liveStats(R.u)}).catch(()=>{})}
+function liveStats(u){const box=$('#live');if(!box)return;
+  if(!API||!u.lawd){box.innerHTML='<div class="card soft"><h3 style="margin:0 0 6px">'+esc(regionName(u)||'우리 동네')+' 평형·연식별 평균</h3><p style="margin:0 0 8px">'+(u.district&&!u.lawd?'이 지역은 2026년 행정구역 개편으로 새 지역코드를 확인하는 중이에요.':'배포 버전에서는 국토부 실거래가로 최근 6개월 59㎡·84㎡ × 10년 이내·10~20년·20년 넘은 아파트 평균을 바로 계산해 보여드려요.')+'</p><details class="fold" style="margin:0"><summary>지금 직접 찾아보는 방법</summary><ol class="how"><li>국토교통부 실거래가 공개시스템에 들어가요</li><li>아파트 → 매매를 고르고 시·군·구와 동을 선택해요</li><li>단지를 고르면 전용면적별 최근 거래가가 나와요</li><li>단지 정보의 준공연도로 연식을 확인해요</li></ol><a class="lnk" href="https://rt.molit.go.kr" target="_blank" rel="noopener"><b>실거래가 공개시스템 열기</b>'+EXT+'</a></details></div>';return}
+  box.innerHTML='<div class="card"><p class="sub" style="margin:0">최근 실거래가를 불러오는 중이에요...</p></div>';
+  fetch(API.replace(/\/$/,'')+'/stats?lawd='+encodeURIComponent(u.lawd)+'&months=6').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+    const w=v=>v==null?'-':(Math.round(v/1000)/10)+'억';const AG=[['new','10년 이내'],['mid','10~20년'],['old','20년 넘음']],AR=[['59','59㎡'],['84','84㎡'],['all','전체']];
+    let h='<div class="card"><h3 style="margin:0 0 2px">'+esc(regionName(u))+' 최근 '+esc(d.months)+'개월 실거래 평균</h3><p class="sub" style="margin:0 0 10px">국토부 실거래가 '+esc(d.count)+'건 · '+esc(d.from)+'~'+esc(d.to)+' 계약 · 해제 거래 제외</p><div class="grid3"><div></div>'+AG.map(a=>'<div class="gh">'+a[1]+'</div>').join('')+AR.map(a=>'<div class="gh">'+a[1]+'</div>'+AG.map(g=>{const c=(d.grid[a[0]]||{})[g[0]]||{};return '<div class="gc"><b>'+w(c.avg)+'</b><small>'+esc(c.n||0)+'건</small></div>'}).join('')).join('')+'</div>';
+    if(d.top&&d.top.length)h+='<h4 style="margin:14px 0 6px">거래가가 가장 높은 84㎡ 단지</h4>'+d.top.slice(0,3).map((t,i)=>'<p style="margin:2px 0">'+(i+1)+'. <b>'+esc(t.name)+'</b> '+w(t.avg)+' <span class="sub">('+esc(t.n)+'건, '+esc(t.built)+'년 준공)</span></p>').join('');
+    h+='<details class="fold"><summary>이 숫자, 이렇게 써요</summary><ul class="chk"><li>위 대출 계산기의 집값에 84㎡·59㎡ 평균을 넣어 필요한 내 돈을 계산해 보세요</li><li>같은 평형의 10년 이내와 20년 넘은 아파트 차이가 이 동네의 "신축 프리미엄"이에요</li><li>59㎡와 84㎡ 차이가 나중에 넓혀 갈 때 필요한 추가 자금이에요</li><li>평균은 거래된 집들의 평균이라 단지별 시세는 꼭 따로 확인하세요</li></ul></details></div>';
+    box.innerHTML=h}).catch(()=>{box.innerHTML='<div class="card"><p class="sub" style="margin:0">실거래가 서버에 연결하지 못했어요. 잠시 후 다시 열어 주세요.</p></div>'})}
+
+/* ---------- 우리 동네 시세 ---------- */
+const pct=v=>v==null?'자료 없음':(v>0?'+':'')+v.toFixed(2)+'%';
+const cls=v=>v>0?'up':v<0?'dn':'';
+function dvRows(obj,me){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);const mx=Math.max(...e.map(x=>Math.abs(x[1])),.05);
+  return e.map(([k,v])=>'<div class="dv'+(k===me?' me':'')+'"><span class="lab">'+esc(k)+(k===me?' (내 지역)':'')+'</span><div class="track"><i class="'+(v>0?'u':v<0?'d':'z')+'" style="'+(v>=0?'left':'right')+':50%;--w:'+Math.max(Math.abs(v)/mx*50,.8).toFixed(1)+'%"></i></div><b class="'+cls(v)+'">'+pct(v)+'</b></div>').join('')}
+let prMode='sale';
+function priceSec(u){const P=D.pr,L=P.local,r=u.region&&L.regions[u.region]?u.region:'기타',R0=L.regions[r];
+  const ms=P.sido.sale[r],mj=P.sido.jeonse[r];const nm=r==='기타'?'전국':r;
+  const tile=(lab,o)=>'<div class="ptile'+(o?'':' none')+'"><span>'+esc(lab)+'</span><b>'+(o?esc(o.v):'자료 없음')+'</b>'+(o?'<small>'+esc(o.when)+'</small>':'<small>공개된 최신 자료를 찾지 못했어요</small>')+'</div>';
+  let h='<section class="blk" id="s-price"><h2 class="h2 disp rv">'+esc(regionName(u)||nm)+' 아파트 시세</h2><p class="sub rv">'+esc(L.note)+'</p>';
+  const pre=u.district?nm+' 전체 ':'';
+  h+='<div class="card rv"><div class="wk"><span>'+esc(pre)+'이번 주 매매</span><b class="'+cls(ms)+'">'+(r==='기타'?pct((P.summary.find(x=>x.label==='전국 매매')||{}).value):pct(ms))+'</b><span>'+esc(pre)+'전세</span><b class="'+cls(mj)+'">'+(r==='기타'?pct((P.summary.find(x=>x.label==='전국 전세')||{}).value):pct(mj))+'</b></div><p class="sub" style="margin:4px 0 0">'+esc(P.title)+' · '+esc(P.week)+' · 지난주 대비</p></div>';
+  const T=[[pre+'평균 거래가',R0.avg],[pre+'84㎡ (국민평형)',R0.p84],[pre+'59㎡ (소형)',R0.p59],[R0.newer&&R0.newer.label,R0.newer],[R0.older&&R0.older.label,R0.older]];const miss=[['84㎡',R0.p84],['59㎡',R0.p59],['연식별(신축·20년 넘은 아파트)',R0.newer]].filter(x=>!x[1]).map(x=>x[0]);
+  h+='<div class="ptiles rv">'+T.filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div>';
+  if(miss.length)h+='<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 '+esc(miss.join(', '))+' 평균은 공개된 최신 자료를 찾지 못했어요. 대장아파트나 관심 단지는 KB부동산에서 확인하세요.</p>';
+  h+='<div id="live" class="rv" style="margin-top:12px"></div>';
+  if(R0.lead)h+='<div class="card lead rv"><span class="badge b-ok">대장아파트</span><h3>'+esc(R0.lead.name)+'</h3><p class="sub" style="margin:0">'+esc(R0.lead.info)+' (KB부동산 월간 선도아파트, 2026년 7월)</p><a class="lnk" href="https://kbland.kr" target="_blank" rel="noopener"><span><b>KB부동산에서 현재 시세 보기</b><span>검색창에 단지 이름을 입력하세요</span></span>'+EXT+'</a></div>';
+  const ids=[...new Set(['allinfo-avg',...Object.values(R0).map(o=>o&&o.src).filter(Boolean),...P.sido.src])];
+  h+='<details class="fold rv"><summary>실거래가·매물 사이트 바로가기</summary><div class="card">'+P.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>'+srcHtml(ids)+'</section>';
+  return h}
+
+/* ---------- 사기 예방 ---------- */
+function fraudPick(u){const rent=u.goal==='jeonse'||u.goal==='monthly',cap=['서울','경기','인천'].includes(u.region),young=u.age!=null&&u.age<=34;const out=[];
+  const add=(id,why)=>{if(!out.find(x=>x.id===id))out.push({id,why})};
+  if(u.goal==='buy'){add('fake-seller','집값 전체가 오가는 거래라 상대가 진짜 집주인인지가 가장 중요해요');add('after-loan','계약부터 잔금까지 기간이 길어 그 사이 권리 변동이 생길 수 있어요');if(u.firstHome)add('planned','처음 사는 분은 "개발 호재" 권유에 흔들리기 쉬워요')}
+  if(u.goal==='jeonse'){add('empty',(cap&&young?'수도권 신축 빌라·오피스텔을 찾는 청년이 특히 조심해야 할 수법이에요':'전세보증금은 가장 큰 자산이라 집값보다 보증금이 높으면 위험해요'));add('trust','등기부만 대충 보면 놓치기 쉬운 최근 주요 수법이에요');add(u.newlywed?'loan':'double',u.newlywed?'보증금이 큰 신혼 전세는 입주 직후 대출로 순위가 밀리면 피해가 커요':'대리인과 계약하는 경우가 많아 꼭 확인해야 해요')}
+  if(u.goal==='monthly'){add('double','월세 세입자가 집주인 행세를 하며 계약하는 경우도 있어요');add('senior','원룸이 많은 다가구 주택은 앞선 세입자 보증금을 꼭 봐야 해요');add('illegal','쪼갠 원룸 등은 불법건축물이 섞여 있을 수 있어요')}
+  if(u.goal==='save'){add('planned','청약을 준비하며 분양·투자 권유를 받을 때 조심하세요');add('empty','당첨 전까지 전세로 살 때 가장 흔한 위험이에요');add('trust','전셋집 등기부에 신탁이 있는지 꼭 확인하세요')}
+  if(!out.length){add('empty','가장 흔한 전세 피해 유형이에요');add('trust','최근 늘어난 수법이에요');add('double','대리인 계약에서 자주 생겨요')}
+  return out.slice(0,3)}
+function fraudCard(t,why,i){return '<details class="type rv'+(why?' hot':'')+'" style="--i:'+(i%3)+'"'+(why?' open':'')+'><summary><b>'+esc(t.name)+'</b><span>'+esc(why||t.how.split('.')[0])+'</span></summary><p><b>어떻게 속이나요?</b> '+lt(t.how)+'</p><p class="pv"><b>이렇게 막아요</b> '+lt(t.prevent)+'</p>'+(t.src?srcHtml(t.src):'<p class="sub" style="margin:0 0 8px">일반 안전 수칙</p>')+'</details>'}
+function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';const ck=store.get('jg-ck')||{};const all=[...F.types,...F.buyerTypes];
+  const picks=fraudPick(u);const who=[u.age!=null?u.age+'세':'',u.newlywed?'신혼':'',u.region&&u.region!=='기타'?u.region:'',CAT[u.goal]||''].filter(Boolean).join(' · ');
+  let h='<section class="blk" id="s-safe"><h2 class="h2 disp rv">사기 예방, 나에게 맞게</h2><p class="sub rv">'+esc(who)+' 상황에서 특히 조심할 수법부터 보여드려요.</p>';
+  h+='<div class="types">'+picks.map((p,i)=>{const t=all.find(x=>x.id===p.id);return t?fraudCard(t,p.why,i):''}).join('')+'</div>';
+  const rest=(u.goal==='buy'?[...F.buyerTypes,...F.types]:F.types).filter(t=>!picks.find(p=>p.id===t.id));
+  h+='<details class="fold rv"><summary>다른 수법 '+rest.length+'가지 더 보기</summary><div class="types">'+rest.map((t,i)=>fraudCard(t,'',i)).join('')+'</div></details>';
+  h+='<div class="card rv" style="margin-top:12px"><h3 style="margin:0 0 10px">'+esc(F.rule333.name)+'</h3><div class="r333">'+F.rule333.stages.map((st,i)=>'<div class="stg"><span class="sn">'+(i+1)+'</span><b>'+esc(st.stage)+'</b><ul>'+st.items.map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul>'+(st.note?'<p class="sub" style="margin:4px 0 0">'+esc(st.note)+'</p>':'')+'</div>').join('')+'</div>'+srcHtml([...new Set(F.rule333.stages.flatMap(x=>x.src))])+'</div>';
+  if(u.goal==='buy')h+='<div class="card rv"><h3 style="margin:0 0 8px">'+esc(F.buyer.title)+'</h3><ul class="chk">'+F.buyer.items.map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul></div>';
+  const ckHtml='<div class="ckbar"><i id="ckbar" style="width:0"></i></div><p class="sub" id="ckres" style="margin:0 0 4px"></p><div class="ck" id="ck">'+CK.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(ck[i]?' checked':'')+'><span><b>'+lt(c[0])+'</b><br><span class="sub">'+lt(c[1])+'</span></span></label>').join('')+'</div>';
+  h+=rent?'<div class="card rv"><h3 style="margin:0 0 2px">계약 전 체크리스트</h3>'+ckHtml+'</div>':'<details class="fold rv"><summary>전·월세 계약 체크리스트 보기</summary><div class="card">'+ckHtml+'</div></details>';
+  h+='<details class="fold rv"><summary>계약 전에 직접 확인하는 사이트</summary><div class="card">'+F.tools.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>';
+  h+='<div class="card help rv"><h3 style="margin:0 0 8px">피해가 의심되면 바로 연락하세요</h3><div class="tels">'+F.help.map(x=>'<div class="tel"><b>'+esc(x.tel)+'</b><span>'+esc(x.name)+'<br>'+esc(x.what)+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0">'+esc(F.helpNote)+'</p>'+srcHtml(['help-centers','report-channels'])+'</div>';
+  return h+'</section>'}
+
+/* ---------- 이동 메뉴 ---------- */
+const SECS=[['s-rule','대출규칙','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>'],['s-rec','추천','<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],['s-money','필요한 돈','<circle cx="12" cy="12" r="9"/><path d="M8.5 9l2 6 1.5-4 1.5 4 2-6M8 12h8"/>'],['s-price','시세','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'],['s-safe','사기예방','<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'],['s-chg','바뀐점','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['s-road','순서','<path d="M6 4h12M6 12h12M6 20h12"/><circle cx="3" cy="4" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="20" r="1"/>']];
+function buildDock(){const d=$('#dock');d.innerHTML='<div class="dk-in">'+SECS.map(s=>'<a href="#'+s[0]+'" data-go="'+s[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s[2]+'</svg><span>'+s[1]+'</span></a>').join('')+'<button type="button" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위</span></button></div>'}
+function dockOn(on){$('#dock').classList.toggle('on',on);document.body.classList.toggle('has-dock',on);$('#prog').style.display=on?'':'none'}
+window.addEventListener('scroll',()=>{if(!document.body.classList.contains('has-dock'))return;const h=document.documentElement.scrollHeight-innerHeight;$('#prog i').style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+
+/* ---------- 바뀐 정책 ---------- */
+function chCard(e,i){return '<div class="card rv'+(e.status==='시행'?'':' soon')+'" style="--i:'+(i%4)+'"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="badge '+(e.status==='시행'?'b-ok':'b-q')+'">'+esc(e.status)+'</span><span class="sub" style="margin:0">'+esc(e.date)+'</span></div><h3 style="margin:8px 0 0;font-size:17px">'+lt(e.title)+'</h3><div class="ba"><span class="bef">'+esc(e.before)+'</span><span class="arr" aria-hidden="true">→</span><span><b>'+esc(e.after)+'</b></span></div>'+srcHtml(e.sources)+'</div>'}
+function changeSec(u,ids){const L=D.c.entries.filter(e=>!e.policy||ids.includes(e.policy)).sort((a,b)=>b.date.localeCompare(a.date));
+  return '<section class="blk" id="s-chg"><h2 class="h2 disp rv">나와 관련된 바뀐 정책</h2><p class="sub rv">마지막 확인 '+esc(D.c.lastChecked)+' · 3일마다 점검해요</p><div class="tl">'+L.slice(0,4).map(chCard).join('')+'</div>'+(L.length>4?'<details class="fold"><summary>'+(L.length-4)+'건 더 보기</summary><div class="tl">'+L.slice(4).map(chCard).join('')+'</div></details>':'')+'</section>'}
+
+/* ---------- 준비 순서 ---------- */
+const ROADS={
+ buy:['집 사기까지 이렇게 준비해요',[
+  ['청약통장 만들기','새 아파트 분양에 신청하려면 청약통장이 있어야 해요.',['청년이면 청년 주택드림 청약통장을 먼저 확인','일찍 만들수록 가입기간 점수가 쌓여요']],
+  ['자금 계획 세우기','내 돈(순자산)과 빌릴 수 있는 돈을 더해 살 수 있는 집값을 정해요.',['LTV: 집값 대비 대출 비율','DSR: 소득 대비 원리금 비율(은행권 40%)','취득세·중개수수료·이사비도 미리 계산']],
+  ['대출 고르기','정책대출은 금리가 낮지만 소득·자산 조건이 있어요. 위 추천 제도를 먼저 보세요.',['계약 전에 기금e든든 자가진단으로 자격 확인','잔금일을 대출 심사 기간에 맞춰 잡기']],
+  ['계약 전 확인','도장을 찍기 전에 집의 권리관계를 확인해요.',['등기부등본으로 소유자·근저당 확인','건축물대장으로 불법건축물 여부 확인']],
+  ['잔금·등기·입주','잔금을 치르고 소유권을 내 이름으로 옮겨요.',['잔금일에 등기부등본 다시 확인','취득일부터 60일 안에 취득세 신고(생애최초 감면 함께 신청)','3개월 안에 전입']]]],
+ jeonse:['전셋집 구하기까지 이렇게 준비해요',[
+  ['예산 정하기','내 돈과 전세대출 한도를 더해 보증금 범위를 정해요.',['위 추천 제도에서 한도·금리 확인','보증금 상한(수도권 3억 등)도 확인']],
+  ['집 찾기·계약 전 확인','마음에 드는 집이 있으면 아래 체크리스트로 위험을 걸러요.',['전세가율 80% 넘으면 조심','등기부등본 근저당 확인']],
+  ['계약하고 확정일자 받기','계약금(5% 이상)을 내고 확정일자를 받아요.',['특약: 전세대출 안 나오면 계약금 반환','특약: 잔금일까지 근저당 말소']],
+  ['대출 신청','잔금일과 전입일 중 빠른 날부터 3개월 안에 신청해요.',['기금e든든 신청 → 자산심사 → 은행 서류 제출']],
+  ['잔금·입주','입주 당일 전입신고와 확정일자를 챙겨요.',['전세보증금 반환보증 가입 검토','잔금일에 등기부등본 다시 확인']]]],
+ monthly:['월세 집 구하기까지 이렇게 준비해요',[
+  ['월세 예산 정하기','월급의 어느 정도를 월세로 쓸지 먼저 정해요.',['보증금과 월세를 함께 비교']],
+  ['집 찾기·계약 전 확인','보증금이 있다면 아래 체크리스트로 위험을 걸러요.',['등기부등본으로 집주인 확인']],
+  ['계약·전입신고','계약 후 전입신고와 확정일자를 받아요.',['보증금 보호를 위해 꼭 필요해요']],
+  ['월세 지원 신청','청년이라면 월세 지원을 신청해요.',['정부 청년월세: 복지로 (매년 공고)','서울 청년월세: 서울주거포털 (매년 공고)']]]],
+ save:['청약 준비는 이렇게 해요',[
+  ['청약통장 만들기','청년이면 우대금리가 있는 청년 주택드림 청약통장을 확인해요.',['직전 연도 소득 5천만원 이하']],
+  ['꾸준히 납입하기','가입기간과 납입 횟수가 점수와 자격에 영향을 줘요.',['2년 이상 유지해야 우대금리']],
+  ['내 가점 확인','아래 계산기로 내 점수를 확인해요.',['무주택기간·부양가족·통장기간 84점 만점']],
+  ['공고 확인·신청','청약홈에서 분양 공고를 보고 신청해요.',['특별공급(신혼·생애최초 등) 자격도 확인']]]]};
+const CK=[['등기부등본의 소유자와 집주인이 같은 사람인가요?','신분증으로 본인 확인. 대리인이면 위임장·인감증명서 확인'],['등기부등본 을구에 근저당이 얼마나 있나요?','근저당 + 내 보증금이 집값의 70~80%를 넘으면 위험'],['전세가율이 80% 아래인가요?','주변 실거래가로 확인. 높을수록 깡통전세 위험'],['압류·가압류·신탁 등기가 없나요?','신탁 등기가 있으면 계약이 무효가 될 수 있어요'],['건축물대장에 불법건축물 표시가 없나요?','전세대출·보증보험이 거절될 수 있어요'],['집주인의 세금 체납 여부를 확인했나요?','임대인 동의를 받아 미납 국세·지방세 열람 가능'],['등록된 공인중개사인가요?','중개사무소 등록 여부 확인'],['전세보증금 반환보증에 가입할 수 있는 집인가요?','계약 전에 HUG·HF·SGI 가입 가능 여부 확인'],['잔금일에 등기부등본을 다시 떼어 봤나요?','계약 후 새 대출이 생겼는지 확인'],['입주 당일 전입신고와 확정일자를 받았나요?','둘 다 있어야 보증금 우선변제권이 생겨요']];
+function roadSec(u){const k=ROADS[u.goal]?u.goal:'buy',r=ROADS[k];
+  let h='<section class="blk" id="s-road"><h2 class="h2 disp rv">'+r[0]+'</h2><p class="sub rv">단계를 누르면 할 일이 열려요.</p><div class="card rv"><ol class="steps">'+r[1].map((s,i)=>'<li><details'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary><p style="margin:2px 0 4px">'+lt(s[1])+'</p><ul>'+s[2].map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul></details></li>').join('')+'</ol></div>';
+  if(k==='buy'||k==='save'){const sv=store.get('jg-score')||{};const v=(id,d)=>sv[id]!=null?sv[id]:d;
+    h+='<details class="fold rv"'+(k==='save'?' open':'')+'><summary>내 청약 가점 계산해 보기</summary><div class="card"><div class="score"><form id="sc"><div class="field"><label for="s-hy">무주택 기간 (년)</label><input id="s-hy" type="number" min="0" step="0.5" inputmode="decimal" value="'+v('s-hy',u.homeless?Math.max(0,(u.age||30)-30):0)+'"></div><div class="field"><label for="s-dep">부양가족 수 (본인 제외)</label><input id="s-dep" type="number" min="0" inputmode="numeric" value="'+v('s-dep',(u.married?1:0)+(u.children||0))+'"></div><div class="field"><label for="s-acc">청약통장 가입기간 (개월)</label><input id="s-acc" type="number" min="0" inputmode="numeric" value="'+v('s-acc',24)+'"></div></form><div id="scout"></div></div><p class="sub" style="margin:8px 0 0">주택공급에 관한 규칙 별표1 기준이에요. 만 30세 미만 미혼이거나 집이 있으면 무주택 점수는 0점이에요. 정확한 값은 <a href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈</a>에서 확인하세요.</p></div></details>'}
+  return h+'</section>'}
+function calcScore(){if(!$('#sc'))return;const g=k=>+($('#'+k).value||0);const u=R&&R.u||{};store.set('jg-score',{'s-hy':g('s-hy'),'s-dep':g('s-dep'),'s-acc':g('s-acc')});
+  const zero=!u.homeless||(u.age<30&&u.married===false);
+  const hy=zero?0:g('s-hy')<1?2:Math.min(32,2+2*Math.floor(g('s-hy')));const dp=Math.min(35,5+5*Math.max(0,Math.floor(g('s-dep'))));const m=g('s-acc'),ac=m<6?1:m<12?2:Math.min(17,2+Math.floor(m/12));
+  $('#scout').innerHTML='<p class="sub" style="margin:0">내 청약 가점</p><div class="big">'+(hy+dp+ac)+'<span style="font-size:22px;color:var(--mute)"> / 84</span></div>'+[['무주택 기간',hy,32],['부양가족',dp,35],['청약통장',ac,17]].map(x=>'<p style="margin:10px 0 0;display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b>'+x[1]+' / '+x[2]+'</b></p><div class="meter"><i style="width:'+Math.round(x[1]/x[2]*100)+'%"></i></div>').join('')}
+function ckRes(){const n=$$('#ck input:checked').length,t=CK.length;$('#ckbar').style.width=Math.round(n/t*100)+'%';$('#ckres').textContent=n+' / '+t+' 확인했어요'+(n===t?' · 모두 확인! 그래도 불안하면 전세피해지원센터에 상담하세요.':'')}
+
+
+/* ---------- 섹션 접기 ---------- */
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function foldify(){const st=store.get('jg-fold')||{};$$('section.blk').forEach(sec=>{const h2=sec.querySelector('h2');if(!h2)return;
+  const head=document.createElement('div');head.className='sec-h';sec.insertBefore(head,h2);head.appendChild(h2);
+  const b=document.createElement('button');b.type='button';b.className='tgl';b.dataset.fold=sec.id;b.innerHTML='<span>접기</span>'+CHEV;head.appendChild(b);
+  const body=document.createElement('div');body.className='sec-b';const inn=document.createElement('div');inn.className='sec-in';while(head.nextSibling)inn.appendChild(head.nextSibling);body.appendChild(inn);sec.appendChild(body);
+  setFold(sec,!!st[sec.id],true)});
+  const ctl=document.createElement('div');ctl.className='foldall';ctl.innerHTML='<button type="button" class="chip" data-all="open">모두 펼치기</button><button type="button" class="chip" data-all="close">모두 접기</button>';const pf=$('.prof');if(pf)pf.appendChild(ctl)}
+function setFold(sec,closed,init){sec.classList.toggle('closed',closed);const b=sec.querySelector('.tgl');if(b){b.setAttribute('aria-expanded',String(!closed));b.querySelector('span').textContent=closed?'펼치기':'접기'}
+  if(!closed)sec.querySelectorAll('.rv:not(.in)').forEach((x,i)=>{if(!init)setTimeout(()=>x.classList.add('in'),RM?0:i*40)});
+  if(!init){const st=store.get('jg-fold')||{};st[sec.id]=closed;store.set('jg-fold',st)}}
+function jump(id){const el=document.getElementById(id);if(!el)return;if(el.classList.contains('closed'))setFold(el,false);
+  el.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));countUp(el);
+  const y=Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-12);window.scrollTo(0,y);document.documentElement.scrollTop=y;document.body.scrollTop=y;
+  if(Math.abs(window.pageYOffset-y)>8)el.scrollIntoView({block:'start'});
+  $$('#dock a').forEach(a=>a.classList.toggle('on',a.dataset.go===id))}
+
+/* ---------- 섹션 바로가기 하이라이트 ---------- */
+let spyIO=null;
+function spy(){if(spyIO)spyIO.disconnect();if(!('IntersectionObserver' in window))return;
+  spyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#dock a').forEach(a=>a.classList.toggle('on',a.dataset.go===e.target.id));const on=$('#dock a.on');if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth)on.parentNode.scrollTo({left:on.offsetLeft-on.parentNode.clientWidth/2+on.offsetWidth/2,behavior:RM?'auto':'smooth'})}}),{rootMargin:'-40% 0px -55% 0px'});
+  $$('section.blk').forEach(s=>spyIO.observe(s))}
+
+
+/* ---------- 용어 사전 ---------- */
+function openDict(q){const h='<h2 class="disp" id="shTitle">부동산 용어 사전</h2><p class="sub">'+D.g.terms.length+'개 용어 · 모르는 단어를 검색해 보세요</p><div class="dsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="dq" type="search" placeholder="예: LTV, 확정일자, 갭투자" aria-label="용어 검색" autocomplete="off"></div><div id="dres"></div>';
+  $('#shb').innerHTML=h;$('#shb').scrollTop=0;lastFocus=document.activeElement;$('#ov').classList.add('on');$('#sheet').classList.add('on');document.body.style.overflow='hidden';document.body.classList.add('sheet-open');
+  const inp=$('#dq');if(q)inp.value=q;dictRender(inp.value);setTimeout(()=>inp.focus(),80)}
+function dictRender(q){q=(q||'').trim().toLowerCase();const L=D.g.terms.filter(g=>!q||(g.term+' '+g.full+' '+g.short).toLowerCase().includes(q)).sort((a,b)=>{const ah=a.term.toLowerCase().startsWith(q)?0:1,bh=b.term.toLowerCase().startsWith(q)?0:1;return ah-bh||a.term.localeCompare(b.term,'ko')});
+  const P=q?D.p.policies.filter(p=>p.name.toLowerCase().includes(q)).slice(0,3):[];
+  $('#dres').innerHTML=(P.length?'<p class="sub" style="margin:12px 0 4px">관련 제도</p>'+P.map(p=>'<button class="row-item" type="button" data-p="'+p.id+'" style="background:var(--card);border-radius:16px;margin:4px 0"><span class="t"><b>'+esc(p.name)+'</b><span>'+esc(p.summary)+'</span></span>'+ARROW+'</button>').join(''):'')+
+   (L.length?'<div class="dlist">'+L.map(g=>'<div class="dterm'+(q&&L.length<=3?' open':'')+'"><button type="button" data-dt="1"><b>'+esc(g.term)+'</b>'+(g.full?'<span>'+esc(g.full)+'</span>':'')+CHEV+'</button><p>'+esc(g.short)+'</p></div>').join('')+'</div>':'<p class="sub" style="margin:16px 0">"'+esc(q)+'"에 맞는 용어가 아직 없어요.</p>')}
+document.addEventListener('input',e=>{if(e.target.id==='dq')dictRender(e.target.value)});
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t||!D)return;
+  if(t.classList.contains('term')){e.stopPropagation();showTip(t.dataset.t);return}
+  if(t.id==='tipx'){$('#tip').classList.remove('on');return}
+  if(t.dataset.s){startWiz(t.dataset.s);return}
+  if(t.id==='resume'){const s=store.get('jg-profile');if(s)showResults(s);return}
+  if(t.dataset.a!==undefined&&wz){answer(t.dataset.a,t);return}
+  if(t.dataset.pv!==undefined&&wz){$('#wv').value=t.dataset.pv;t.style.background='var(--coral)';t.style.color='#fff';setTimeout(()=>answer(t.dataset.pv),RM?0:200);return}
+  if(t.id==='wback'&&wz){const h=wz.hist.pop();wz.u=h.u;wz.dir='l';stepWiz(h.i);return}
+  if(t.id==='wstop'&&wz){const u=wz.u;wz=null;showResults(u);return}
+  if(t.id==='redo'||t.id==='redo2'){startWiz('none');return}
+  if(t.id==='home'){wz=null;home();return}
+  if(t.id==='restart'){startWiz('none');return}
+  if(t.dataset.p){openSheet(t.dataset.p);return}
+  if(t.id==='shx'){closeSheet();return}
+  if(t.id==='totop'){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;return}
+  if(t.dataset.go){e.preventDefault();jump(t.dataset.go);return}
+  if(t.dataset.fold){const sec=document.getElementById(t.dataset.fold);setFold(sec,!sec.classList.contains('closed'));return}
+  if(t.dataset.all){$$('section.blk').forEach(x=>setFold(x,t.dataset.all==='close'));return}
+  if(t.id==='dictbtn'){openDict();return}
+  if(t.dataset.dt){const d=t.closest('.dterm');d.classList.toggle('open');return}
+  if(t.dataset.pm){prMode=t.dataset.pm;$$('#prtog button').forEach(b=>b.classList.toggle('on',b===t));const box=$('#prsido');box.innerHTML=dvRows(D.pr.sido[prMode],R&&R.u.region);box.closest('.card').classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>box.closest('.card').classList.add('in')));return}});
+$('#ov').addEventListener('click',closeSheet);
+document.addEventListener('toggle',e=>{if(e.target.open)e.target.querySelectorAll('.rv:not(.in)').forEach((x,i)=>setTimeout(()=>x.classList.add('in'),RM?0:i*60))},true);
+document.addEventListener('submit',e=>{if(e.target.id==='wnum'){e.preventDefault();answer($('#wv').value)}if(e.target.id==='sc'||e.target.id==='lc')e.preventDefault()});
+document.addEventListener('input',e=>{if(e.target.closest('#mnf'))calcMoney();if(e.target.closest('#lc'))calcLoan();if(e.target.closest('#sc'))calcScore()});
+document.addEventListener('change',e=>{if(e.target.closest('#ck')){store.set('jg-ck',Object.fromEntries($$('#ck input').map(x=>[x.dataset.i,x.checked])));ckRes()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))closeSheet();$('#tip').classList.remove('on')}});
+
+/* ---------- 시작 ---------- */
+Promise.all(['policies','changelog','glossary','sources','prices','fraud','regions','loanrules'].map(n=>fetch('data/'+n+'.json').then(r=>{if(!r.ok)throw new Error(n);return r.json()})))
+ .then(([p,c,g,s,pr,fr,rg,lr])=>{D={p,c,g,s,pr,fr,rg,lr,src:Object.fromEntries(s.sources.map(x=>[x.id,x]))};loadConfig();[pr.sources,fr.sources,rg.sources,lr.sources].forEach(o=>Object.entries(o).forEach(([k,v])=>D.src[k]={id:k,...v}));
+   buildTerms();buildDock();$('#ver').textContent='데이터 기준일 '+p.version+' · 시세 '+pr.week+' · 정책 변경 마지막 확인 '+c.lastChecked;
+   $('#slist').innerHTML=[1,2].map(t=>'<p><b>'+(t===1?'1차 출처 (정부·공공기관)':'2차 출처 (언론·정리 사이트)')+'</b></p>'+Object.values(D.src).filter(x=>x.tier===t).map(x=>'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a> · '+esc(x.publisher)+'</p>').join('')).join('');
+   home()})
+ .catch(()=>{$('#status').textContent='데이터를 불러오지 못했어요. 새로고침해 주세요.'});
+}
+</script>
+</body>
+</html>
