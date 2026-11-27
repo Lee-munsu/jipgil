@@ -4,6 +4,7 @@
 // 비밀값: DATA_GO_KR_KEY (공공데이터포털 일반 인증키, Decoding 키)
 
 const ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade';
+const DEV_ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'; // 상세 자료 (기본 자료 승인 전 대신 사용)
 const RENT_ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent';
 
 export default {
@@ -33,7 +34,10 @@ export default {
       const ymds = recentMonths(months);
       const meta = { lawd, months, from: ymds[ymds.length - 1], to: ymds[0] };
       const ep = kind === 'sale' ? ENDPOINT : RENT_ENDPOINT, parse = kind === 'sale' ? parseItems : parseRentItems;
-      const lists = await Promise.all(ymds.map((ymd) => fetchMonth(env.DATA_GO_KR_KEY, lawd, ymd, ep, parse)));
+      const one = kind === 'sale'
+        ? (ymd) => fetchMonth(env.DATA_GO_KR_KEY, lawd, ymd, ep, parse).catch(() => fetchMonth(env.DATA_GO_KR_KEY, lawd, ymd, DEV_ENDPOINT, parse))
+        : (ymd) => fetchMonth(env.DATA_GO_KR_KEY, lawd, ymd, ep, parse);
+      const lists = await Promise.all(ymds.map(one));
       const trades = lists.flat();
       const body = kind === 'sale' ? summarize(trades, meta) : summarizeRent(trades, meta);
       const res = json(body, 200, { ...cors, 'Cache-Control': 'public, max-age=43200' });
@@ -66,7 +70,7 @@ async function fetchMonth(key, lawd, ymd, ep = ENDPOINT, parse = parseItems) {
     const q = new URLSearchParams({ serviceKey: key, LAWD_CD: lawd, DEAL_YMD: ymd, numOfRows: '1000', pageNo: String(page) });
     const r = await fetch(`${ep}?${q}`);
     const xml = await r.text();
-    const api = ep === ENDPOINT ? '매매' : '전월세';
+    const api = ep === ENDPOINT ? '매매' : ep === DEV_ENDPOINT ? '매매(상세)' : '전월세';
     if (!r.ok) throw new Error(`${api} API 응답 ${r.status}: ${xml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120)}`);
     const auth = tag(xml, 'returnAuthMsg') || tag(xml, 'errMsg');
     if (auth && !/NORMAL/.test(auth)) throw new Error(`${api} API 인증 오류: ${auth} ${tag(xml, 'returnReasonCode')}`);
