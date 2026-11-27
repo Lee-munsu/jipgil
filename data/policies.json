@@ -1,0 +1,1471 @@
+{
+ "version": "2026-11-27",
+ "unit": "금액 단위는 모두 만원 (예: 6000 = 6천만원, 51100 = 5.11억원)",
+ "profileFields": {
+  "age": "만 나이",
+  "married": "혼인 여부 (true/false)",
+  "newlywed": "혼인 7년 이내 또는 3개월 이내 결혼 예정",
+  "householdIncome": "부부합산 연소득 (미혼이면 본인 소득)",
+  "myIncome": "본인 연소득",
+  "spouseIncome": "배우자 연소득",
+  "lowerIncome": "부부 중 낮은 쪽 연소득 (계산기가 자동 계산)",
+  "netAssets": "부부합산 순자산 (자산 - 부채)",
+  "homeless": "세대원 전원 무주택",
+  "firstHome": "본인·배우자 모두 집을 가진 적 없음 (생애최초)",
+  "children": "자녀 수",
+  "newborn": "2년 이내 출산·입양 (2023.1.1 이후 출생)",
+  "livingAlone": "부모와 따로 사는지",
+  "region": "서울 / 경기 / 부산 / 기타",
+  "capital": "수도권 여부",
+  "goal": "buy(구입) / jeonse(전세) / monthly(월세) / save(저축)",
+  "deposit": "보증금",
+  "rent": "월세",
+  "housePrice": "살려는 집 가격"
+ },
+ "ruleSyntax": "all = 모두 만족, any = 하나만 만족해도 됨. op: lte(이하), gte(이상), eq(같음). check=false 인 조건은 계산기가 판단할 수 없어 ⚠️로 안내",
+ "policies": [
+  {
+   "id": "didimdol-general",
+   "name": "디딤돌대출 (일반)",
+   "category": "buy",
+   "summary": "무주택 서민에게 시중은행보다 낮은 금리로 집 살 돈을 빌려줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "세대원 전원 무주택 세대주"
+     },
+     {
+      "field": "householdIncome",
+      "op": "lte",
+      "value": 6000,
+      "label": "부부합산 연소득 6천만원 이하"
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 51100,
+      "label": "순자산 5.11억원 이하"
+     },
+     {
+      "field": "housePrice",
+      "op": "lte",
+      "value": 50000,
+      "label": "주택 평가액 5억원 이하, 전용 85㎡ 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 2억원 (LTV 70%)",
+    "rate": "연 2.85~4.15%"
+   },
+   "sources": [
+    "myhome-didimdol"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(국민·농협·신한·우리·하나·부산·iM뱅크)",
+    "when": "매매계약 후 잔금일 전에 신청해요. 심사 기간이 있으니 잔금일을 넉넉히 잡고, 은행 방문은 잔금일 약 30일 전에 맞추는 게 좋아요.",
+    "steps": [
+     "기금e든든에서 자가진단으로 자격을 먼저 확인해요",
+     "매매계약을 하면서 잔금일을 심사 기간에 맞춰 잡아요",
+     "기금e든든에서 대출을 신청하고 자산심사 결과(문자)를 기다려요",
+     "적격이면 수탁은행을 방문해 서류를 내고 담보·소득 심사를 받아요",
+     "잔금일에 대출이 실행되고 소유권 이전 등기를 해요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서 (기금e든든 자동 제출 동의 가능)",
+     "소득 증빙: 근로소득원천징수영수증 또는 소득금액증명원",
+     "매매계약서 사본",
+     "등기사항전부증명서",
+     "(신혼·생애최초) 혼인관계증명서 등 추가 서류"
+    ],
+    "tip": "기금e든든 '적격'은 1차 판정이에요. 은행에서 집 담보가치와 실제 소득을 다시 심사해 최종 한도가 정해져요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     },
+     {
+      "name": "마이홈포털 상품 안내",
+      "url": "https://www.myhome.go.kr/hws/portal/cont/selectSteppingStoneLoanView.do"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "hf-didim-apply",
+     "korea-didim-apply",
+     "banksalad-didim",
+     "wikidocs-didim"
+    ]
+   }
+  },
+  {
+   "id": "didimdol-first",
+   "name": "디딤돌대출 (생애최초)",
+   "category": "buy",
+   "summary": "처음 집을 사는 사람은 소득 기준과 한도가 조금 더 넉넉해요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주"
+     },
+     {
+      "field": "firstHome",
+      "op": "eq",
+      "value": true,
+      "label": "생애최초 주택 구입"
+     },
+     {
+      "field": "householdIncome",
+      "op": "lte",
+      "value": 7000,
+      "label": "부부합산 연소득 7천만원 이하"
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 51100,
+      "label": "순자산 5.11억원 이하"
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 2.4억원 (LTV 80%, 수도권·규제지역 70%)",
+    "rate": "연 2.85~4.15%"
+   },
+   "sources": [
+    "myhome-didimdol"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(국민·농협·신한·우리·하나·부산·iM뱅크)",
+    "when": "매매계약 후 잔금일 전에 신청해요. 심사 기간이 있으니 잔금일을 넉넉히 잡고, 은행 방문은 잔금일 약 30일 전에 맞추는 게 좋아요.",
+    "steps": [
+     "기금e든든에서 자가진단으로 자격을 먼저 확인해요",
+     "매매계약을 하면서 잔금일을 심사 기간에 맞춰 잡아요",
+     "기금e든든에서 대출을 신청하고 자산심사 결과(문자)를 기다려요",
+     "적격이면 수탁은행을 방문해 서류를 내고 담보·소득 심사를 받아요",
+     "잔금일에 대출이 실행되고 소유권 이전 등기를 해요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서 (기금e든든 자동 제출 동의 가능)",
+     "소득 증빙: 근로소득원천징수영수증 또는 소득금액증명원",
+     "매매계약서 사본",
+     "등기사항전부증명서",
+     "(신혼·생애최초) 혼인관계증명서 등 추가 서류"
+    ],
+    "tip": "기금e든든 '적격'은 1차 판정이에요. 은행에서 집 담보가치와 실제 소득을 다시 심사해 최종 한도가 정해져요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     },
+     {
+      "name": "마이홈포털 상품 안내",
+      "url": "https://www.myhome.go.kr/hws/portal/cont/selectSteppingStoneLoanView.do"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "hf-didim-apply",
+     "korea-didim-apply",
+     "banksalad-didim",
+     "wikidocs-didim"
+    ]
+   }
+  },
+  {
+   "id": "didimdol-newlywed",
+   "name": "디딤돌대출 (신혼가구)",
+   "category": "buy",
+   "summary": "신혼부부는 소득 기준이 8.5천만원까지, 한도는 3.2억원까지 늘어나요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주"
+     },
+     {
+      "field": "newlywed",
+      "op": "eq",
+      "value": true,
+      "label": "혼인 7년 이내 또는 3개월 내 결혼 예정"
+     },
+     {
+      "any": [
+       {
+        "field": "householdIncome",
+        "op": "lte",
+        "value": 8500,
+        "label": "부부합산 8.5천만원 이하"
+       },
+       {
+        "field": "lowerIncome",
+        "op": "lte",
+        "value": 6000,
+        "label": "또는 신청인 1인 소득 6천만원 이하 (2026.10.19~)"
+       }
+      ]
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 51100,
+      "label": "순자산 5.11억원 이하"
+     },
+     {
+      "field": "housePrice",
+      "op": "lte",
+      "value": 60000,
+      "label": "주택 6억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 3.2억원",
+    "rate": "연 2.85~4.15% (우대금리 별도)"
+   },
+   "sources": [
+    "myhome-didimdol",
+    "nate-0813",
+    "github-1019"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(국민·농협·신한·우리·하나·부산·iM뱅크)",
+    "when": "매매계약 후 잔금일 전에 신청해요. 심사 기간이 있으니 잔금일을 넉넉히 잡고, 은행 방문은 잔금일 약 30일 전에 맞추는 게 좋아요.",
+    "steps": [
+     "기금e든든에서 자가진단으로 자격을 먼저 확인해요",
+     "매매계약을 하면서 잔금일을 심사 기간에 맞춰 잡아요",
+     "기금e든든에서 대출을 신청하고 자산심사 결과(문자)를 기다려요",
+     "적격이면 수탁은행을 방문해 서류를 내고 담보·소득 심사를 받아요",
+     "잔금일에 대출이 실행되고 소유권 이전 등기를 해요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서 (기금e든든 자동 제출 동의 가능)",
+     "소득 증빙: 근로소득원천징수영수증 또는 소득금액증명원",
+     "매매계약서 사본",
+     "등기사항전부증명서",
+     "(신혼·생애최초) 혼인관계증명서 등 추가 서류"
+    ],
+    "tip": "기금e든든 '적격'은 1차 판정이에요. 은행에서 집 담보가치와 실제 소득을 다시 심사해 최종 한도가 정해져요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     },
+     {
+      "name": "마이홈포털 상품 안내",
+      "url": "https://www.myhome.go.kr/hws/portal/cont/selectSteppingStoneLoanView.do"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "hf-didim-apply",
+     "korea-didim-apply",
+     "banksalad-didim",
+     "wikidocs-didim"
+    ]
+   }
+  },
+  {
+   "id": "didimdol-newborn",
+   "name": "신생아 특례 디딤돌대출",
+   "category": "buy",
+   "summary": "2년 안에 아이를 낳은 가구에 가장 낮은 금리로 집 살 돈을 빌려줘요. 결혼 여부와 무관해요.",
+   "rules": {
+    "all": [
+     {
+      "field": "newborn",
+      "op": "eq",
+      "value": true,
+      "label": "대출 접수일 기준 2년 내 출산·입양"
+     },
+     {
+      "any": [
+       {
+        "field": "householdIncome",
+        "op": "lte",
+        "value": 13000,
+        "label": "부부합산 1.3억원 이하"
+       },
+       {
+        "all": [
+         {
+          "field": "myIncome",
+          "op": "gte",
+          "value": 1,
+          "label": "맞벌이"
+         },
+         {
+          "field": "spouseIncome",
+          "op": "gte",
+          "value": 1,
+          "label": "맞벌이"
+         },
+         {
+          "field": "householdIncome",
+          "op": "lte",
+          "value": 20000,
+          "label": "맞벌이 합산 2억원 이하"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 51100,
+      "label": "순자산 5.11억원 이하"
+     },
+     {
+      "field": "housePrice",
+      "op": "lte",
+      "value": 90000,
+      "label": "주택 9억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 4억원",
+    "rate": "연 1.8~4.5% (특례 기본 5년, 출산 1명당 연장)"
+   },
+   "notes": "무주택 또는 1주택(대환 목적)도 가능",
+   "sources": [
+    "myhome-newborn-didim",
+    "daangn-loans"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(국민·농협·신한·우리·하나·부산·iM뱅크)",
+    "when": "매매계약 후 잔금일 전에 신청해요. 심사 기간이 있으니 잔금일을 넉넉히 잡고, 은행 방문은 잔금일 약 30일 전에 맞추는 게 좋아요.",
+    "steps": [
+     "기금e든든에서 자가진단으로 자격을 먼저 확인해요",
+     "매매계약을 하면서 잔금일을 심사 기간에 맞춰 잡아요",
+     "기금e든든에서 대출을 신청하고 자산심사 결과(문자)를 기다려요",
+     "적격이면 수탁은행을 방문해 서류를 내고 담보·소득 심사를 받아요",
+     "잔금일에 대출이 실행되고 소유권 이전 등기를 해요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서 (기금e든든 자동 제출 동의 가능)",
+     "소득 증빙: 근로소득원천징수영수증 또는 소득금액증명원",
+     "매매계약서 사본",
+     "등기사항전부증명서",
+     "(신혼·생애최초) 혼인관계증명서 등 추가 서류"
+    ],
+    "tip": "기금e든든 '적격'은 1차 판정이에요. 은행에서 집 담보가치와 실제 소득을 다시 심사해 최종 한도가 정해져요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     },
+     {
+      "name": "마이홈포털 신생아 특례 디딤돌",
+      "url": "https://www.myhome.go.kr/hws/portal/cont/selectBabySpecialCaseStepStoneLoneView.do"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "hf-didim-apply",
+     "korea-didim-apply",
+     "banksalad-didim",
+     "wikidocs-didim"
+    ]
+   }
+  },
+  {
+   "id": "bogeumjari",
+   "name": "보금자리론",
+   "category": "buy",
+   "summary": "한국주택금융공사의 장기 고정금리 대출이에요. 금리가 만기까지 바뀌지 않아요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 (1주택자는 기존 주택 처분 조건)"
+     },
+     {
+      "any": [
+       {
+        "field": "householdIncome",
+        "op": "lte",
+        "value": 7000,
+        "label": "연소득 7천만원 이하"
+       },
+       {
+        "all": [
+         {
+          "field": "newlywed",
+          "op": "eq",
+          "value": true,
+          "label": "신혼부부"
+         },
+         {
+          "any": [
+           {
+            "field": "householdIncome",
+            "op": "lte",
+            "value": 8500,
+            "label": "부부합산 8.5천만원 이하"
+           },
+           {
+            "field": "lowerIncome",
+            "op": "lte",
+            "value": 7000,
+            "label": "또는 부부 중 1인 7천만원 이하 (2026.10~)"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "field": "housePrice",
+      "op": "lte",
+      "value": 60000,
+      "label": "주택 6억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 3.6억원 (생애최초 4.2억원)",
+    "rate": "30년 만기 연 5.20% (2026.11.9~, 우대 전)"
+   },
+   "sources": [
+    "kbthink-bogeum",
+    "korea-0814",
+    "hf-rate",
+    "bankmall-bogeum-1103"
+   ],
+   "apply": {
+    "where": "한국주택금융공사 홈페이지(아낌e·u-보금자리론), 스마트주택금융 앱, 또는 은행 창구",
+    "when": "잔금일(대출 실행일) 전에 신청해요. 공사 심사 후 승인 문자를 받고 은행에서 실행해요.",
+    "steps": [
+     "HF 홈페이지에서 인증서로 로그인해 상담 정보를 입력해요",
+     "상담원이 전화로 필요한 서류를 안내해 줘요",
+     "홈페이지·스마트주택금융 앱·카카오톡으로 서류를 내요",
+     "공사 심사 후 승인 결과가 문자로 와요",
+     "은행을 방문해 약정·근저당 설정 서류를 쓰고 대출금을 받아요"
+    ],
+    "docs": [
+     "신분증 (배우자 신분증·정보제공동의서)",
+     "주민등록등본 (행정정보 공동이용 동의 시 생략)",
+     "가족관계증명원 (미혼이거나 배우자가 별도 세대일 때)",
+     "소득 증빙·재직 확인 서류",
+     "부동산 매매계약서 또는 분양계약서 사본"
+    ],
+    "tip": "온라인 전용 '아낌e 보금자리론'이 창구 신청보다 금리가 약 0.1%p 낮아요.",
+    "links": [
+     {
+      "name": "한국주택금융공사 보금자리론 신청",
+      "url": "https://hf.go.kr/ko/sub01/sub01_01_03.do"
+     },
+     {
+      "name": "보금자리론 금리 안내",
+      "url": "https://www.hf.go.kr/ko/interest-rate-guidance.do"
+     }
+    ],
+    "contact": "한국주택금융공사 콜센터 1688-8114",
+    "sources": [
+     "hf-bogeum-apply",
+     "gg-bogeum",
+     "wikidocs-bogeum"
+    ]
+   }
+  },
+  {
+   "id": "butim-general",
+   "name": "버팀목 전세자금대출 (일반)",
+   "category": "jeonse",
+   "summary": "무주택 세대주의 전세보증금을 낮은 금리로 빌려줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주"
+     },
+     {
+      "any": [
+       {
+        "field": "householdIncome",
+        "op": "lte",
+        "value": 5000,
+        "label": "부부합산 5천만원 이하"
+       },
+       {
+        "all": [
+         {
+          "field": "children",
+          "op": "gte",
+          "value": 2,
+          "label": "2자녀 이상"
+         },
+         {
+          "field": "householdIncome",
+          "op": "lte",
+          "value": 6000,
+          "label": "6천만원 이하"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 34500,
+      "label": "순자산 3.45억원 이하"
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "수도권 1.2억원, 지방 8천만원 (보증금의 70%)",
+    "rate": "연 2.5~3.5%"
+   },
+   "sources": [
+    "hana-butim",
+    "daangn-loans"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(우리·국민·기업·농협·신한·하나·iM·부산·경남)",
+    "when": "잔금지급일과 전입일 중 빠른 날부터 3개월 안에 신청해야 해요. 갱신 계약은 갱신일부터 3개월 안이에요.",
+    "steps": [
+     "기금e든든 자가진단으로 소득·자산·무주택 조건을 확인해요",
+     "전세계약을 하고 계약금(보증금의 5% 이상)을 낸 뒤 확정일자를 받아요",
+     "기금e든든에서 신청하면 주택도시보증공사가 자산심사를 해요",
+     "적격이면 은행에 서류를 내고 소득·담보 심사를 받아요",
+     "잔금일에 대출금이 집주인 계좌로 들어가요",
+     "입주 당일 전입신고와 확정일자를 꼭 챙겨요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서",
+     "확정일자를 받은 임대차계약서 + 계약금 영수증",
+     "전셋집 등기사항전부증명서",
+     "소득 증빙: 원천징수영수증, 소득금액증명원 등",
+     "재직 확인: 건강보험자격득실확인서 등"
+    ],
+    "tip": "계약서에 '전세대출이 안 나오면 계약금을 돌려준다'는 특약을 넣으면 안전해요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "daangn-butim",
+     "welfarehello-butim",
+     "safehomes-youth",
+     "hana-butim"
+    ]
+   }
+  },
+  {
+   "id": "butim-youth",
+   "name": "청년전용 버팀목 전세자금대출",
+   "category": "jeonse",
+   "summary": "만 19~34세 청년에게 전세자금을 더 낮은 금리로 빌려줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "age",
+      "op": "gte",
+      "value": 19,
+      "label": "만 19세 이상"
+     },
+     {
+      "field": "age",
+      "op": "lte",
+      "value": 34,
+      "label": "만 34세 이하 (병역 이행 시 최대 39세)"
+     },
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주(예정자 포함)"
+     },
+     {
+      "field": "householdIncome",
+      "op": "lte",
+      "value": 5000,
+      "label": "부부합산 5천만원 이하"
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 34500,
+      "label": "순자산 3.45억원 이하"
+     },
+     {
+      "field": "deposit",
+      "op": "lte",
+      "value": 30000,
+      "label": "보증금 3억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 1.5억원 (보증금의 80%)",
+    "rate": "연 2.2~3.3%"
+   },
+   "sources": [
+    "daangn-loans"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(우리·국민·기업·농협·신한·하나·iM·부산·경남)",
+    "when": "잔금지급일과 전입일 중 빠른 날부터 3개월 안에 신청해야 해요. 갱신 계약은 갱신일부터 3개월 안이에요.",
+    "steps": [
+     "기금e든든 자가진단으로 소득·자산·무주택 조건을 확인해요",
+     "전세계약을 하고 계약금(보증금의 5% 이상)을 낸 뒤 확정일자를 받아요",
+     "기금e든든에서 신청하면 주택도시보증공사가 자산심사를 해요",
+     "적격이면 은행에 서류를 내고 소득·담보 심사를 받아요",
+     "잔금일에 대출금이 집주인 계좌로 들어가요",
+     "입주 당일 전입신고와 확정일자를 꼭 챙겨요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서",
+     "확정일자를 받은 임대차계약서 + 계약금 영수증",
+     "전셋집 등기사항전부증명서",
+     "소득 증빙: 원천징수영수증, 소득금액증명원 등",
+     "재직 확인: 건강보험자격득실확인서 등"
+    ],
+    "tip": "계약서에 '전세대출이 안 나오면 계약금을 돌려준다'는 특약을 넣으면 안전해요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "daangn-butim",
+     "welfarehello-butim",
+     "safehomes-youth",
+     "hana-butim"
+    ]
+   }
+  },
+  {
+   "id": "butim-newlywed",
+   "name": "신혼부부전용 전세자금대출",
+   "category": "jeonse",
+   "summary": "신혼부부에게 전세자금 한도와 금리를 우대해줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주"
+     },
+     {
+      "field": "newlywed",
+      "op": "eq",
+      "value": true,
+      "label": "혼인 7년 이내 또는 3개월 내 결혼 예정"
+     },
+     {
+      "any": [
+       {
+        "field": "householdIncome",
+        "op": "lte",
+        "value": 7500,
+        "label": "부부합산 7.5천만원 이하"
+       },
+       {
+        "field": "lowerIncome",
+        "op": "lte",
+        "value": 5000,
+        "label": "또는 신청인 1인 5천만원 이하 (2026.10~)"
+       }
+      ]
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 34500,
+      "label": "순자산 3.45억원 이하"
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "수도권 2.5억원, 지방 1.6억원 (보증금의 80%)",
+    "rate": "연 1.9~3.3%"
+   },
+   "notes": "보증금 상한: 수도권 4억원, 지방 3억원",
+   "sources": [
+    "daangn-loans",
+    "hana-butim",
+    "nate-0813"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(우리·국민·기업·농협·신한·하나·iM·부산·경남)",
+    "when": "잔금지급일과 전입일 중 빠른 날부터 3개월 안에 신청해야 해요. 갱신 계약은 갱신일부터 3개월 안이에요.",
+    "steps": [
+     "기금e든든 자가진단으로 소득·자산·무주택 조건을 확인해요",
+     "전세계약을 하고 계약금(보증금의 5% 이상)을 낸 뒤 확정일자를 받아요",
+     "기금e든든에서 신청하면 주택도시보증공사가 자산심사를 해요",
+     "적격이면 은행에 서류를 내고 소득·담보 심사를 받아요",
+     "잔금일에 대출금이 집주인 계좌로 들어가요",
+     "입주 당일 전입신고와 확정일자를 꼭 챙겨요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서",
+     "확정일자를 받은 임대차계약서 + 계약금 영수증",
+     "전셋집 등기사항전부증명서",
+     "소득 증빙: 원천징수영수증, 소득금액증명원 등",
+     "재직 확인: 건강보험자격득실확인서 등"
+    ],
+    "tip": "계약서에 '전세대출이 안 나오면 계약금을 돌려준다'는 특약을 넣으면 안전해요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "daangn-butim",
+     "welfarehello-butim",
+     "safehomes-youth",
+     "hana-butim"
+    ]
+   }
+  },
+  {
+   "id": "butim-newborn",
+   "name": "신생아 특례 버팀목대출",
+   "category": "jeonse",
+   "summary": "2년 안에 아이를 낳은 무주택 가구의 전세자금을 특례금리로 빌려줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주"
+     },
+     {
+      "field": "newborn",
+      "op": "eq",
+      "value": true,
+      "label": "2년 내 출산·입양"
+     },
+     {
+      "any": [
+       {
+        "field": "householdIncome",
+        "op": "lte",
+        "value": 13000,
+        "label": "부부합산 1.3억원 이하"
+       },
+       {
+        "all": [
+         {
+          "field": "myIncome",
+          "op": "gte",
+          "value": 1,
+          "label": "맞벌이"
+         },
+         {
+          "field": "spouseIncome",
+          "op": "gte",
+          "value": 1,
+          "label": "맞벌이"
+         },
+         {
+          "field": "householdIncome",
+          "op": "lte",
+          "value": 20000,
+          "label": "맞벌이 2억원 이하"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "field": "netAssets",
+      "op": "lte",
+      "value": 34500,
+      "label": "순자산 3.45억원 이하"
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 2.4억원 (보증금의 80%)",
+    "rate": "연 1.3~4.3% (특례 기본 4년)"
+   },
+   "notes": "보증금 상한: 수도권 5억원, 지방 4억원",
+   "sources": [
+    "myhome-newborn-butim"
+   ],
+   "apply": {
+    "where": "기금e든든(온라인·앱) 또는 수탁은행 창구(우리·국민·기업·농협·신한·하나·iM·부산·경남)",
+    "when": "잔금지급일과 전입일 중 빠른 날부터 3개월 안에 신청해야 해요. 갱신 계약은 갱신일부터 3개월 안이에요.",
+    "steps": [
+     "기금e든든 자가진단으로 소득·자산·무주택 조건을 확인해요",
+     "전세계약을 하고 계약금(보증금의 5% 이상)을 낸 뒤 확정일자를 받아요",
+     "기금e든든에서 신청하면 주택도시보증공사가 자산심사를 해요",
+     "적격이면 은행에 서류를 내고 소득·담보 심사를 받아요",
+     "잔금일에 대출금이 집주인 계좌로 들어가요",
+     "입주 당일 전입신고와 확정일자를 꼭 챙겨요"
+    ],
+    "docs": [
+     "신분증",
+     "주민등록등본·가족관계증명서",
+     "확정일자를 받은 임대차계약서 + 계약금 영수증",
+     "전셋집 등기사항전부증명서",
+     "소득 증빙: 원천징수영수증, 소득금액증명원 등",
+     "재직 확인: 건강보험자격득실확인서 등"
+    ],
+    "tip": "계약서에 '전세대출이 안 나오면 계약금을 돌려준다'는 특약을 넣으면 안전해요.",
+    "links": [
+     {
+      "name": "기금e든든 (온라인 신청)",
+      "url": "https://enhuf.molit.go.kr"
+     },
+     {
+      "name": "마이홈포털 신생아 특례 버팀목",
+      "url": "https://www.myhome.go.kr/hws/portal/cont/selectBabySpecialCaseCrutchLoneView.do"
+     }
+    ],
+    "contact": "주택도시보증공사 콜센터 1566-9009",
+    "sources": [
+     "daangn-butim",
+     "welfarehello-butim",
+     "safehomes-youth",
+     "hana-butim"
+    ]
+   }
+  },
+  {
+   "id": "youth-rent",
+   "name": "청년월세 지원 (정부)",
+   "category": "monthly",
+   "summary": "부모와 따로 사는 청년에게 월세를 월 최대 20만원, 최대 24회 현금으로 지원해요.",
+   "rules": {
+    "all": [
+     {
+      "field": "age",
+      "op": "gte",
+      "value": 19,
+      "label": "만 19세 이상"
+     },
+     {
+      "field": "age",
+      "op": "lte",
+      "value": 34,
+      "label": "만 34세 이하"
+     },
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택"
+     },
+     {
+      "field": "livingAlone",
+      "op": "eq",
+      "value": true,
+      "label": "부모와 별도 거주"
+     },
+     {
+      "field": "myIncome",
+      "op": "lte",
+      "value": 2640,
+      "label": "청년가구 소득 기준 중위소득 60% 이하 (근로소득 70% 반영 기준 연 약 2,640만원, 추정)",
+      "estimate": true
+     },
+     {
+      "label": "원가구(부모 포함) 중위소득 100% 이하, 자산 4.7억원 이하",
+      "check": false
+     }
+    ]
+   },
+   "benefit": {
+    "amount": "월 최대 20만원 × 최대 24회 (총 480만원)",
+    "how": "복지로 상시 신청"
+   },
+   "notes": "본인 자산 1.22억원 이하. 2026년 신청은 3.30~5.29로 끝났고, 2027년부터 소득 기준이 중위소득 100%로 완화될 예정이에요.",
+   "sources": [
+    "korea-rent-2026",
+    "bokjiro-rent",
+    "tossbank-rent",
+    "korea-rent-2027"
+   ],
+   "apply": {
+    "where": "복지로 홈페이지·앱(온라인) 또는 주소지 행정복지센터(주민센터)",
+    "when": "2026년 신청기간(3.30~5.29)은 끝났어요. 2027년 공고를 기다려 주세요. 청년 본인이 신청해야 해요.",
+    "steps": [
+     "복지로에 로그인해 '서비스 신청 → 복지급여 신청'으로 들어가요",
+     "청년월세 지원을 고르고 임대차 계약 정보와 월세 받을 계좌를 입력해요",
+     "서류를 올리고 신청을 마치면 접수 번호가 나와요",
+     "심사 후 결과를 통보받고 매달 지원금이 들어와요"
+    ],
+    "docs": [
+     "임대차계약서 사본",
+     "최근 월세 이체 증빙",
+     "가족관계증명서(상세)",
+     "주민등록등본"
+    ],
+    "tip": "주민센터 방문 신청은 주소지 관할 센터에서만 받아요.",
+    "links": [
+     {
+      "name": "복지로 청년월세 신청 안내",
+      "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+     }
+    ],
+    "contact": "보건복지상담센터 129",
+    "sources": [
+     "bokjiro-rent",
+     "korea-rent-2026",
+     "tossbank-rent",
+     "refininfo-rent"
+    ]
+   }
+  },
+  {
+   "id": "youth-dream-savings",
+   "name": "청년 주택드림 청약통장",
+   "category": "save",
+   "summary": "청약 자격을 쌓으면서 최대 연 4.5% 금리를 받는 청년 전용 통장이에요.",
+   "rules": {
+    "all": [
+     {
+      "field": "age",
+      "op": "gte",
+      "value": 19,
+      "label": "만 19세 이상"
+     },
+     {
+      "field": "age",
+      "op": "lte",
+      "value": 34,
+      "label": "만 34세 이하"
+     },
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "본인 무주택"
+     },
+     {
+      "field": "myIncome",
+      "op": "lte",
+      "value": 5000,
+      "label": "직전 연도 연소득 5천만원 이하"
+     }
+    ]
+   },
+   "benefit": {
+    "rate": "최대 연 4.5% (가입 2년 이상, 납입원금 5천만원까지)",
+    "extra": "당첨 시 주택드림대출 연계"
+   },
+   "sources": [
+    "hana-dream",
+    "gobang-dream"
+   ],
+   "apply": {
+    "where": "청약통장을 취급하는 은행 앱 또는 창구",
+    "when": "언제든 가입할 수 있어요. 일찍 만들수록 가입기간 점수가 쌓여요.",
+    "steps": [
+     "은행 앱이나 창구에서 '청년 주택드림 청약통장'을 골라요",
+     "나이·무주택·소득 조건 확인 서류를 내요",
+     "매달 꾸준히 납입해요 (2년 이상 유지해야 우대금리)"
+    ],
+    "docs": [
+     "신분증",
+     "직전 연도 소득 증빙 (소득확인증명서 등)"
+    ],
+    "tip": "기존 청약통장이 있으면 가입기간을 그대로 옮겨 전환할 수 있는지 은행에 물어보세요.",
+    "links": [
+     {
+      "name": "하나은행 상품설명서 (예시)",
+      "url": "https://image.kebhana.com/cont/download/documents/manual/0100152000201_20260101_m.pdf"
+     },
+     {
+      "name": "청약홈",
+      "url": "https://www.applyhome.co.kr"
+     }
+    ],
+    "sources": [
+     "hana-dream",
+     "gobang-dream"
+    ]
+   }
+  },
+  {
+   "id": "first-home-tax",
+   "name": "생애최초 주택 취득세 감면",
+   "category": "buy",
+   "summary": "처음 집을 살 때 내는 취득세를 최대 200만원(작은 비아파트는 300만원)까지 깎아줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "firstHome",
+      "op": "eq",
+      "value": true,
+      "label": "본인·배우자 생애최초 유상취득"
+     },
+     {
+      "field": "housePrice",
+      "op": "lte",
+      "value": 120000,
+      "label": "취득가액 12억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "amount": "취득세 최대 200만원 감면 (전용 60㎡ 이하·6억원 이하 아파트 외 주택은 최대 300만원)"
+   },
+   "notes": "정부안(국회 심의 중): 40세 미만 청년은 일반 주택도 300만원으로 확대, 주거용 오피스텔 포함 예정",
+   "sources": [
+    "geumcheon-tax",
+    "taxnet-0826",
+    "kbmaeil-0826"
+   ],
+   "apply": {
+    "where": "위택스(온라인) 또는 집이 있는 시·군·구청 세무과",
+    "when": "취득일(잔금일과 등기 접수일 중 빠른 날)부터 60일 안에 취득세를 신고하면서 감면을 신청해요.",
+    "steps": [
+     "잔금일(취득일)을 기준으로 60일 마감일을 달력에 적어요",
+     "위택스나 구청에서 취득세를 신고할 때 '생애최초 감면'을 함께 신청해요",
+     "취득일부터 3개월 안에 전입해 실제로 살기 시작해요",
+     "3년 이상 실거주를 유지해요 (어기면 감면액을 다시 내야 해요)"
+    ],
+    "docs": [
+     "매매계약서",
+     "주민등록등본·가족관계증명서",
+     "(위택스는 인증서 로그인)"
+    ],
+    "tip": "법무사에게 등기를 맡겨도 감면 신청을 꼭 요청하세요. 신청하지 않으면 감면되지 않아요.",
+    "links": [
+     {
+      "name": "위택스",
+      "url": "https://www.wetax.go.kr"
+     }
+    ],
+    "sources": [
+     "geumcheon-tax",
+     "wikidocs-tax",
+     "ambit-tax"
+    ]
+   }
+  },
+  {
+   "id": "seoul-youth-deposit",
+   "name": "서울시 청년 임차보증금 이자지원",
+   "category": "jeonse",
+   "region": "서울",
+   "summary": "서울 청년의 전월세 보증금 대출 이자를 서울시가 일부 내줘요.",
+   "rules": {
+    "all": [
+     {
+      "field": "region",
+      "op": "eq",
+      "value": "서울",
+      "label": "서울 거주"
+     },
+     {
+      "field": "age",
+      "op": "gte",
+      "value": 19,
+      "label": "만 19세 이상"
+     },
+     {
+      "field": "age",
+      "op": "lte",
+      "value": 39,
+      "label": "만 39세 이하"
+     },
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택 세대주"
+     },
+     {
+      "field": "myIncome",
+      "op": "lte",
+      "value": 5000,
+      "label": "연소득 5천만원 이하 (2026.6.5~)"
+     },
+     {
+      "field": "deposit",
+      "op": "lte",
+      "value": 30000,
+      "label": "보증금 3억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 2억원 (보증금의 90%)",
+    "rate": "이자 최대 연 3.0% 지원 (본인 최소 1.0%)"
+   },
+   "notes": "월세 90만원 이하. 생애 1회",
+   "sources": [
+    "seoul-youth-deposit",
+    "seoul-media-1105"
+   ],
+   "apply": {
+    "where": "서울주거포털에서 '서울시 추천서' 신청 → 협약은행에서 대출",
+    "when": "상시 접수예요. 추천서를 먼저 받고 은행에서 대출을 실행해요.",
+    "steps": [
+     "서울주거포털에서 '청년 임차보증금 이자지원' 추천서 발급을 신청해요",
+     "심사가 끝나면 문자(알림톡)가 오고 마이페이지에서 추천서를 출력해요",
+     "추천서를 들고 협약은행에서 대출을 신청해요 (소득 심사는 은행에서)",
+     "대출 실행 후 서울시가 이자 일부를 대신 내줘요"
+    ],
+    "docs": [
+     "(추천서 신청) 주민등록등본",
+     "주거급여 비대상 증빙 서류",
+     "(은행) 임대차계약서, 소득 증빙 등"
+    ],
+    "links": [
+     {
+      "name": "서울주거포털",
+      "url": "https://housing.seoul.go.kr/site/main/content/sh01_040901"
+     }
+    ],
+    "contact": "120 다산콜센터",
+    "sources": [
+     "seoul-youth-0519",
+     "seoul-youth-deposit"
+    ]
+   }
+  },
+  {
+   "id": "seoul-newlywed-deposit",
+   "name": "서울시 신혼부부 임차보증금 이자지원",
+   "category": "jeonse",
+   "region": "서울",
+   "summary": "서울 신혼부부의 전세 대출 이자를 최대 연 4.5%까지 지원해요.",
+   "rules": {
+    "all": [
+     {
+      "field": "region",
+      "op": "eq",
+      "value": "서울",
+      "label": "서울 거주(또는 1개월 내 전입)"
+     },
+     {
+      "field": "newlywed",
+      "op": "eq",
+      "value": true,
+      "label": "혼인 7년 이내 또는 6개월 내 결혼 예정"
+     },
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "본인·배우자 무주택"
+     },
+     {
+      "field": "householdIncome",
+      "op": "lte",
+      "value": 13000,
+      "label": "부부합산 1.3억원 이하"
+     },
+     {
+      "field": "deposit",
+      "op": "lte",
+      "value": 70000,
+      "label": "보증금 7억원 이하",
+      "optional": true
+     }
+    ]
+   },
+   "benefit": {
+    "limit": "최대 3억원 (보증금의 90%)",
+    "rate": "이자 최대 연 4.5% 지원 (최장 12년)"
+   },
+   "sources": [
+    "seoul-newlywed",
+    "seoul-media-1105"
+   ],
+   "apply": {
+    "where": "서울주거포털 신청 → 협약은행(국민·하나·신한)",
+    "when": "추천서를 먼저 받고 협약은행에서 대출을 실행해요.",
+    "steps": [
+     "서울주거포털에서 신혼부부 임차보증금 이자지원을 신청해요",
+     "서울시 추천서를 발급받아요",
+     "협약은행에 관련 서류를 내고 대출을 받아요",
+     "서울시가 이자를 최대 연 4.5%까지 지원해요"
+    ],
+    "docs": [
+     "추천서",
+     "임대차계약서",
+     "혼인관계 증빙",
+     "소득 증빙"
+    ],
+    "links": [
+     {
+      "name": "서울시 신혼부부 이자지원 안내",
+      "url": "https://news.seoul.go.kr/citybuild/archives/508747"
+     }
+    ],
+    "contact": "국민 1599-9999 · 하나 1599-2222 · 신한 1599-8000 · 120 다산콜센터",
+    "sources": [
+     "seoul-newlywed"
+    ]
+   }
+  },
+  {
+   "id": "seoul-youth-rent",
+   "name": "서울시 청년월세지원",
+   "category": "monthly",
+   "region": "서울",
+   "summary": "서울 청년에게 월 20만원씩 12개월 월세를 지원해요. 매년 정해진 기간에만 모집해요.",
+   "rules": {
+    "all": [
+     {
+      "field": "region",
+      "op": "eq",
+      "value": "서울",
+      "label": "서울 주민등록"
+     },
+     {
+      "field": "age",
+      "op": "gte",
+      "value": 19,
+      "label": "만 19세 이상"
+     },
+     {
+      "field": "age",
+      "op": "lte",
+      "value": 39,
+      "label": "만 39세 이하"
+     },
+     {
+      "field": "homeless",
+      "op": "eq",
+      "value": true,
+      "label": "무주택"
+     },
+     {
+      "label": "소득·보증금·월세 기준은 서울시 공고 확인",
+      "check": false
+     }
+    ]
+   },
+   "benefit": {
+    "amount": "월 20만원 × 12개월"
+   },
+   "notes": "2026년 모집(5.6~5.19)은 끝났어요. 2027년 공고를 확인하세요.",
+   "sources": [
+    "seoul-rent-2026"
+   ],
+   "apply": {
+    "where": "서울주거포털 온라인 신청 (공고 기간에만)",
+    "when": "매년 정해진 기간에만 모집해요. 2026년 모집은 끝났어요.",
+    "steps": [
+     "서울주거포털 공고에서 보증금·월세 구간과 소득 기준을 확인해요",
+     "공고 기간에 온라인으로 신청해요",
+     "선정되면 매달 최대 20만원씩 받아요"
+    ],
+    "docs": [
+     "임대차계약서",
+     "월세 이체증(월세 납부 확인서)",
+     "가족관계증명서"
+    ],
+    "links": [
+     {
+      "name": "서울주거포털",
+      "url": "https://housing.seoul.go.kr"
+     }
+    ],
+    "sources": [
+     "seoul-rent-guide",
+     "seoul-rent-2026"
+    ]
+   }
+  },
+  {
+   "id": "gyeonggi-local",
+   "name": "경기도 시·군 전월세 대출이자 지원",
+   "category": "jeonse",
+   "region": "경기",
+   "summary": "경기도는 시·군마다 신혼부부·청년 대출이자 지원이 따로 있어요. 예: 구리시는 대출잔액의 1%(최대 100만원, 유자녀 200만원).",
+   "rules": {
+    "all": [
+     {
+      "field": "region",
+      "op": "eq",
+      "value": "경기",
+      "label": "경기도 거주"
+     },
+     {
+      "label": "시·군별 조건이 달라요 (거주 시·군 공고 확인)",
+      "check": false
+     }
+    ]
+   },
+   "benefit": {
+    "amount": "시·군별 상이"
+   },
+   "sources": [
+    "gg-housing",
+    "guri-newlywed"
+   ],
+   "apply": {
+    "where": "사는 시·군 홈페이지 공고 또는 경기주거복지포털",
+    "when": "시·군마다 접수 기간이 달라요.",
+    "steps": [
+     "경기주거복지포털에서 내 시·군의 지원 사업을 찾아요",
+     "공고의 소득·보증금 조건을 확인해요",
+     "시·군 안내에 따라 신청해요"
+    ],
+    "docs": [
+     "공고마다 달라요"
+    ],
+    "links": [
+     {
+      "name": "경기주거복지포털",
+      "url": "https://housing.gg.go.kr/html/51501.do"
+     },
+     {
+      "name": "예시: 구리시 신혼부부 이자지원",
+      "url": "https://www.guri.go.kr/youth/contents.do?key=5429"
+     }
+    ],
+    "sources": [
+     "gg-housing",
+     "guri-newlywed"
+    ]
+   }
+  },
+  {
+   "id": "busan-newlywed",
+   "name": "부산시 신혼부부 전세자금 대출이자 지원",
+   "category": "jeonse",
+   "region": "부산",
+   "summary": "부산시가 신혼부부 전세대출 이자를 지원해요. 2026년 7월부터 수시 접수로 바뀌었어요.",
+   "rules": {
+    "all": [
+     {
+      "field": "region",
+      "op": "eq",
+      "value": "부산",
+      "label": "부산 거주"
+     },
+     {
+      "field": "newlywed",
+      "op": "eq",
+      "value": true,
+      "label": "신혼부부"
+     },
+     {
+      "label": "소득·금액 조건은 부산시 공고 확인",
+      "check": false
+     }
+    ]
+   },
+   "benefit": {
+    "amount": "부산시 공고 확인"
+   },
+   "sources": [
+    "busan-newlywed"
+   ],
+   "apply": {
+    "where": "부산시 공고에 따라 신청 (2026년 7월부터 수시 접수)",
+    "when": "수시로 접수해요.",
+    "steps": [
+     "부산시 공고에서 조건을 확인해요",
+     "안내된 방법으로 신청해요"
+    ],
+    "docs": [
+     "공고 확인"
+    ],
+    "links": [
+     {
+      "name": "부산시 공고",
+      "url": "https://www.busan.go.kr/nbtnewsBU/1734822?curPage=36"
+     }
+    ],
+    "sources": [
+     "busan-newlywed"
+    ]
+   }
+  }
+ ],
+ "regulations": [
+  {
+   "id": "ltv",
+   "name": "LTV (담보인정비율)",
+   "value": "규제지역 40%, 비규제지역 70%",
+   "sources": [
+    "korea-0814"
+   ]
+  },
+  {
+   "id": "dsr",
+   "name": "DSR (총부채원리금상환비율)",
+   "value": "은행권 40%, 2금융권 50%",
+   "sources": [
+    "korea-0814"
+   ]
+  },
+  {
+   "id": "mortgage-cap",
+   "name": "수도권·규제지역 주담대 최대한도",
+   "value": "집값 15억원 이하 6억원 / 15~25억원 4억원 / 25억원 초과 2억원",
+   "sources": [
+    "korea-0814",
+    "korea-1015-2025"
+   ]
+  }
+ ],
+ "subscriptionScore": {
+  "name": "청약 가점 (84점 만점)",
+  "basis": "주택공급에 관한 규칙 별표1",
+  "items": [
+   {
+    "key": "homelessYears",
+    "label": "무주택 기간",
+    "max": 32,
+    "rule": "1년 미만 2점, 1년마다 +2점, 15년 이상 32점. 만 30세(그 전에 혼인했다면 혼인신고일)부터 계산, 유주택자·만 30세 미만 미혼은 0점"
+   },
+   {
+    "key": "dependents",
+    "label": "부양가족 수",
+    "max": 35,
+    "rule": "0명 5점, 1명마다 +5점, 6명 이상 35점 (본인 제외)"
+   },
+   {
+    "key": "accountYears",
+    "label": "청약통장 가입기간",
+    "max": 17,
+    "rule": "6개월 미만 1점, 6개월~1년 2점, 이후 1년마다 +1점, 15년 이상 17점"
+   }
+  ],
+  "sources": [
+   "calcnara-score",
+   "applyhome"
+  ]
+ }
+}

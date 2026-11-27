@@ -1,0 +1,10 @@
+name = "jipgil-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# 배포한 사이트 주소로 바꾸면 그 사이트에서만 호출할 수 있어요. 예: "https://jipgil.pages.dev"
+ALLOW_ORIGIN = "*"
+
+# 인증키는 여기에 적지 말고 아래 명령으로 비밀값으로 넣어요:
+#   npx wrangler secret put DATA_GO_KR_KEY

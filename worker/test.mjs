@@ -1,0 +1,19 @@
+// 로컬 테스트: node worker/test.mjs
+import { parseItems, summarize, recentMonths } from './src/index.js';
+
+const xml = `<response><header><resultCode>000</resultCode></header><body><items>
+<item><aptNm>래미안A</aptNm><umdNm>망원동</umdNm><dealAmount>  130,000</dealAmount><excluUseAr>84.97</excluUseAr><buildYear>2018</buildYear><dealYear>2026</dealYear><dealMonth>10</dealMonth><cdealType></cdealType></item>
+<item><aptNm>래미안A</aptNm><umdNm>망원동</umdNm><dealAmount>140,000</dealAmount><excluUseAr>84.5</excluUseAr><buildYear>2018</buildYear><dealYear>2026</dealYear><dealMonth>9</dealMonth></item>
+<item><aptNm>구축B</aptNm><umdNm>성산동</umdNm><dealAmount>90,000</dealAmount><excluUseAr>59.9</excluUseAr><buildYear>1998</buildYear><dealYear>2026</dealYear><dealMonth>10</dealMonth></item>
+<item><aptNm>해제C</aptNm><umdNm>성산동</umdNm><dealAmount>99,000</dealAmount><excluUseAr>59.9</excluUseAr><buildYear>2010</buildYear><dealYear>2026</dealYear><dealMonth>10</dealMonth><cdealType>O</cdealType></item>
+</items><totalCount>4</totalCount></body></response>`;
+
+const t = parseItems(xml);
+console.assert(t.length === 3, '해제 거래 제외');
+const s = summarize(t, { lawd: '11440', months: 6, from: '202606', to: '202611' });
+console.assert(s.grid['84'].new.avg === 135000 && s.grid['84'].new.n === 2, '84㎡ 신축 평균');
+console.assert(s.grid['59'].old.avg === 90000, '59㎡ 20년 초과');
+console.assert(s.grid.all.any.n === 3, '전체 건수');
+console.assert(s.top[0].name === '래미안A', '84㎡ 최고가 단지');
+console.assert(JSON.stringify(recentMonths(3, new Date(Date.UTC(2026, 0, 15)))) === '["202601","202512","202511"]', '연도 넘김');
+console.log('OK', JSON.stringify(s.grid));

@@ -1,0 +1,664 @@
+{
+ "asOf": "2026-11-27",
+ "note": "코드가 null인 곳은 2026년 행정구역 개편(화성 4개 구 신설, 인천 개편, 전남광주 통합 등)이나 일반구 재설치로 새 시군구 코드를 아직 확인하지 못한 곳이에요. 배포 때 행정표준코드관리시스템에서 확인해 채워요.",
+ "speculative": [
+  "서울 강남구",
+  "서울 서초구",
+  "서울 송파구",
+  "서울 용산구"
+ ],
+ "regions": {
+  "서울": [
+   {
+    "name": "종로구",
+    "code": "11110",
+    "regulated": true
+   },
+   {
+    "name": "중구",
+    "code": "11140",
+    "regulated": true
+   },
+   {
+    "name": "용산구",
+    "code": "11170",
+    "regulated": true
+   },
+   {
+    "name": "성동구",
+    "code": "11200",
+    "regulated": true
+   },
+   {
+    "name": "광진구",
+    "code": "11215",
+    "regulated": true
+   },
+   {
+    "name": "동대문구",
+    "code": "11230",
+    "regulated": true
+   },
+   {
+    "name": "중랑구",
+    "code": "11260",
+    "regulated": true
+   },
+   {
+    "name": "성북구",
+    "code": "11290",
+    "regulated": true
+   },
+   {
+    "name": "강북구",
+    "code": "11305",
+    "regulated": true
+   },
+   {
+    "name": "도봉구",
+    "code": "11320",
+    "regulated": true
+   },
+   {
+    "name": "노원구",
+    "code": "11350",
+    "regulated": true
+   },
+   {
+    "name": "은평구",
+    "code": "11380",
+    "regulated": true
+   },
+   {
+    "name": "서대문구",
+    "code": "11410",
+    "regulated": true
+   },
+   {
+    "name": "마포구",
+    "code": "11440",
+    "regulated": true
+   },
+   {
+    "name": "양천구",
+    "code": "11470",
+    "regulated": true
+   },
+   {
+    "name": "강서구",
+    "code": "11500",
+    "regulated": true
+   },
+   {
+    "name": "구로구",
+    "code": "11530",
+    "regulated": true
+   },
+   {
+    "name": "금천구",
+    "code": "11545",
+    "regulated": true
+   },
+   {
+    "name": "영등포구",
+    "code": "11560",
+    "regulated": true
+   },
+   {
+    "name": "동작구",
+    "code": "11590",
+    "regulated": true
+   },
+   {
+    "name": "관악구",
+    "code": "11620",
+    "regulated": true
+   },
+   {
+    "name": "서초구",
+    "code": "11650",
+    "regulated": true
+   },
+   {
+    "name": "강남구",
+    "code": "11680",
+    "regulated": true
+   },
+   {
+    "name": "송파구",
+    "code": "11710",
+    "regulated": true
+   },
+   {
+    "name": "강동구",
+    "code": "11740",
+    "regulated": true
+   }
+  ],
+  "경기": [
+   {
+    "name": "수원시 장안구",
+    "code": "41111",
+    "regulated": true
+   },
+   {
+    "name": "수원시 권선구",
+    "code": "41113",
+    "regulated": false
+   },
+   {
+    "name": "수원시 팔달구",
+    "code": "41115",
+    "regulated": true
+   },
+   {
+    "name": "수원시 영통구",
+    "code": "41117",
+    "regulated": true
+   },
+   {
+    "name": "성남시 수정구",
+    "code": "41131",
+    "regulated": true
+   },
+   {
+    "name": "성남시 중원구",
+    "code": "41133",
+    "regulated": true
+   },
+   {
+    "name": "성남시 분당구",
+    "code": "41135",
+    "regulated": true
+   },
+   {
+    "name": "의정부시",
+    "code": "41150",
+    "regulated": false
+   },
+   {
+    "name": "안양시 만안구",
+    "code": "41171",
+    "regulated": false
+   },
+   {
+    "name": "안양시 동안구",
+    "code": "41173",
+    "regulated": true
+   },
+   {
+    "name": "부천시 원미구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "부천시 소사구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "부천시 오정구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "광명시",
+    "code": "41210",
+    "regulated": true
+   },
+   {
+    "name": "평택시",
+    "code": "41220",
+    "regulated": false
+   },
+   {
+    "name": "동두천시",
+    "code": "41250",
+    "regulated": false
+   },
+   {
+    "name": "안산시 상록구",
+    "code": "41271",
+    "regulated": false
+   },
+   {
+    "name": "안산시 단원구",
+    "code": "41273",
+    "regulated": false
+   },
+   {
+    "name": "고양시 덕양구",
+    "code": "41281",
+    "regulated": false
+   },
+   {
+    "name": "고양시 일산동구",
+    "code": "41285",
+    "regulated": false
+   },
+   {
+    "name": "고양시 일산서구",
+    "code": "41287",
+    "regulated": false
+   },
+   {
+    "name": "과천시",
+    "code": "41290",
+    "regulated": true
+   },
+   {
+    "name": "구리시",
+    "code": "41310",
+    "regulated": true
+   },
+   {
+    "name": "남양주시",
+    "code": "41360",
+    "regulated": false
+   },
+   {
+    "name": "오산시",
+    "code": "41370",
+    "regulated": false
+   },
+   {
+    "name": "시흥시",
+    "code": "41390",
+    "regulated": false
+   },
+   {
+    "name": "군포시",
+    "code": "41410",
+    "regulated": false
+   },
+   {
+    "name": "의왕시",
+    "code": "41430",
+    "regulated": true
+   },
+   {
+    "name": "하남시",
+    "code": "41450",
+    "regulated": true
+   },
+   {
+    "name": "용인시 처인구",
+    "code": "41461",
+    "regulated": false
+   },
+   {
+    "name": "용인시 기흥구",
+    "code": "41463",
+    "regulated": true
+   },
+   {
+    "name": "용인시 수지구",
+    "code": "41465",
+    "regulated": true
+   },
+   {
+    "name": "파주시",
+    "code": "41480",
+    "regulated": false
+   },
+   {
+    "name": "이천시",
+    "code": "41500",
+    "regulated": false
+   },
+   {
+    "name": "안성시",
+    "code": "41550",
+    "regulated": false
+   },
+   {
+    "name": "김포시",
+    "code": "41570",
+    "regulated": false
+   },
+   {
+    "name": "화성시 만세구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "화성시 효행구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "화성시 병점구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "화성시 동탄구",
+    "code": null,
+    "regulated": true
+   },
+   {
+    "name": "광주시",
+    "code": "41610",
+    "regulated": false
+   },
+   {
+    "name": "양주시",
+    "code": "41630",
+    "regulated": false
+   },
+   {
+    "name": "포천시",
+    "code": "41650",
+    "regulated": false
+   },
+   {
+    "name": "여주시",
+    "code": "41670",
+    "regulated": false
+   },
+   {
+    "name": "연천군",
+    "code": "41800",
+    "regulated": false
+   },
+   {
+    "name": "가평군",
+    "code": "41820",
+    "regulated": false
+   },
+   {
+    "name": "양평군",
+    "code": "41830",
+    "regulated": false
+   }
+  ],
+  "인천": [
+   {
+    "name": "제물포구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "영종구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "미추홀구",
+    "code": "28177",
+    "regulated": false
+   },
+   {
+    "name": "연수구",
+    "code": "28185",
+    "regulated": false
+   },
+   {
+    "name": "남동구",
+    "code": "28200",
+    "regulated": false
+   },
+   {
+    "name": "부평구",
+    "code": "28237",
+    "regulated": false
+   },
+   {
+    "name": "계양구",
+    "code": "28245",
+    "regulated": false
+   },
+   {
+    "name": "서해구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "검단구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "강화군",
+    "code": "28710",
+    "regulated": false
+   },
+   {
+    "name": "옹진군",
+    "code": "28720",
+    "regulated": false
+   }
+  ],
+  "부산": [
+   {
+    "name": "중구",
+    "code": "26110",
+    "regulated": false
+   },
+   {
+    "name": "서구",
+    "code": "26140",
+    "regulated": false
+   },
+   {
+    "name": "동구",
+    "code": "26170",
+    "regulated": false
+   },
+   {
+    "name": "영도구",
+    "code": "26200",
+    "regulated": false
+   },
+   {
+    "name": "부산진구",
+    "code": "26230",
+    "regulated": false
+   },
+   {
+    "name": "동래구",
+    "code": "26260",
+    "regulated": false
+   },
+   {
+    "name": "남구",
+    "code": "26290",
+    "regulated": false
+   },
+   {
+    "name": "북구",
+    "code": "26320",
+    "regulated": false
+   },
+   {
+    "name": "해운대구",
+    "code": "26350",
+    "regulated": false
+   },
+   {
+    "name": "사하구",
+    "code": "26380",
+    "regulated": false
+   },
+   {
+    "name": "금정구",
+    "code": "26410",
+    "regulated": false
+   },
+   {
+    "name": "강서구",
+    "code": "26440",
+    "regulated": false
+   },
+   {
+    "name": "연제구",
+    "code": "26470",
+    "regulated": false
+   },
+   {
+    "name": "수영구",
+    "code": "26500",
+    "regulated": false
+   },
+   {
+    "name": "사상구",
+    "code": "26530",
+    "regulated": false
+   },
+   {
+    "name": "기장군",
+    "code": "26710",
+    "regulated": false
+   }
+  ],
+  "대구": [
+   {
+    "name": "중구",
+    "code": "27110",
+    "regulated": false
+   },
+   {
+    "name": "동구",
+    "code": "27140",
+    "regulated": false
+   },
+   {
+    "name": "서구",
+    "code": "27170",
+    "regulated": false
+   },
+   {
+    "name": "남구",
+    "code": "27200",
+    "regulated": false
+   },
+   {
+    "name": "북구",
+    "code": "27230",
+    "regulated": false
+   },
+   {
+    "name": "수성구",
+    "code": "27260",
+    "regulated": false
+   },
+   {
+    "name": "달서구",
+    "code": "27290",
+    "regulated": false
+   },
+   {
+    "name": "달성군",
+    "code": "27710",
+    "regulated": false
+   },
+   {
+    "name": "군위군",
+    "code": "27720",
+    "regulated": false
+   }
+  ],
+  "대전": [
+   {
+    "name": "동구",
+    "code": "30110",
+    "regulated": false
+   },
+   {
+    "name": "중구",
+    "code": "30140",
+    "regulated": false
+   },
+   {
+    "name": "서구",
+    "code": "30170",
+    "regulated": false
+   },
+   {
+    "name": "유성구",
+    "code": "30200",
+    "regulated": false
+   },
+   {
+    "name": "대덕구",
+    "code": "30230",
+    "regulated": false
+   }
+  ],
+  "광주": [
+   {
+    "name": "동구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "서구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "남구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "북구",
+    "code": null,
+    "regulated": false
+   },
+   {
+    "name": "광산구",
+    "code": null,
+    "regulated": false
+   }
+  ],
+  "울산": [
+   {
+    "name": "중구",
+    "code": "31110",
+    "regulated": false
+   },
+   {
+    "name": "남구",
+    "code": "31140",
+    "regulated": false
+   },
+   {
+    "name": "동구",
+    "code": "31170",
+    "regulated": false
+   },
+   {
+    "name": "북구",
+    "code": "31200",
+    "regulated": false
+   },
+   {
+    "name": "울주군",
+    "code": "31710",
+    "regulated": false
+   }
+  ],
+  "세종": [
+   {
+    "name": "세종시",
+    "code": "36110",
+    "regulated": false
+   }
+  ]
+ },
+ "sources": {
+  "applyhome-reg": {
+   "tier": 1,
+   "publisher": "한국부동산원 청약홈",
+   "title": "규제지역(투기과열지구) 지정 현황",
+   "url": "https://www.applyhome.co.kr/ai/aic/selectSpecltSubscrptRndAreaList.do"
+  },
+  "kb-reg": {
+   "tier": 2,
+   "publisher": "KB부동산 데이터허브 (2026-09-15 업데이트)",
+   "title": "규제지역 현황",
+   "url": "https://data.kbland.kr/publicdata/real-estate-policy"
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "asOf": "2026-11-27",
+ "zones": {
+  "regulated": {
+   "name": "규제지역 (투기과열지구·조정대상지역)",
+   "ltv": 40,
+   "cap": true,
+   "stress": 3.0,
+   "note": "서울 25개 구 전체와 경기 15곳이 해당돼요. 토지거래허가구역이라 실거주 목적 매수만 가능해요."
+  },
+  "capital": {
+   "name": "수도권 비규제지역",
+   "ltv": 70,
+   "cap": true,
+   "stress": 3.0,
+   "note": "규제지역은 아니지만 수도권이라 주담대 한도 상한과 강화된 스트레스 금리가 적용돼요."
+  },
+  "local": {
+   "name": "지방 (비규제)",
+   "ltv": 70,
+   "cap": false,
+   "stress": 0.75,
+   "note": "지방 주담대는 스트레스 DSR 3단계 적용이 2026년 12월 31일까지 유예돼 2단계 기준(0.75%)이 적용돼요."
+  }
+ },
+ "dsr": {
+  "bank": 40,
+  "nonbank": 50
+ },
+ "caps": [
+  {
+   "upTo": 150000,
+   "cap": 60000,
+   "label": "집값 15억원 이하 → 최대 6억원"
+  },
+  {
+   "upTo": 250000,
+   "cap": 40000,
+   "label": "15억~25억원 → 최대 4억원"
+  },
+  {
+   "upTo": null,
+   "cap": 20000,
+   "label": "25억원 초과 → 최대 2억원"
+  }
+ ],
+ "jeonse": "전세대출은 보증기관 보증으로 나와요. 10·15 대책으로 1주택자의 전세대출 이자는 DSR 계산에 포함돼요.",
+ "policyNote": "디딤돌·보금자리론 같은 정책대출은 이 규제와 별도 기준(위 추천 제도)을 따라요.",
+ "assume": {
+  "rate": 4.5,
+  "years": 30,
+  "text": "시중은행 변동금리 연 4.5%, 30년 원리금균등, 다른 대출 없음으로 가정한 대략치예요."
+ },
+ "sources": {
+  "korea-1015-2025": {
+   "tier": 1,
+   "publisher": "정책브리핑 (2025-10-15)",
+   "title": "서울 전역·경기 12곳 규제지역 지정, 주담대 한도 축소",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148950973"
+  },
+  "newsis-1015-stress": {
+   "tier": 2,
+   "publisher": "뉴시스 (2025-10-15, 금융위 발표)",
+   "title": "수도권·규제지역 스트레스 금리 1.5%→3.0%",
+   "url": "https://www.newsis.com/view/NISX20251015_0003363853?pc_view=1"
+  },
+  "newsis-1015-ltv": {
+   "tier": 2,
+   "publisher": "뉴시스 (2025-10-15)",
+   "title": "규제지역 LTV 70%→40%, 정책대출은 제외",
+   "url": "https://www.newsis.com/view/NISX20251015_0003363513?pc_view=1"
+  },
+  "kuki-0630": {
+   "tier": 2,
+   "publisher": "쿠키뉴스 (2026-06-30)",
+   "title": "지방 주담대 스트레스 DSR 유예, 수도권 3단계 그대로",
+   "url": "https://www.kukinews.com/article/view/kuk202606300123"
+  },
+  "wiki-reg-0701": {
+   "tier": 2,
+   "publisher": "부동산위키",
+   "title": "2026년 7월 1일 규제지역 추가 지정 (화성 동탄·용인 기흥·구리)",
+   "url": "https://xn--989a00af8jnslv3dba.com/wiki/%ED%8B%80:%EA%B7%9C%EC%A0%9C%EC%A7%80%EC%97%AD_%EC%A7%80%EC%A0%95%ED%98%84%ED%99%A9"
+  },
+  "applyhome-reg": {
+   "tier": 1,
+   "publisher": "한국부동산원 청약홈",
+   "title": "투기과열지구 지정 현황",
+   "url": "https://www.applyhome.co.kr/ai/aic/selectSpecltSubscrptRndAreaList.do"
+  },
+  "xn-dsr": {
+   "tier": 2,
+   "publisher": "부동산 정보 사이트",
+   "title": "DSR은 은행권 40%, 비은행권 50%",
+   "url": "https://www.xn--vj4b13a.com/real-estate/dsr-dti-ltv-difference-calculation/"
+  }
+ }
+}

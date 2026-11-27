@@ -1,0 +1,335 @@
+{
+ "checkedAt": "2026-11-26",
+ "note": "tier 1 = 정부·공공기관·수탁은행이 직접 낸 자료(1차 출처), tier 2 = 언론·정리 사이트가 옮긴 자료(2차 출처)",
+ "sources": [
+  {
+   "id": "myhome-didimdol",
+   "tier": 1,
+   "publisher": "마이홈포털(국토교통부)",
+   "title": "내집마련 디딤돌대출 대상·한도·금리·LTV",
+   "url": "https://www.myhome.go.kr/hws/portal/cont/selectSteppingStoneLoanView.do"
+  },
+  {
+   "id": "myhome-newborn-didim",
+   "tier": 1,
+   "publisher": "마이홈포털(국토교통부)",
+   "title": "신생아특례 디딤돌대출",
+   "url": "https://www.myhome.go.kr/hws/portal/cont/selectBabySpecialCaseStepStoneLoneView.do"
+  },
+  {
+   "id": "myhome-newborn-butim",
+   "tier": 1,
+   "publisher": "마이홈포털(국토교통부)",
+   "title": "신생아특례 버팀목대출",
+   "url": "https://www.myhome.go.kr/hws/portal/cont/selectBabySpecialCaseCrutchLoneView.do"
+  },
+  {
+   "id": "hana-butim",
+   "tier": 1,
+   "publisher": "하나은행(주택도시기금 수탁은행)",
+   "title": "버팀목전세자금대출 상품안내",
+   "url": "https://www.kebhana.com/cont/mall/mall08/mall0802/mall080203/1420278_115198.jsp"
+  },
+  {
+   "id": "daangn-loans",
+   "tier": 2,
+   "publisher": "당근부동산 (주택도시기금 자료 정리, 기준일 2026-10-08)",
+   "title": "주택도시기금 정책대출 안내",
+   "url": "https://realty.daangn.com/guides/loans"
+  },
+  {
+   "id": "hf-rate",
+   "tier": 1,
+   "publisher": "한국주택금융공사",
+   "title": "보금자리론 금리 안내",
+   "url": "https://www.hf.go.kr/ko/interest-rate-guidance.do"
+  },
+  {
+   "id": "kbthink-bogeum",
+   "tier": 2,
+   "publisher": "KB국민은행 KB Think",
+   "title": "보금자리론 대출자격·한도·금리",
+   "url": "https://kbthink.com/main/asset-management/wealth-manage-tip/kbthink-original/202411/bogeumjali-loan.html"
+  },
+  {
+   "id": "sbs-bogeum-1102",
+   "tier": 2,
+   "publisher": "SBS Biz (2026-11-02)",
+   "title": "보금자리론 10년 만기 금리도 5%대",
+   "url": "https://biz.sbs.co.kr/amp/article/20000343687"
+  },
+  {
+   "id": "bankmall-bogeum-1103",
+   "tier": 2,
+   "publisher": "뱅크몰 (HF 공시 인용, 2026-11-03)",
+   "title": "11월 보금자리론 금리 0.10%p 인상",
+   "url": "https://www.bank-mall.co.kr/plus/blog/12954"
+  },
+  {
+   "id": "korea-0814",
+   "tier": 1,
+   "publisher": "정책브리핑(금융위원회, 2026-08-14)",
+   "title": "부동산 시장 안정을 위한 금융 종합대책",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148970085"
+  },
+  {
+   "id": "nate-0813",
+   "tier": 2,
+   "publisher": "한국경제 via 네이트뉴스 (2026-08-13)",
+   "title": "10월부터 보금자리론 '결혼 페널티' 완화",
+   "url": "https://m.news.nate.com/view/20260813n31719"
+  },
+  {
+   "id": "github-1019",
+   "tier": 2,
+   "publisher": "GitHub 공개 저장소 (주택도시기금 공지 2026.10.16 인용)",
+   "title": "디딤돌·버팀목 신혼 결혼페널티 완화 정리",
+   "url": "https://github.com/eelephants/naejip-budget/pull/22"
+  },
+  {
+   "id": "korea-1015-2025",
+   "tier": 1,
+   "publisher": "정책브리핑 (2025-10-15)",
+   "title": "주택시장 안정화 대책",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=156722073"
+  },
+  {
+   "id": "fnnews-0714",
+   "tier": 2,
+   "publisher": "파이낸셜뉴스 (2026-07-14)",
+   "title": "2026 하반기 경제성장전략 - 부동산",
+   "url": "https://www.fnnews.com/news/202607140823449193"
+  },
+  {
+   "id": "geumcheon-tax",
+   "tier": 1,
+   "publisher": "서울 금천구청",
+   "title": "생애최초 주택 취득세 감면 (지방세특례제한법 제36조의3)",
+   "url": "https://www.geumcheon.go.kr/portal/contents.do?key=4561"
+  },
+  {
+   "id": "taxnet-0826",
+   "tier": 2,
+   "publisher": "택스넷 (행정안전부 발표 정리)",
+   "title": "2026년 지방세제 개편안 핵심 정리",
+   "url": "https://www.taxnet.co.kr/contents/taxnetpost/post-detail?id=5002"
+  },
+  {
+   "id": "kbmaeil-0826",
+   "tier": 2,
+   "publisher": "경북매일 (2026-08-26)",
+   "title": "40세 미만 청년 생애최초 취득세 감면 300만원으로",
+   "url": "https://kbmaeil.com/article/20260826500358"
+  },
+  {
+   "id": "korea-rent-2026",
+   "tier": 1,
+   "publisher": "정책브리핑",
+   "title": "청년월세 지원 자격 안내",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148962283"
+  },
+  {
+   "id": "bokjiro-rent",
+   "tier": 1,
+   "publisher": "복지로(보건복지부)",
+   "title": "2026년 청년월세 지원 신청 안내",
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html"
+  },
+  {
+   "id": "korea-rent-2027",
+   "tier": 1,
+   "publisher": "정책브리핑",
+   "title": "청년월세 지원 소득기준 완화(2027년)",
+   "url": "https://m.korea.kr/news/policyNewsView.do?newsId=148971987"
+  },
+  {
+   "id": "tossbank-rent",
+   "tier": 2,
+   "publisher": "토스뱅크",
+   "title": "2026 청년월세지원 최대 480만원",
+   "url": "https://www.tossbank.com/articles/youth-monthly-rent"
+  },
+  {
+   "id": "gobang-dream",
+   "tier": 2,
+   "publisher": "고방 (국토교통부 안내 정리, 2026년 11월 기준)",
+   "title": "청년주택드림청약 조건",
+   "url": "https://gobang.kr/contents/8401"
+  },
+  {
+   "id": "hana-dream",
+   "tier": 1,
+   "publisher": "하나은행",
+   "title": "청년 주택드림 청약통장 상품설명서",
+   "url": "https://image.kebhana.com/cont/download/documents/manual/0100152000201_20260101_m.pdf"
+  },
+  {
+   "id": "calcnara-score",
+   "tier": 2,
+   "publisher": "계산나라 (주택공급에 관한 규칙 별표1 정리)",
+   "title": "청약 가점 계산",
+   "url": "https://calcnara.com/calculators/housing-subscription"
+  },
+  {
+   "id": "applyhome",
+   "tier": 1,
+   "publisher": "한국부동산원 청약홈",
+   "title": "청약홈 (가점 계산·자격 확인)",
+   "url": "https://www.applyhome.co.kr"
+  },
+  {
+   "id": "seoul-youth-deposit",
+   "tier": 1,
+   "publisher": "서울주택정보마당",
+   "title": "청년 임차보증금 이자지원 사업",
+   "url": "https://housing.seoul.go.kr/site/main/content/sh01_040901"
+  },
+  {
+   "id": "seoul-media-1105",
+   "tier": 1,
+   "publisher": "내 손안에 서울 (2025-11-05)",
+   "title": "신혼부부·청년 보증금 이자지원 대폭 확대",
+   "url": "https://mediahub.seoul.go.kr/archives/2016077"
+  },
+  {
+   "id": "seoul-newlywed",
+   "tier": 1,
+   "publisher": "서울시 주택정책과",
+   "title": "신혼부부 임차보증금 이자지원 사업 안내",
+   "url": "https://news.seoul.go.kr/citybuild/archives/508747"
+  },
+  {
+   "id": "seoul-rent-2026",
+   "tier": 1,
+   "publisher": "내 손안에 서울",
+   "title": "2026년 서울 청년월세지원 신청",
+   "url": "https://mediahub.seoul.go.kr/archives/2018004"
+  },
+  {
+   "id": "gg-housing",
+   "tier": 1,
+   "publisher": "경기주거복지포털",
+   "title": "청년·신혼 주거비·금융지원",
+   "url": "https://housing.gg.go.kr/html/51501.do"
+  },
+  {
+   "id": "guri-newlywed",
+   "tier": 1,
+   "publisher": "구리시청",
+   "title": "무주택 신혼부부 전월세자금 대출이자 지원",
+   "url": "https://www.guri.go.kr/youth/contents.do?key=5429"
+  },
+  {
+   "id": "busan-newlywed",
+   "tier": 1,
+   "publisher": "부산광역시 (2026-06-19)",
+   "title": "신혼부부 전세자금 대출이자 지원 수시접수",
+   "url": "https://www.busan.go.kr/nbtnewsBU/1734822?curPage=36"
+  },
+  {
+   "id": "korea-didim-apply",
+   "tier": 1,
+   "publisher": "정책브리핑 정책기자단",
+   "title": "디딤돌 대출 신청 후기 (기금e든든 → 은행 방문)",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148930614"
+  },
+  {
+   "id": "hf-didim-apply",
+   "tier": 1,
+   "publisher": "한국주택금융공사",
+   "title": "디딤돌대출 신청 안내",
+   "url": "https://hf.go.kr/ko/sub01/sub01_02_02.do"
+  },
+  {
+   "id": "banksalad-didim",
+   "tier": 2,
+   "publisher": "뱅크샐러드",
+   "title": "디딤돌 대출 신청 방법",
+   "url": "https://www.banksalad.com/articles/생애최초-내집마련-디딤돌-대출은-무엇이고-어떻게-신청할까"
+  },
+  {
+   "id": "wikidocs-didim",
+   "tier": 2,
+   "publisher": "위키독스 블로그",
+   "title": "디딤돌대출 필요서류",
+   "url": "https://wikidocs.net/blog/@knarchive/20828/"
+  },
+  {
+   "id": "daangn-butim",
+   "tier": 2,
+   "publisher": "당근부동산",
+   "title": "버팀목 전세대출 신청 시기·대상 주택",
+   "url": "https://realty.daangn.com/guides/loans/buteommok"
+  },
+  {
+   "id": "welfarehello-butim",
+   "tier": 2,
+   "publisher": "웰페어헬로",
+   "title": "버팀목 전세자금 대출 제출서류",
+   "url": "https://welfarehello.com/policy/ca3f347f-741d-42cf-a395-5f66288564bb"
+  },
+  {
+   "id": "safehomes-youth",
+   "tier": 2,
+   "publisher": "세이프홈즈",
+   "title": "청년버팀목 신청부터 실행까지",
+   "url": "https://safehomes.kr/insights/kn-20260602-433-청년버팀목-전세대출-신청부터-실행까지-절차"
+  },
+  {
+   "id": "hf-bogeum-apply",
+   "tier": 1,
+   "publisher": "한국주택금융공사",
+   "title": "보금자리론 신청방법·제출서류",
+   "url": "https://hf.go.kr/ko/sub01/sub01_01_03.do"
+  },
+  {
+   "id": "gg-bogeum",
+   "tier": 1,
+   "publisher": "경기주거복지포털",
+   "title": "보금자리론 안내 (콜센터 1688-8114)",
+   "url": "https://housing.gg.go.kr/html/24217.do"
+  },
+  {
+   "id": "wikidocs-bogeum",
+   "tier": 2,
+   "publisher": "위키독스 블로그",
+   "title": "보금자리론 신청 경로별 금리 차이",
+   "url": "https://wikidocs.net/blog/@openwiki/21395/"
+  },
+  {
+   "id": "refininfo-rent",
+   "tier": 2,
+   "publisher": "리파인인포",
+   "title": "청년 월세 지원금 신청 절차·서류",
+   "url": "https://refininfo.com/cheongnyon-wolse-sinchung-bangbeop/"
+  },
+  {
+   "id": "wikidocs-tax",
+   "tier": 2,
+   "publisher": "위키독스 블로그",
+   "title": "생애최초 취득세 감면 신청 절차",
+   "url": "https://wikidocs.net/blog/@TaxSave/32378/"
+  },
+  {
+   "id": "ambit-tax",
+   "tier": 2,
+   "publisher": "정책모아",
+   "title": "생애최초 취득세 감면 60일 기한 정리",
+   "url": "https://policy.ambitstock.com/posts/first-home-acquisition-tax-relief-deadline-2026/"
+  },
+  {
+   "id": "seoul-youth-0519",
+   "tier": 1,
+   "publisher": "내 손안에 서울 (2026-05-19)",
+   "title": "청년 임차보증금 이자지원 문턱 낮추고 절차 간소화",
+   "url": "https://mediahub.seoul.go.kr/archives/2018213"
+  },
+  {
+   "id": "seoul-rent-guide",
+   "tier": 1,
+   "publisher": "내 손안에 서울",
+   "title": "서울시 청년월세지원 신청 방법·서류",
+   "url": "https://mediahub.seoul.go.kr/archives/2014747"
+  }
+ ]
+}

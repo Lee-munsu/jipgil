@@ -1,0 +1,446 @@
+{
+ "title": "한국부동산원 주간 아파트가격 동향",
+ "week": "2026년 11월 넷째 주",
+ "asOf": "2026-11-23",
+ "published": "2026-11-26",
+ "unit": "지난주 대비 변동률(%)",
+ "note": "한국부동산원 발표를 보도한 기사에서 확인된 수치만 담았어요. 빠진 지역은 R-ONE 원문에서 확인하세요.",
+ "summary": [
+  {
+   "label": "전국 매매",
+   "value": 0.05,
+   "src": [
+    "bbsi-1126",
+    "arunews-1126"
+   ]
+  },
+  {
+   "label": "전국 전세",
+   "value": 0.09,
+   "src": [
+    "bbsi-1126",
+    "arunews-1126"
+   ]
+  },
+  {
+   "label": "수도권 매매",
+   "value": 0.1,
+   "src": [
+    "bbsi-1126"
+   ]
+  },
+  {
+   "label": "지방 매매",
+   "value": 0.0,
+   "src": [
+    "bbsi-1126",
+    "nate-1126b"
+   ]
+  },
+  {
+   "label": "서울 매매",
+   "value": 0.01,
+   "prev": 0.03,
+   "extra": "94주 연속 상승, 상승폭은 94주 만에 최저",
+   "src": [
+    "hankyung-1126",
+    "nate-1126a"
+   ]
+  },
+  {
+   "label": "서울 전세",
+   "value": 0.14,
+   "prev": 0.14,
+   "src": [
+    "herald-1126",
+    "hankyung-1126"
+   ]
+  }
+ ],
+ "seoulTrend": [
+  {
+   "week": "11/2",
+   "value": 0.07,
+   "src": [
+    "fnnews-1105"
+   ]
+  },
+  {
+   "week": "11/9",
+   "value": 0.07,
+   "src": [
+    "dealsite-1112"
+   ]
+  },
+  {
+   "week": "11/16",
+   "value": 0.03,
+   "src": [
+    "koreancenter-1119"
+   ]
+  },
+  {
+   "week": "11/23",
+   "value": 0.01,
+   "src": [
+    "hankyung-1126"
+   ]
+  }
+ ],
+ "seoulZones": [
+  {
+   "label": "강북 14개구",
+   "value": 0.15
+  },
+  {
+   "label": "강남 11개구",
+   "value": -0.11
+  },
+  {
+   "label": "동남권",
+   "value": -0.32
+  }
+ ],
+ "sido": {
+  "sale": {
+   "서울": 0.01,
+   "인천": 0.02,
+   "대전": 0.02,
+   "충북": 0.05,
+   "부산": -0.02,
+   "충남": -0.02,
+   "경북": -0.02,
+   "제주": -0.06,
+   "경기": 0.17,
+   "강원": 0.02
+  },
+  "jeonse": {
+   "서울": 0.14,
+   "경기": 0.16,
+   "세종": 0.26,
+   "충남": 0.07,
+   "부산": 0.05,
+   "대구": 0.05,
+   "충북": 0.05,
+   "경북": 0.0,
+   "강원": 0.0,
+   "제주": -0.04,
+   "인천": 0.08
+  },
+  "src": [
+   "nate-1126a",
+   "hankyung-1126",
+   "bbsi-1126",
+   "herald-1126",
+   "gukje-1126"
+  ]
+ },
+ "seoulGu": {
+  "sale": {
+   "성북": 0.33,
+   "노원": 0.27,
+   "서대문": 0.25,
+   "광진": -0.01,
+   "영등포": -0.01,
+   "성동": -0.01,
+   "동작": -0.01,
+   "용산": -0.03,
+   "서초": -0.3,
+   "강남": -0.34,
+   "송파": -0.5
+  },
+  "jeonse": {
+   "서초": -0.02
+  },
+  "src": [
+   "bbsi-1126",
+   "nate-1126a",
+   "seoul-1127",
+   "sbs-1126"
+  ]
+ },
+ "sources": {
+  "rone": {
+   "tier": 1,
+   "publisher": "한국부동산원 R-ONE",
+   "title": "주간 아파트가격 동향 원문",
+   "url": "https://www.reb.or.kr/r-one"
+  },
+  "bbsi-1126": {
+   "tier": 2,
+   "publisher": "BBS불교방송 (2026-11-26)",
+   "title": "서울 아파트값 상승폭 둔화",
+   "url": "https://news.bbsi.co.kr/news/articleView.html?idxno=4121146"
+  },
+  "arunews-1126": {
+   "tier": 2,
+   "publisher": "위클리한국주택경제신문 (2026-11-26)",
+   "title": "강남3구 꺾였다…서울 집값 0.01% 상승 그쳐",
+   "url": "https://www.arunews.com/news/articleView.html?idxno=70031"
+  },
+  "hankyung-1126": {
+   "tier": 2,
+   "publisher": "한국경제 (2026-11-26)",
+   "title": "서울 집값 94주째 올라",
+   "url": "https://www.hankyung.com/article/2026112618876"
+  },
+  "nate-1126a": {
+   "tier": 2,
+   "publisher": "SBS via 네이트뉴스 (2026-11-26)",
+   "title": "서울 아파트값 94주째 상승…한강벨트 하락 전환",
+   "url": "https://m.news.nate.com/view/20261126n31129"
+  },
+  "nate-1126b": {
+   "tier": 2,
+   "publisher": "네이트뉴스 (2026-11-26)",
+   "title": "서울 아파트값 하락 전환 턱밑",
+   "url": "https://m.news.nate.com/view/20261126n20124"
+  },
+  "herald-1126": {
+   "tier": 2,
+   "publisher": "헤럴드경제 (2026-11-26)",
+   "title": "영등포·광진도 하락 전환",
+   "url": "https://biz.heraldcorp.com/article/10950304"
+  },
+  "sbs-1126": {
+   "tier": 2,
+   "publisher": "SBS뉴스 (2026-11-26)",
+   "title": "서울 아파트 오름폭 6주째 둔화",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008865154"
+  },
+  "seoul-1127": {
+   "tier": 2,
+   "publisher": "서울신문 (2026-11-27)",
+   "title": "광진·영등포도 하락세로",
+   "url": "https://www.seoul.co.kr/news/economy/estate/2026/11/27/20261127008001"
+  },
+  "fnnews-1105": {
+   "tier": 2,
+   "publisher": "파이낸셜뉴스 (2026-11-05)",
+   "title": "서울 아파트 91주 연속 상승",
+   "url": "https://www.fnnews.com/news/202611051402346019"
+  },
+  "dealsite-1112": {
+   "tier": 2,
+   "publisher": "딜사이트 (2026-11-12)",
+   "title": "서울 아파트값 극과 극",
+   "url": "https://dealsite.co.kr/articles/172651"
+  },
+  "koreancenter-1119": {
+   "tier": 2,
+   "publisher": "한국센터 (2026-11-19)",
+   "title": "강남 이어 한강벨트 약세 확산",
+   "url": "https://www.koreancenter.or.kr/news/articleView.html?idxno=1442080"
+  },
+  "gukje-1126": {
+   "tier": 2,
+   "publisher": "국제뉴스 (2026-11-26, 한국부동산원 발표)",
+   "title": "전국 아파트 매매 0.05%·전세 0.09% 상승",
+   "url": "https://www.gukjenews.com/news/articleView.html?idxno=3764635"
+  },
+  "allinfo-avg": {
+   "tier": 2,
+   "publisher": "올인포투데이 (국토부 실거래가 집계)",
+   "title": "시도별 아파트 평균 매매가 (2026년 6~11월 계약)",
+   "url": "https://allinfo.today/average-prices"
+  },
+  "sentv-8459": {
+   "tier": 2,
+   "publisher": "서울경제TV (2026-11-09, 리얼투데이 분석)",
+   "title": "서울 국민평형·소형 매매가 격차",
+   "url": "https://www.sentv.co.kr/article/view/sentv202611090020"
+  },
+  "fnnews-age": {
+   "tier": 2,
+   "publisher": "파이낸셜뉴스·뉴시스 (2026-04-14)",
+   "title": "서울 20년 초과 아파트 평균 매매가",
+   "url": "https://www.fnnews.com/news/202604140603277556"
+  },
+  "fnnews-gg84": {
+   "tier": 2,
+   "publisher": "파이낸셜뉴스 (2026-10-14, 부동산R114)",
+   "title": "경기 국평 평균 매매가",
+   "url": "https://www.fnnews.com/news/202610141054272152"
+  },
+  "etoday-lead": {
+   "tier": 2,
+   "publisher": "이투데이 (KB부동산 월간 선도아파트, 2026년 7월)",
+   "title": "지역 시세총액 1위 아파트",
+   "url": "https://m.etoday.co.kr/news/view/2614507"
+  },
+  "realcast-inc": {
+   "tier": 2,
+   "publisher": "리얼캐스트 (HUG 분양가격 동향, 2026년 5월)",
+   "title": "인천 84㎡ 평균 분양가",
+   "url": "https://www.rcast.co.kr/news/articleView.html?idxno=31247"
+  }
+ },
+ "links": [
+  {
+   "name": "국토교통부 실거래가 공개시스템",
+   "what": "아파트·빌라·오피스텔 실제 거래 가격",
+   "url": "https://rt.molit.go.kr",
+   "tier": 1
+  },
+  {
+   "name": "한국부동산원 R-ONE",
+   "what": "주간·월간 가격지수 원문 통계",
+   "url": "https://www.reb.or.kr/r-one",
+   "tier": 1
+  },
+  {
+   "name": "KB부동산",
+   "what": "KB시세, 매물, 단지 정보",
+   "url": "https://kbland.kr",
+   "tier": 2
+  },
+  {
+   "name": "네이버 부동산",
+   "what": "매물 검색, 단지별 호가",
+   "url": "https://land.naver.com",
+   "tier": 2
+  }
+ ],
+ "local": {
+  "note": "평균은 거래된 집들의 평균이라 같은 아파트의 시세와는 달라요. 기간·출처가 항목마다 달라요.",
+  "regions": {
+   "서울": {
+    "avg": {
+     "v": "11억 5,300만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "p84": {
+     "v": "13억 110만원",
+     "when": "2026년 9월 실거래",
+     "src": "sentv-8459"
+    },
+    "p59": {
+     "v": "11억 3,216만원",
+     "when": "2026년 9월 실거래",
+     "src": "sentv-8459"
+    },
+    "newer": {
+     "label": "신축 (준공 5년 이하)",
+     "v": "12억 3,019만원",
+     "when": "2026년 초 거래 평균",
+     "src": "fnnews-age"
+    },
+    "older": {
+     "label": "구축 (준공 20년 초과)",
+     "v": "10억 1,265만원",
+     "when": "2026년 초 거래 평균",
+     "src": "fnnews-age"
+    },
+    "lead": {
+     "name": "헬리오시티 (송파구)",
+     "info": "8,109가구 · 서울 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "경기": {
+    "avg": {
+     "v": "5억 9,100만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "p84": {
+     "v": "약 6억 9천만원",
+     "when": "2026년 9월, 3.3㎡당 2,033만원을 34평으로 환산한 계산값",
+     "src": "fnnews-gg84"
+    },
+    "lead": {
+     "name": "래미안슈르 (과천)",
+     "info": "2,899가구 · 경기 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "인천": {
+    "avg": {
+     "v": "4억 3,300만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "p84": {
+     "v": "7억 1,707만원 (분양가)",
+     "when": "2026년 5월 기준 새 아파트 평균 분양가",
+     "src": "realcast-inc"
+    },
+    "lead": {
+     "name": "e편한세상부평그랑힐스",
+     "info": "4,732가구 · 인천 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "부산": {
+    "avg": {
+     "v": "4억 2,500만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "lead": {
+     "name": "더샵센텀파크1차 (해운대구)",
+     "info": "2,752가구 · 부산 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "대구": {
+    "avg": {
+     "v": "3억 8,500만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "lead": {
+     "name": "두산위브더제니스 (수성구)",
+     "info": "1,481가구 · 대구 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "대전": {
+    "avg": {
+     "v": "3억 8,700만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "lead": {
+     "name": "크로바 (서구)",
+     "info": "1,632가구 · 대전 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "울산": {
+    "avg": {
+     "v": "3억 5,800만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    },
+    "lead": {
+     "name": "롯데캐슬골드 (남구)",
+     "info": "2,371가구 · 울산 시세총액 1위",
+     "src": "etoday-lead"
+    }
+   },
+   "세종": {
+    "avg": {
+     "v": "5억 3,000만원",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    }
+   },
+   "광주": {
+    "avg": {
+     "v": "2억 6,400만원 (전남 포함)",
+     "when": "2026년 6~11월 실거래, 전남광주 통합 집계",
+     "src": "allinfo-avg"
+    }
+   },
+   "기타": {
+    "avg": {
+     "v": "5억원 (전국)",
+     "when": "2026년 6~11월 실거래",
+     "src": "allinfo-avg"
+    }
+   }
+  }
+ }
+}
