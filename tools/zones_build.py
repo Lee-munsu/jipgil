@@ -34,8 +34,8 @@ FULL2SHORT = {'서울특별시': '서울', '부산광역시': '부산', '대구�
               '전라남도': '전남', '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주'}
 W, HMAX, PAD = 360.0, 300.0, 12.0
 STAGE_WORDS = [('준공', 'done'), ('이전고시', 'done'), ('입주', 'done'), ('착공', 'build'), ('분양', 'build'),
-               ('이주', 'move'), ('철거', 'move'), ('관리처분', 'mgmt'), ('사업시행', 'plan'), ('조합설립', 'union'),
-               ('사업시행자', 'union'), ('추진위', 'comm'), ('구역지정', 'zone'), ('정비구역', 'zone'),
+               ('이주', 'move'), ('철거', 'move'), ('관리처분', 'mgmt'), ('사업시행자', 'union'), ('사업시행', 'plan'),
+               ('조합설립', 'union'), ('조합', 'union'), ('추진위', 'comm'), ('구역지정', 'zone'), ('정비구역', 'zone'),
                ('정비계획', 'zone'), ('기본계획', 'pre'), ('후보', 'pre')]
 
 
@@ -346,6 +346,9 @@ def load_csv(path):
     return out
 
 
+XLSX_ALL_DATES = {}
+
+
 def load_xlsx(path):
     """서울시 정비사업 추진현황 (자치구, 구역명, 사업유형, 사업추진단계, 이주시작일, 공급세대 총합계)"""
     import openpyxl
@@ -356,9 +359,14 @@ def load_xlsx(path):
     m = re.search(r'(\d{2})\.(\d{1,2})', title)
     asof = '20%s-%02d' % (m.group(1), int(m.group(2))) if m else ''
     out = []
+    global XLSX_ALL_DATES
+    XLSX_ALL_DATES = defaultdict(int)  # (자치구, 고시일) → 같은 날 고시된 구역 수(상업지 등 뺀 것 포함)
     for r in rows[4:]:
         if not r[3] or not r[9]:
             continue
+        for d in (r[11], r[12]):
+            if hasattr(d, 'strftime'):
+                XLSX_ALL_DATES[(str(r[2]), d.strftime('%Y%m%d'))] += 1
         kind, st = str(r[8] or ''), str(r[9])
         t = type_of(kind, str(r[3]))
         hh = num(r[23]) if len(r) > 23 and r[23] is not None else 0
@@ -367,9 +375,55 @@ def load_xlsx(path):
         stage = XLSX_STAGE.get(st)
         if stage == 'mgmt' and len(r) > 20 and r[20]:
             stage = 'move'
-        out.append({'sido': '서울', 'sgg': str(r[2]), 'name': str(r[3]), 'stage': stage, 'type': t, 'hh': hh,
+        dates = {d.strftime('%Y%m%d') for d in (r[11], r[12]) if hasattr(d, 'strftime')}
+        out.append({'sido': '서울', 'sgg': str(r[2]), 'name': str(r[3]), 'stage': stage, 'type': t, 'hh': hh, 'dates': dates,
+                    'road': str(r[5] or ''),
                     'pub': str(r[6] or '') == '공공', 'src': 'seoul-xlsx', 'asOf': asof, 'addr': str(r[4] or '')})
     return out
+
+
+def load_points(path):
+    """위도·경도가 들어 있는 정비구역 목록(CSV·XLSX). 열 이름으로 자동 인식: 구역명/정비구역명, 사업단계/추진단계,
+    사업유형, 위도, 경도, 시군(구)"""
+    if path.lower().endswith(('.xlsx', '.xlsm')):
+        import openpyxl
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0]
+        rows = [['' if c is None else str(c) for c in r] for r in ws.iter_rows(values_only=True)]
+    else:
+        for enc in ('utf-8-sig', 'cp949'):
+            try:
+                rows = list(csv.reader(open(path, encoding=enc)))
+                break
+            except UnicodeDecodeError:
+                continue
+    hi = next(i for i, r in enumerate(rows[:10]) if any('위도' in c for c in r))
+    hdr = [c.replace(' ', '') for c in rows[hi]]
+    col = lambda *ks: next((i for i, c in enumerate(hdr) for k in ks if k in c), None)
+    cn, cs, ct, cy, cx, cg = col('정비구역명', '구역명', '사업장명', '명칭'), col('사업단계', '추진단계', '진행단계', '추진현황'), \
+        col('사업유형', '사업구분', '사업종류'), col('위도'), col('경도'), col('시군', '자치구', '시군구')
+    stem = os.path.splitext(os.path.basename(path))[0]
+    out = []
+    for r in rows[hi + 1:]:
+        try:
+            lat, lon = float(r[cy]), float(r[cx])
+        except (ValueError, IndexError, TypeError):
+            continue
+        name = r[cn].strip() if cn is not None else ''
+        kind = r[ct] if ct is not None else ''
+        t = type_of(kind, name)
+        stage = stage_of(r[cs]) if cs is not None else None
+        if not name or not t or not stage:
+            continue
+        out.append({'sido': '', 'sgg': r[cg] if cg is not None else '', 'name': name, 'stage': stage, 'type': t, 'hh': 0,
+                    'pub': False, 'src': 'pts-' + stem, 'asOf': '', 'lon': lon, 'lat': lat})
+    return out
+
+
+def stage_of(text):
+    for w, sid in STAGE_WORDS:
+        if w in (text or ''):
+            return sid
+    return None
 
 
 def shp_names(rec):
@@ -405,6 +459,7 @@ def main():
     ap.add_argument('--shp', nargs='*', default=[], help='정비구역 SHP 파일들(시도별 여러 개 가능)')
     ap.add_argument('--csv', help='국토교통부 전국 도시정비사업 통합 데이터 CSV')
     ap.add_argument('--xlsx', help='서울시 정비사업 추진현황 엑셀')
+    ap.add_argument('--points', nargs='*', default=[], help='위도·경도가 있는 정비구역 목록(예: 경기도 정비사업 현황)')
     a = ap.parse_args()
     src = json.load(open(os.path.join(ROOT, 'tools', 'zones_src.json'), encoding='utf-8'))
 
@@ -438,6 +493,14 @@ def main():
         rows = [r for r in rows if not (r['src'] == 'molit-csv' and r['sido'] == '서울')] + \
                [r for r in rows if r['src'] == 'molit-csv' and r['sido'] == '서울' and
                 not any(keys(r['name']) & keys(x['name']) for x in rows if x['src'] == 'seoul-xlsx' and x['sgg'] == r['sgg'])]
+    for path in a.points:
+        pts = load_points(path)
+        for r in pts:
+            k = sgg_at(r['lon'], r['lat'])
+            r['sido'] = k.split(' ')[0] if k else ''
+            r['_sgg'] = k
+        rows += [r for r in pts if r['_sgg']]
+        print('위치 자료', os.path.basename(path), len(pts), '행')
     for r in rows:
         r['_k'] = keys(r['name'])
     bysido = defaultdict(list)
@@ -456,6 +519,7 @@ def main():
     auto = []
     other = defaultdict(list)
     used_rows = set()
+    unres = []
     for i, s in enumerate(polys_all):
         pk = set().union(*[keys(n) for n in s['names']]) if s['names'] else set()
         sido = s['sgg'].split(' ')[0]
@@ -489,10 +553,44 @@ def main():
                              note=note, asOf=row['asOf'], src=[row['src']], stale=False, _polys=s['polys']))
             stats[row['src']] += 1
         else:
+            unres.append((i, s))
+    # 이름이 없는 경계: (가) 서울 엑셀 구역지정 고시일과 같은 날 고시된 경계, (나) 위치 자료의 점이 안에 들어가는 경계
+    def make(i, s, row, how):
+        used_rows.add(id(row))
+        src_label = {'seoul-xlsx': '서울시 정비사업 추진현황(%s)' % row['asOf'], 'molit-csv': '국토교통부 전국 도시정비사업 통합 데이터'}.get(
+            row['src'], row['src'][4:] if row['src'].startswith('pts-') else row['src'])
+        note = src_label + ' 기준 단계예요(' + how + '). 최신 단계는 구청·조합에 확인하세요.'
+        if row.get('hh'):
+            note += ' 공급 예정 %s세대.' % format(row['hh'], ',')
+        d = dict(id='a%d' % i if i is not None else 'p%d' % len(auto), sgg=s['sgg'] if s else row['_sgg'], name=row['name'],
+                 type=row['type'], stage=row['stage'], dongs=[], note=note, asOf=row['asOf'], src=[row['src']], stale=False)
+        if s:
+            d['_polys'] = s['polys']
+        else:
+            d['_pt'] = (row['lon'], row['lat'])
+        auto.append(d); stats[row['src']] += 1
+    for i, s in unres:
+        nd = s['rec'].get('NTFDATE', '')
+        row = None
+        if nd:
+            c = [r for r in rows if r['src'] == 'seoul-xlsx' and id(r) not in used_rows and nd in r.get('dates', ())
+                 and compact(r['sgg']) in compact(s['sgg'])]
+            row = c[0] if len(c) == 1 and XLSX_ALL_DATES.get((c[0]['sgg'], nd)) == 1 else None
+            how = '고시일로 경계 연결'
+        if not row:
+            c = [r for r in rows if 'lon' in r and id(r) not in used_rows and r['_sgg'] == s['sgg'] and in_polys(r['lon'], r['lat'], s['polys'])]
+            row = c[0] if len(c) == 1 else None
+            how = '위치 좌표로 경계 연결'
+        if row and row['stage']:
+            make(i, s, row, how)
+        else:
             other[s['sgg']].append(s['polys']); stats['outline_only'] += 1
+    for r in rows:  # 경계와 연결되지 않은 위치 자료는 점으로
+        if 'lon' in r and id(r) not in used_rows and not any(z['sgg'] == r['_sgg'] and z['_k'] & r['_k'] for z in zones):
+            make(None, None, r, '좌표 위치')
     zones = [z for z in zones] + auto
-    print('경계 %d개: 손정리 %d, 엑셀 %d, CSV %d, 이름·단계 없음 %d, 중복 %d' % (
-        len(polys_all), stats['curated'], stats['seoul-xlsx'], stats['molit-csv'], stats['outline_only'], stats['dup']))
+    print('경계 %d개 / 자료별 구역: %s / 이름·단계 없는 경계 %d, 중복 %d' % (
+        len(polys_all), {k: v for k, v in stats.items() if k not in ('outline_only', 'dup')}, stats['outline_only'], stats['dup']))
 
     # 시군구별 그림
     bysgg = defaultdict(list)
@@ -516,6 +614,9 @@ def main():
         groups = defaultdict(list)
         for z in lst:
             z.pop('_k', None)
+            if '_pt' in z:
+                c = v.P(*z.pop('_pt')); z['x'], z['y'] = round(c[0], 1), round(c[1], 1)
+                continue
             if '_polys' in z:
                 pl = z.pop('_polys')
                 z['shape'] = v.path(pl, 0.5)
@@ -551,6 +652,9 @@ def main():
                                     'url': 'https://data.seoul.go.kr/dataList/OA-22856/F/1/datasetView.do'}
     idx['sources']['molit-shp'] = {'tier': 1, 'publisher': '국토교통부 (2026-11)', 'title': '연속주제도 도시및주거환경정비 정비구역 경계',
                                    'url': 'https://www.data.go.kr/data/15146864/fileData.do'}
+    for path in a.points:
+        stem = os.path.splitext(os.path.basename(path))[0]
+        idx['sources']['pts-' + stem] = {'tier': 1, 'publisher': stem, 'title': stem, 'url': 'https://www.data.go.kr'}
     for code, (sname, fname) in SIDO.items():
         if sname not in files:
             continue
