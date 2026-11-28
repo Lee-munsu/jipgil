@@ -1,0 +1,45 @@
+name: Jipgil public data smoke test
+on:
+  workflow_dispatch:
+    inputs:
+      endpoint:
+        description: Official odcloud API endpoint from Swagger (without query)
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+          ENDPOINT: ${{ inputs.endpoint }}
+        run: |
+          python - <<'PY'
+          import os, re, urllib.request, urllib.parse, urllib.error, json
+          key = os.environ.get("DATA_GO_KR_API_KEY")
+          if not key:
+              raise SystemExit("Secret missing")
+          endpoint = os.environ["ENDPOINT"].strip()
+          if not re.fullmatch(r"https://api\.odcloud\.kr/api/15160169/v1/uddi:[a-fA-F0-9-]+", endpoint):
+              raise SystemExit("Invalid national dataset endpoint")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          url = endpoint + "?" + urllib.parse.urlencode({"page":1,"perPage":1,"serviceKey":key})
+          try:
+              with urllib.request.build_opener(NoRedirect()).open(url, timeout=20) as response:
+                  payload = json.load(response)
+          except urllib.error.HTTPError as exc:
+              raise SystemExit("HTTP status: " + str(exc.code))
+          except Exception:
+              raise SystemExit("Request or JSON error")
+          rows = payload.get("data")
+          if not isinstance(rows, list) or not rows:
+              raise SystemExit("No dataset rows returned")
+          print("Public data API test succeeded")
+          print("Total rows:", payload.get("totalCount"))
+          print("Columns:", ", ".join(rows[0].keys()))
+          PY
