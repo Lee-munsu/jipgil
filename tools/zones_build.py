@@ -36,7 +36,7 @@ W, HMAX, PAD = 360.0, 300.0, 12.0
 STAGE_WORDS = [('준공', 'done'), ('이전고시', 'done'), ('입주', 'done'), ('착공', 'build'), ('분양', 'build'),
                ('이주', 'move'), ('철거', 'move'), ('관리처분', 'mgmt'), ('사업시행자', 'union'), ('사업시행', 'plan'),
                ('조합설립', 'union'), ('조합', 'union'), ('추진위', 'comm'), ('구역지정', 'zone'), ('정비구역', 'zone'),
-               ('정비계획', 'zone'), ('기본계획', 'pre'), ('후보', 'pre')]
+               ('정비계획', 'zone'), ('예정', 'pre'), ('기본계획', 'pre'), ('후보', 'pre')]
 
 
 RENAME = {'23030': '미추홀구'}  # 2013 경계 이후 바뀐 이름(인천 남구 → 미추홀구, 2018)
@@ -281,7 +281,7 @@ STRIP = ['재정비촉진구역', '재정비촉진', '주택재개발정비사�
          '주택재건축정비구역', '주택재건축', '주택재개발', '재개발정비사업', '재개발정비구역', '재건축정비사업', '재건축정비구역',
          '도시환경정비구역', '도시환경정비사업', '도시정비형재개발구역', '도시정비형재개발', '주택정비형재개발구역',
          '주택정비형재개발', '재개발사업', '재건축사업', '정비구역', '정비사업', '재개발', '재건축', '아파트', '구역', '지구',
-         '사업', '일대', '번지', '촉진']
+         '사업', '일대', '일원', '주변', '번지', '촉진']
 
 
 def keys(name):
@@ -347,6 +347,7 @@ def load_csv(path):
 
 
 XLSX_ALL_DATES = {}
+POINTS_URL = {'anyang': 'https://www.data.go.kr/data/15150142/fileData.do'}
 
 
 def load_xlsx(path):
@@ -402,6 +403,8 @@ def load_points(path):
     cn, cs, ct, cy, cx, cg = col('정비구역명', '구역명', '사업장명', '명칭'), col('사업단계', '추진단계', '진행단계', '추진현황'), \
         col('사업유형', '사업구분', '사업종류'), col('위도'), col('경도'), col('시군', '자치구', '시군구')
     stem = os.path.splitext(os.path.basename(path))[0]
+    m = re.search(r'(20\d{2})(\d{2})(\d{2})', stem)
+    asof = '%s-%s' % (m.group(1), m.group(2)) if m else ''
     out = []
     for r in rows[hi + 1:]:
         try:
@@ -412,10 +415,10 @@ def load_points(path):
         kind = r[ct] if ct is not None else ''
         t = type_of(kind, name)
         stage = stage_of(r[cs]) if cs is not None else None
-        if not name or not t or not stage:
+        if not name or not t or not stage or stage == 'done':  # 이미 끝난 사업(준공·이전고시)은 뺌
             continue
         out.append({'sido': '', 'sgg': r[cg] if cg is not None else '', 'name': name, 'stage': stage, 'type': t, 'hh': 0,
-                    'pub': False, 'src': 'pts-' + stem, 'asOf': '', 'lon': lon, 'lat': lat})
+                    'pub': False, 'src': 'pts-' + stem, 'asOf': asof, 'lon': lon, 'lat': lat})
     return out
 
 
@@ -543,7 +546,8 @@ def main():
                 stats['dup'] += 1
                 continue
             used_rows.add(id(row))
-            label = '서울시 정비사업 추진현황(%s)' % row['asOf'] if row['src'] == 'seoul-xlsx' else '국토교통부 전국 도시정비사업 통합 데이터(2026.05 등록, 연 1회 갱신)'
+            label = '서울시 정비사업 추진현황(%s)' % row['asOf'] if row['src'] == 'seoul-xlsx' else (
+                '%s 정비사업 현황(%s)' % (row['sgg'], row['asOf']) if row['src'].startswith('pts-') else '국토교통부 전국 도시정비사업 통합 데이터(2026.05 등록, 연 1회 갱신)')
             note = label + ' 기준 단계예요. 최신 단계는 구청·조합에 확인하세요.'
             if row['hh']:
                 note += ' 공급 예정 %s세대.' % format(row['hh'], ',')
@@ -557,8 +561,24 @@ def main():
     # 이름이 없는 경계: (가) 서울 엑셀 구역지정 고시일과 같은 날 고시된 경계, (나) 위치 자료의 점이 안에 들어가는 경계
     def make(i, s, row, how):
         used_rows.add(id(row))
+        if row['src'].startswith('pts-'):
+            # 같은 구역이 이미 있으면(이름이 같으면) 경계만 보태고 끝
+            same = next((z for z in zones + auto if z['sgg'] == row['_sgg'] and (z.get('_k') or keys(z['name'])) & row['_k']), None)
+            if same:
+                if s and '_polys' in same:
+                    same['_polys'] = same['_polys'] + s['polys']; stats['merged'] += 1
+                elif s and 'shape' not in same and '_pt' not in same and '_polys' not in same:
+                    same['_polys'] = s['polys']; stats['merged'] += 1
+                return
+            # 더 최신인 단계표(국토부·서울)에 같은 이름이 있으면 그 단계를 씀
+            newer = next((r for r in rows if not r['src'].startswith('pts-') and id(r) not in used_rows and r['sido'] == row['sido']
+                          and r['_k'] & row['_k'] and compact(r['sgg']) and compact(r['sgg'])[:2] in compact(row['_sgg'])), None)
+            if newer:
+                used_rows.add(id(newer))
+                row = dict(newer, _sgg=row['_sgg'], lon=row['lon'], lat=row['lat'])
+                how = '위치는 시 정비사업 현황 좌표'
         src_label = {'seoul-xlsx': '서울시 정비사업 추진현황(%s)' % row['asOf'], 'molit-csv': '국토교통부 전국 도시정비사업 통합 데이터'}.get(
-            row['src'], row['src'][4:] if row['src'].startswith('pts-') else row['src'])
+            row['src'], ('%s 정비사업 현황(%s)' % (row['sgg'], row['asOf'])) if row['src'].startswith('pts-') else row['src'])
         note = src_label + ' 기준 단계예요(' + how + '). 최신 단계는 구청·조합에 확인하세요.'
         if row.get('hh'):
             note += ' 공급 예정 %s세대.' % format(row['hh'], ',')
@@ -586,7 +606,7 @@ def main():
         else:
             other[s['sgg']].append(s['polys']); stats['outline_only'] += 1
     for r in rows:  # 경계와 연결되지 않은 위치 자료는 점으로
-        if 'lon' in r and id(r) not in used_rows and not any(z['sgg'] == r['_sgg'] and z['_k'] & r['_k'] for z in zones):
+        if 'lon' in r and id(r) not in used_rows and not any(z['sgg'] == r['_sgg'] and (z.get('_k') or keys(z['name'])) & r['_k'] for z in zones + auto):
             make(None, None, r, '좌표 위치')
     zones = [z for z in zones] + auto
     print('경계 %d개 / 자료별 구역: %s / 이름·단계 없는 경계 %d, 중복 %d' % (
@@ -654,7 +674,12 @@ def main():
                                    'url': 'https://www.data.go.kr/data/15146864/fileData.do'}
     for path in a.points:
         stem = os.path.splitext(os.path.basename(path))[0]
-        idx['sources']['pts-' + stem] = {'tier': 1, 'publisher': stem, 'title': stem, 'url': 'https://www.data.go.kr'}
+        m = re.search(r'(20\d{2})(\d{2})(\d{2})', stem)
+        rr = [r for r in rows if r['src'] == 'pts-' + stem]
+        city = max(set(r['sgg'] for r in rr), key=[r['sgg'] for r in rr].count) if rr else ''
+        when = '%s-%s-%s' % m.groups() if m else ''
+        idx['sources']['pts-' + stem] = {'tier': 1, 'publisher': '%s (%s 기준)' % (city or '시군', when), 'title': '%s 정비사업 현황' % city,
+                                         'url': POINTS_URL.get(stem.split('_')[0], 'https://www.data.go.kr')}
     for code, (sname, fname) in SIDO.items():
         if sname not in files:
             continue
