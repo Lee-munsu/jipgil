@@ -271,6 +271,18 @@ details.stg>summary{list-style:none;cursor:pointer;min-height:36px;display:flex;
 details.stg>summary::-webkit-details-marker{display:none}
 details.stg>summary span{font-size:13px;color:var(--mute);font-weight:500}details.stg>summary span::after{content:" ＋";color:var(--coral);font-weight:800}details.stg[open]>summary span::after{content:" －"}
 .type.hot summary b::before{content:"!";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--coral);color:#fff;font-size:13px;margin-right:8px;vertical-align:1px}
+/* pages */
+[hidden]{display:none!important}
+.paged section.blk{padding-top:14px;min-height:calc(100vh - 220px)}
+.pager{margin:28px 0 0;padding-top:16px;border-top:1px dashed var(--line)}
+.pgc{text-align:center;font-size:13px;color:var(--mute);font-weight:700;margin:0 0 10px}
+.pgb{display:flex;gap:8px}
+.pgb button{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;border-radius:18px;padding:12px 16px;min-height:60px;cursor:pointer;text-align:left;background:var(--soft);color:var(--ink);transition:transform .15s var(--ease)}
+.pgb button small{font-size:12px;color:var(--mute);font-weight:700}.pgb button b{font-size:16px}
+.pgb .nx{flex:1.6;align-items:flex-end;text-align:right;background:var(--coral);color:#fff}.pgb .nx small{color:rgba(255,255,255,.85)}
+.pgb button:active{transform:scale(.97)}.pgb button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.pg-r{animation:inR .35s var(--ease)}.pg-l{animation:inL .35s var(--ease)}
+.paged .prog{height:4px}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0)*70ms)}
 .rv.in{opacity:1;transform:none}
@@ -469,7 +481,7 @@ function showResults(u0){if(isInv(u0))return showInvest(u0);buildDock(SECS);stor
   h+='</section>'+moneySec(u,yes);
   h+=priceSec(u)+safeSec(u)+changeSec(u,[...yes,...may].map(x=>x.p.id))+roadSec(u);
   h+='<div class="again rv"><button class="btn pri" type="button" id="redo2">다른 조건으로 다시 보기</button></div>';
-  $('#app').innerHTML=h;$$('#dock [data-go]').forEach(a=>a.style.display=document.getElementById(a.dataset.go)?'':'none');foldify();reveal($('#app'));dockOn(true);spy();window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  $('#app').innerHTML=h;$$('#dock [data-go]').forEach(a=>a.style.display=document.getElementById(a.dataset.go)?'':'none');dockOn(true);paginate();
   if(u.goal==='buy'||u.goal==='save')calcScore();if($('#ck'))ckRes();if($('#lc'))calcLoan();else calcMoney();liveStats(u)}
 function rowItem(x,k,rk){const p=x.p,nm=keyNums(p)[0];const fail=k==='no'?(x.j.rows.find(r=>r.cls==='n')||{}).label:'';
   const sub=k==='no'?'안 맞는 조건: '+fail:k==='q'?(x.j.rows.filter(r=>r.cls==='q').map(r=>r.label)[0]||p.summary):p.summary;
@@ -620,7 +632,7 @@ function showInvest(u0){store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#r
   h+=rd?rdRule(u)+rdCalc(u)+rdStage(u)+priceSec(u)+rdCheck(u):auGuide(u)+auRule(u)+auBid(u)+auRight(u)+auLocal(u)+priceSec(u);
   h+='<div class="again rv"><button class="btn pri" type="button" id="redo2">다른 조건으로 다시 보기</button></div>';
   buildDock(rd?RD_SECS:AU_SECS);
-  $('#app').innerHTML=h;$$('#dock [data-go]').forEach(a=>a.style.display=document.getElementById(a.dataset.go)?'':'none');foldify();reveal($('#app'));dockOn(true);spy();window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  $('#app').innerHTML=h;$$('#dock [data-go]').forEach(a=>a.style.display=document.getElementById(a.dataset.go)?'':'none');dockOn(true);paginate();
   if(rd){rdJudge();rdCalcRun()}else{auBidRun();auRightRun()}liveStats(u)}
 
 /* 재개발·재건축 */
@@ -821,9 +833,10 @@ function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';cons
 
 /* ---------- 이동 메뉴 ---------- */
 const SECS=[['s-rule','대출규칙','<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/>'],['s-rec','추천','<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'],['s-money','필요한 돈','<circle cx="12" cy="12" r="9"/><path d="M8.5 9l2 6 1.5-4 1.5 4 2-6M8 12h8"/>'],['s-price','시세','<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>'],['s-safe','사기예방','<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>'],['s-chg','바뀐점','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['s-road','순서','<path d="M6 4h12M6 12h12M6 20h12"/><circle cx="3" cy="4" r="1"/><circle cx="3" cy="12" r="1"/><circle cx="3" cy="20" r="1"/>']];
-function buildDock(L){L=L||SECS;const d=$('#dock');d.innerHTML='<div class="dk-in">'+L.map(s=>'<a href="#'+s[0]+'" data-go="'+s[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s[2]+'</svg><span>'+s[1]+'</span></a>').join('')+'<button type="button" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위</span></button></div>'}
+let DOCKL=null;
+function buildDock(L){L=L||SECS;DOCKL=L;const d=$('#dock');d.innerHTML='<div class="dk-in">'+L.map(s=>'<a href="#'+s[0]+'" data-go="'+s[0]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s[2]+'</svg><span>'+s[1]+'</span></a>').join('')+'<button type="button" id="totop" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>맨 위</span></button></div>'}
 function dockOn(on){$('#dock').classList.toggle('on',on);document.body.classList.toggle('has-dock',on);$('#prog').style.display=on?'':'none'}
-window.addEventListener('scroll',()=>{if(!document.body.classList.contains('has-dock'))return;const h=document.documentElement.scrollHeight-innerHeight;$('#prog i').style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+window.addEventListener('scroll',()=>{if(!document.body.classList.contains('has-dock')||document.body.classList.contains('paged'))return;const h=document.documentElement.scrollHeight-innerHeight;$('#prog i').style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
 
 /* ---------- 바뀐 정책 ---------- */
 function chCard(e,i){return '<div class="card rv'+(e.status==='시행'?'':' soon')+'" style="--i:'+(i%4)+'"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="badge '+(e.status==='시행'?'b-ok':'b-q')+'">'+esc(e.status)+'</span><span class="sub" style="margin:0">'+esc(e.date)+'</span></div><h3 style="margin:8px 0 0;font-size:17px">'+lt(e.title)+'</h3><div class="ba"><span class="bef">'+esc(e.before)+'</span><span class="arr" aria-hidden="true">→</span><span><b>'+esc(e.after)+'</b></span></div>'+srcHtml(e.sources)+'</div>'}
@@ -878,7 +891,25 @@ function foldify(){const st=store.get('jg-fold')||{};$$('section.blk').forEach(s
 function setFold(sec,closed,init){sec.classList.toggle('closed',closed);const b=sec.querySelector('.tgl');if(b){b.setAttribute('aria-expanded',String(!closed));b.querySelector('span').textContent=closed?'펼치기':'접기'}
   if(!closed)sec.querySelectorAll('.rv:not(.in)').forEach((x,i)=>{if(!init)setTimeout(()=>x.classList.add('in'),RM?0:i*40)});
   if(!init){const st=store.get('jg-fold')||{};st[sec.id]=closed;store.set('jg-fold',st)}}
-function jump(id){const el=document.getElementById(id);if(!el)return;if(el.classList.contains('closed'))setFold(el,false);
+/* ---------- 페이지 넘기기 ---------- */
+let PG=[],PGi=0;
+function pgName(sec){const d=(DOCKL||[]).find(x=>x[0]===sec.id);if(d)return d[1];const h=sec.querySelector('h2');const t=h?h.textContent.replace(/\s+/g,' ').trim():'';return t.length>12?t.slice(0,11)+'…':t}
+function paginate(){PG=$$('#app section.blk');document.body.classList.add('paged');const n=PG.length;
+  PG.forEach((sec,i)=>{const nav=document.createElement('nav');nav.className='pager';nav.setAttribute('aria-label','페이지 이동');
+    nav.innerHTML='<p class="pgc">'+(i+1)+' / '+n+' 페이지</p><div class="pgb">'+(i>0?'<button type="button" class="pv" data-pg="'+(i-1)+'"><small>이전</small><b>← '+esc(pgName(PG[i-1]))+'</b></button>':'')+(i<n-1?'<button type="button" class="nx" data-pg="'+(i+1)+'"><small>다음 페이지</small><b>'+esc(pgName(PG[i+1]))+' →</b></button>':'<button type="button" class="nx" data-pg="0"><small>마지막 페이지예요</small><b>처음 페이지로 ↺</b></button>')+'</div>';
+    sec.appendChild(nav)});
+  showPage(0,true)}
+function showPage(i,first){if(!PG.length)return;i=Math.max(0,Math.min(PG.length-1,i));const back=i<PGi;PGi=i;
+  PG.forEach((s,k)=>{s.hidden=k!==i;s.classList.remove('pg-r','pg-l')});const sec=PG[i];
+  if(!first&&!RM){void sec.offsetWidth;sec.classList.add(back?'pg-l':'pg-r')}
+  const pf=$('#app .prof');if(pf)pf.hidden=i!==0;const ag=$('#app .again');if(ag)ag.hidden=i!==PG.length-1;
+  sec.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));countUp(sec);
+  window.scrollTo(0,0);
+  $$('#dock a').forEach(a=>a.classList.toggle('on',a.dataset.go===sec.id));const on=$('#dock a.on');if(on&&on.parentNode.scrollWidth>on.parentNode.clientWidth)on.parentNode.scrollTo({left:on.offsetLeft-on.parentNode.clientWidth/2+on.offsetWidth/2,behavior:RM?'auto':'smooth'});
+  const pi=$('#prog i');if(pi)pi.style.width=((i+1)/PG.length*100)+'%'}
+function jump(id){const el=document.getElementById(id);if(!el)return;
+  if(document.body.classList.contains('paged')){const sec=el.closest('section.blk');const k=PG.indexOf(sec);if(k>=0){showPage(k);if(el!==sec)el.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});return}}
+  if(el.classList.contains('closed'))setFold(el,false);
   el.querySelectorAll('.rv').forEach(x=>x.classList.add('in'));countUp(el);
   const y=Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-12);window.scrollTo(0,y);document.documentElement.scrollTop=y;document.body.scrollTop=y;
   if(Math.abs(window.pageYOffset-y)>8)el.scrollIntoView({block:'start'});
@@ -912,6 +943,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(t.id==='wback'&&wz){const h=wz.hist.pop();wz.u=h.u;wz.dir='l';stepWiz(h.i);return}
   if(t.id==='wstop'&&wz){const u=wz.u;wz=null;showResults(u);return}
   if(t.id==='redo'||t.id==='redo2'){startWiz(U&&isInv(U)?U.goal:'none');return}
+  if(t.dataset.pg!=null){showPage(+t.dataset.pg);return}
   if(t.dataset.jump){jump(t.dataset.jump);return}
   if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;auBidRun();jump('s-au-bid')}return}
   if(t.id==='home'){wz=null;home();return}
