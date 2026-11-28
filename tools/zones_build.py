@@ -33,7 +33,7 @@ FULL2SHORT = {'서울특별시': '서울', '부산광역시': '부산', '대구�
               '강원특별자치도': '강원', '충청북도': '충북', '충청남도': '충남', '전라북도': '전북', '전북특별자치도': '전북',
               '전라남도': '전남', '경상북도': '경북', '경상남도': '경남', '제주특별자치도': '제주'}
 W, HMAX, PAD = 360.0, 300.0, 12.0
-STAGE_WORDS = [('준공', 'done'), ('이전고시', 'done'), ('입주', 'done'), ('착공', 'build'), ('분양', 'build'),
+STAGE_WORDS = [('해제', None), ('해산', 'done'), ('청산', 'done'), ('예정구역', 'pre'), ('정비예정', 'pre'), ('준공', 'done'), ('이전고시', 'done'), ('입주', 'done'), ('착공', 'build'), ('분양', 'build'),
                ('이주', 'move'), ('철거', 'move'), ('관리처분', 'mgmt'), ('사업시행자', 'union'), ('사업시행', 'plan'),
                ('조합설립', 'union'), ('조합', 'union'), ('추진위', 'comm'), ('구역지정', 'zone'), ('정비구역', 'zone'),
                ('정비계획', 'zone'), ('예정', 'pre'), ('기본계획', 'pre'), ('후보', 'pre')]
@@ -422,6 +422,73 @@ def load_points(path):
     return out
 
 
+CITY_OF = {'goyang': '고양시', 'namyangju': '남양주시', 'bucheon': '부천시', 'icheon': '이천시'}
+
+
+def load_addr(path):
+    """위도·경도 없이 주소·면적만 있는 시군 정비사업 목록(CSV·XLSX). 구역 면적으로 실제 경계와 맞춰요.
+    열 이름 자동 인식: 시군명/시군구, 사업단계/진행단계, 사업유형/사업구분, 정비구역명/사업장명, 위치, 구역면적.
+    부천시 엑셀(재개발·재건축 시트)도 읽어요. 시 이름 열이 없으면 파일 이름 앞부분(namyangju 등)으로 정해요."""
+    stem = os.path.splitext(os.path.basename(path))[0]
+    m = re.search(r'(20\d{2})(\d{2})(\d{2})', stem)
+    asof = '%s-%s' % (m.group(1), m.group(2)) if m else ''
+    city0 = CITY_OF.get(stem.split('_')[0], '')
+    out = []
+
+    def add(city, name, kind, stage_txt, addr, area, extra_done=False):
+        name = re.sub(r'\s+', ' ', (name or '').split('\n')[0]).strip()
+        if '재개발' not in kind and '재건축' not in kind and '재개발' not in (name or '') and '재건축' not in (name or ''):
+            return
+        t = 'recon' if '재건축' in kind else 'redev'
+        stage = stage_of(stage_txt)
+        if not name or not stage or stage == 'done' or extra_done:
+            return
+        out.append({'sido': '', 'sgg': city, 'name': name, 'stage': stage, 'type': t, 'hh': 0, 'pub': False,
+                    'src': 'adr-' + stem, 'asOf': asof, 'area': area, 'addr': addr})
+    if path.lower().endswith(('.xlsx', '.xlsm')):
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        for ws in wb.worksheets:
+            if ws.title not in ('재개발', '재건축'):
+                continue
+            for r in ws.iter_rows(values_only=True):
+                if not isinstance(r[0], (int, float)) or not r[1]:
+                    continue
+                loc = str(r[3] or '')
+                a = re.search(r'\(([\d,\.]+)\)', loc)
+                area = float(a.group(1).replace(',', '')) if a else None
+                st = next((str(c) for c in r[20:] if c), '') if len(r) > 20 else ''
+                add(city0, str(r[1]), ws.title, st, loc.split('\n')[0], area)
+        return out
+    for enc in ('utf-8-sig', 'cp949'):
+        try:
+            rows = list(csv.reader(open(path, encoding=enc)))
+            break
+        except UnicodeDecodeError:
+            continue
+    hdr = [c.replace(' ', '') for c in rows[0]]
+    col = lambda *ks: next((i for k in ks for i, c in enumerate(hdr) if k in c), None)
+    cc, cs, ck, ck2, cn, ca, cr = col('시군명', '시군구', '시군'), col('사업단계', '진행단계'), col('사업구분'), col('사업유형'), \
+        col('정비구역명', '사업장명'), col('위치'), col('구역면적')
+    done_cols = [i for i, c in enumerate(hdr) if c.startswith(('준공일자', '이전고시일자'))]
+    for r in rows[1:]:
+        if len(r) <= max(i for i in (cs, cn) if i is not None):
+            continue
+        kind = (r[ck] if ck is not None else '') + (r[ck2] if ck2 is not None else '')
+        city = (r[cc].strip() if cc is not None else '') or city0
+        try:
+            area = float(r[cr].replace(',', '')) if cr is not None and r[cr].strip() else None
+        except ValueError:
+            area = None
+        done = any(len(r) > i and r[i].strip() not in ('', '0') for i in done_cols)
+        txt = r[cs]
+        # 남양주처럼 '착공' 단계인데 현 추진사항이 준공이면 끝난 사업
+        if len(r) > 6 and ('준공' in r[6] or '이전고시' in r[6]) and not r[6].strip().startswith(('-',)) and cc is None:
+            done = True
+        add(city, r[cn], kind, txt, r[ca] if ca is not None and len(r) > ca else '', area, done)
+    return out
+
+
 def stage_of(text):
     for w, sid in STAGE_WORDS:
         if w in (text or ''):
@@ -451,6 +518,22 @@ def centroid_ll(polys):
     return cx / (3 * a), cy / (3 * a)
 
 
+def area_m2(polys):
+    """위·경도 도형의 대략적인 넓이(㎡)"""
+    tot = 0.0
+    for poly in polys:
+        lat = poly[0][0][1]
+        k = 111320.0 * math.cos(math.radians(lat)) * 110574.0
+        tot += (abs(ring_area(poly[0])) - sum(abs(ring_area(h)) for h in poly[1:])) * k
+    return tot
+
+
+def city_in(city, key):
+    """'군포시' 가 '경기 군포시' 나 '경기 성남 분당구' 안의 시인지"""
+    toks = key.split(' ')
+    return len(toks) > 1 and toks[1].rstrip('시') == (city or '').rstrip('시') and bool(city)
+
+
 def compact(s):
     return re.sub(r'[\s시군구]', '', s or '')
 
@@ -463,6 +546,7 @@ def main():
     ap.add_argument('--csv', help='국토교통부 전국 도시정비사업 통합 데이터 CSV')
     ap.add_argument('--xlsx', help='서울시 정비사업 추진현황 엑셀')
     ap.add_argument('--points', nargs='*', default=[], help='위도·경도가 있는 정비구역 목록(예: 경기도 정비사업 현황)')
+    ap.add_argument('--addr', nargs='*', default=[], help='위도·경도 없이 주소·면적만 있는 시군 목록(면적으로 경계와 맞춤)')
     a = ap.parse_args()
     src = json.load(open(os.path.join(ROOT, 'tools', 'zones_src.json'), encoding='utf-8'))
 
@@ -504,11 +588,43 @@ def main():
             r['_sgg'] = k
         rows += [r for r in pts if r['_sgg']]
         print('위치 자료', os.path.basename(path), len(pts), '행')
+    adr = []
+    for path in a.addr:
+        part = load_addr(path)
+        print('주소 자료', os.path.basename(path), len(part), '행')
+        adr += part
+    for r in adr:
+        c = [k for k in SGG if city_in(r['sgg'], k)]
+        pref = next((v for k, v in FULL2SHORT.items() if r.get('addr', '').startswith(k)), '경기' if any(k.startswith('경기') for k in c) else '')
+        r['sido'] = next((k.split(' ')[0] for k in c if k.startswith(pref)), c[0].split(' ')[0] if c else '')
+    # 같은 구역이 여러 파일에 나오면 가장 최신 것을 쓰고, 빠진 면적·주소는 옛 자료에서 채움
+    adr.sort(key=lambda r: r['asOf'], reverse=True)
+    kept = []
+    for r in adr:
+        r['_k'] = keys(r['name'])
+        dup = next((x for x in kept if x['sgg'] == r['sgg'] and x['_k'] & r['_k']), None)
+        if dup:
+            for f in ('area', 'addr'):
+                if not dup.get(f) and r.get(f):
+                    dup[f] = r[f]
+        else:
+            kept.append(r)
+    rows += [r for r in kept if r['sido']]
     for r in rows:
         r['_k'] = keys(r['name'])
+    rows.sort(key=lambda r: r['asOf'], reverse=True)  # 최신 자료가 먼저 맞춰지게
     bysido = defaultdict(list)
     for r in rows:
         bysido[r['sido']].append(r)
+
+    def srclabel(row):
+        if row['src'] == 'seoul-xlsx':
+            return '서울시 정비사업 추진현황(%s)' % row['asOf']
+        if row['src'].startswith(('pts-', 'adr-')):
+            return '%s 정비사업 현황(%s)' % (row['sgg'], row['asOf'])
+        if row['src'] == 'molit-csv':
+            return '국토교통부 전국 도시정비사업 통합 데이터(2026.05 등록, 연 1회 갱신)'
+        return row['src']
 
     # 정비구역 경계
     polys_all = []
@@ -546,8 +662,7 @@ def main():
                 stats['dup'] += 1
                 continue
             used_rows.add(id(row))
-            label = '서울시 정비사업 추진현황(%s)' % row['asOf'] if row['src'] == 'seoul-xlsx' else (
-                '%s 정비사업 현황(%s)' % (row['sgg'], row['asOf']) if row['src'].startswith('pts-') else '국토교통부 전국 도시정비사업 통합 데이터(2026.05 등록, 연 1회 갱신)')
+            label = srclabel(row)
             note = label + ' 기준 단계예요. 최신 단계는 구청·조합에 확인하세요.'
             if row['hh']:
                 note += ' 공급 예정 %s세대.' % format(row['hh'], ',')
@@ -561,7 +676,7 @@ def main():
     # 이름이 없는 경계: (가) 서울 엑셀 구역지정 고시일과 같은 날 고시된 경계, (나) 위치 자료의 점이 안에 들어가는 경계
     def make(i, s, row, how):
         used_rows.add(id(row))
-        if row['src'].startswith('pts-'):
+        if row['src'].startswith(('pts-', 'adr-')):
             # 같은 구역이 이미 있으면(이름이 같으면) 경계만 보태고 끝
             same = next((z for z in zones + auto if z['sgg'] == row['_sgg'] and (z.get('_k') or keys(z['name'])) & row['_k']), None)
             if same:
@@ -571,14 +686,13 @@ def main():
                     same['_polys'] = s['polys']; stats['merged'] += 1
                 return
             # 더 최신인 단계표(국토부·서울)에 같은 이름이 있으면 그 단계를 씀
-            newer = next((r for r in rows if not r['src'].startswith('pts-') and id(r) not in used_rows and r['sido'] == row['sido']
+            newer = next((r for r in rows if not r['src'].startswith(('pts-', 'adr-')) and r['asOf'] >= row['asOf'] and id(r) not in used_rows and r['sido'] == row['sido']
                           and r['_k'] & row['_k'] and compact(r['sgg']) and compact(r['sgg'])[:2] in compact(row['_sgg'])), None)
             if newer:
                 used_rows.add(id(newer))
-                row = dict(newer, _sgg=row['_sgg'], lon=row['lon'], lat=row['lat'])
-                how = '위치는 시 정비사업 현황 좌표'
-        src_label = {'seoul-xlsx': '서울시 정비사업 추진현황(%s)' % row['asOf'], 'molit-csv': '국토교통부 전국 도시정비사업 통합 데이터'}.get(
-            row['src'], ('%s 정비사업 현황(%s)' % (row['sgg'], row['asOf'])) if row['src'].startswith('pts-') else row['src'])
+                row = dict(newer, _sgg=row['_sgg'], **({'lon': row['lon'], 'lat': row['lat']} if 'lon' in row else {}))
+                how = '위치는 ' + ('시 정비사업 현황 좌표' if 'lon' in row else '시 정비사업 현황 면적·주소')
+        src_label = srclabel(row)
         note = src_label + ' 기준 단계예요(' + how + '). 최신 단계는 구청·조합에 확인하세요.'
         if row.get('hh'):
             note += ' 공급 예정 %s세대.' % format(row['hh'], ',')
@@ -589,6 +703,57 @@ def main():
         else:
             d['_pt'] = (row['lon'], row['lat'])
         auto.append(d); stats[row['src']] += 1
+    # 면적으로 맞추기: 주소·면적만 있는 목록의 구역을, 같은 시의 이름 없는 경계 가운데 넓이가 가장 비슷한 것과 연결
+    AREA_TOL = 0.06
+    area_link = {}
+    pairs = []
+    cen = {i: centroid_ll(s['polys']) for i, s in unres}
+    far = lambda i, j: math.hypot((cen[i][0] - cen[j][0]) * 88000, (cen[i][1] - cen[j][1]) * 110000) > 400  # 같은 자리에 겹친 경계는 한 곳으로 봄
+    admin = {}  # 행정동 모양(캐시)
+    stem = lambda n: re.sub(r'[0-9·ㆍ제]*(동|읍|면|가|리)$', '', n)
+
+    def admin_at(i, s):
+        code = SGG[s['sgg']]['code']
+        if code not in admin:
+            admin[code] = [(d['properties']['name'], rings(d['geometry'])) for d in sub if d['properties']['code'].startswith(code)]
+        for n, pl in admin[code]:
+            if in_polys(cen[i][0], cen[i][1], pl):
+                return n
+        return ''
+    adm_of = {i: admin_at(i, s) for i, s in unres}
+    if os.environ.get('ZDEBUG'):
+        print('ADM', [(s['sgg'], SGG[s['sgg']]['code'], cen[i], adm_of[i]) for i, s in unres if '군포' in s['sgg']][:4])
+    for i, s in unres:
+        A = area_m2(s['polys'])
+        for r in rows:
+            if r.get('area') and r['src'].startswith('adr-') and id(r) not in used_rows and r['sido'] == s['sgg'].split(' ')[0] and city_in(r['sgg'], s['sgg']):
+                e = abs(A / r['area'] - 1)
+                toks = {stem(t) for t in re.findall(r'[가-힣0-9]+(?:동|읍|면|가|리)(?![가-힣])', r.get('addr', ''))}
+                dok = bool(adm_of[i]) and stem(adm_of[i]) in toks
+                if e <= (0.10 if dok else AREA_TOL):
+                    pairs.append((e, i, id(r), r, dok))
+    # 주소의 동이 맞는 후보가 하나라도 있으면 그 후보들만 남김
+    has_dok = {x[2] for x in pairs if x[4]}
+    pairs = [x for x in pairs if x[4] or x[2] not in has_dok]
+    pairs.sort(key=lambda x: x[0])
+    taken_b, taken_r = set(), set()
+    for e, i, rid, r, dok in pairs:
+        if i in taken_b or rid in taken_r:
+            continue
+        # 후보가 비슷하게 가까운 다른 경계(또는 다른 구역)도 있으면 헷갈리니 건너뜀
+        rivals = [x for x in pairs if x[2] == rid and x[1] != i and x[1] not in taken_b and x[0] < max(e * 2, 0.01) and far(i, x[1])]
+        rivals_b = [x for x in pairs if x[1] == i and x[2] != rid and x[2] not in taken_r and x[0] < max(e * 2, 0.01)]
+        if rivals or rivals_b:
+            if os.environ.get('ZDEBUG'):
+                print('AMBIG', r['name'], r['addr'][-20:], round(e, 3), adm_of[i], [(round(x[0], 3), adm_of[x[1]], x[3]['name']) for x in rivals + rivals_b][:4])
+            stats['area_ambiguous'] += 1
+            continue
+        taken_b.add(i); taken_r.add(rid); area_link[i] = r
+    if os.environ.get('ZDEBUG'):
+        for r in rows:
+            if r.get('area') and r['src'].startswith('adr-') and id(r) not in taken_r and id(r) not in used_rows and not any(city_in(r['sgg'], z['sgg']) and (z.get('_k') or keys(z['name'])) & r['_k'] for z in zones + auto):
+                cs = sorted((abs(area_m2(s['polys']) / r['area'] - 1), i) for i, s in unres if city_in(r['sgg'], s['sgg']))[:3]
+                print('UNLINKED', r['sgg'], r['name'], r['stage'], int(r['area']), r['addr'][:25], [(round(e, 3), i in taken_b) for e, i in cs])
     for i, s in unres:
         nd = s['rec'].get('NTFDATE', '')
         row = None
@@ -601,6 +766,9 @@ def main():
             c = [r for r in rows if 'lon' in r and id(r) not in used_rows and r['_sgg'] == s['sgg'] and in_polys(r['lon'], r['lat'], s['polys'])]
             row = c[0] if len(c) == 1 else None
             how = '위치 좌표로 경계 연결'
+        if not row and i in area_link and id(area_link[i]) not in used_rows:
+            row = area_link[i]; row['_sgg'] = s['sgg']
+            how = '구역 면적으로 경계 연결'
         if row and row['stage']:
             make(i, s, row, how)
         else:
@@ -608,6 +776,42 @@ def main():
     for r in rows:  # 경계와 연결되지 않은 위치 자료는 점으로
         if 'lon' in r and id(r) not in used_rows and not any(z['sgg'] == r['_sgg'] and (z.get('_k') or keys(z['name'])) & r['_k'] for z in zones + auto):
             make(None, None, r, '좌표 위치')
+    # 경계가 없는 주소 자료: 주소의 동이 행정동과 맞으면 그 동 위치에 점으로 (동 단위 위치라서 안내 문구를 붙임)
+    adm_all = {}
+    for k, v in SGG.items():
+        adm_all[k] = [d['properties']['name'] for d in sub if d['properties']['code'].startswith(v['code'])]
+    dong_cnt = defaultdict(int)
+    placed = []
+    for r in rows:
+        if not r['src'].startswith('adr-') or id(r) in used_rows or not r['stage']:
+            continue
+        if any(city_in(r['sgg'], z['sgg']) and (z.get('_k') or keys(z['name'])) & r['_k'] for z in zones + auto):
+            continue
+        toks = [stem(t) for t in re.findall(r'[가-힣0-9]+(?:동|읍|면|가|리)(?![가-힣])', r.get('addr', ''))]
+        toks = [t for t in toks if len(t) >= 2 and not t.endswith('시')]
+        gus = re.findall(r'[가-힣]+구', r.get('addr', ''))
+        best = None
+        for k in SGG:
+            if r['sido'] != k.split(' ')[0] or not city_in(r['sgg'], k) or (gus and k.split(' ')[-1] not in gus and k.split(' ')[-1].endswith('구')):
+                continue
+            for t in toks:
+                m = [n for n in adm_all[k] if stem(n) == t]
+                if m:
+                    best = (k, m, t); break
+            if best:
+                break
+        if best:
+            placed.append((r, best))
+            dong_cnt[(best[0], best[2])] += 1
+    for r, (k, m, t) in placed:
+        if dong_cnt[(k, t)] > 4:  # 한 동에 구역이 너무 몰리면 주소 자료가 믿기 어려워 점을 찍지 않음
+            stats['crowded_skip'] += 1
+            continue
+        used_rows.add(id(r))
+        note = srclabel(r) + ' 기준 단계예요(경계 자료에 없어 %s 위치로 표시). 정확한 위치는 구청·조합에 확인하세요.' % m[0]
+        auto.append(dict(id='d%d' % len(auto), sgg=k, name=r['name'], type=r['type'], stage=r['stage'], dongs=sorted(set(m)),
+                         note=note, asOf=r['asOf'], src=[r['src']], stale=False))
+        stats['adr_dong'] += 1
     zones = [z for z in zones] + auto
     print('경계 %d개 / 자료별 구역: %s / 이름·단계 없는 경계 %d, 중복 %d' % (
         len(polys_all), {k: v for k, v in stats.items() if k not in ('outline_only', 'dup')}, stats['outline_only'], stats['dup']))
@@ -680,6 +884,16 @@ def main():
         when = '%s-%s-%s' % m.groups() if m else ''
         idx['sources']['pts-' + stem] = {'tier': 1, 'publisher': '%s (%s 기준)' % (city or '시군', when), 'title': '%s 정비사업 현황' % city,
                                          'url': POINTS_URL.get(stem.split('_')[0], 'https://www.data.go.kr')}
+    for path in a.addr:
+        stem = os.path.splitext(os.path.basename(path))[0]
+        m = re.search(r'(20\d{2})(\d{2})(\d{2})', stem)
+        rr = [r for r in rows if r['src'] == 'adr-' + stem]
+        city = rr[0]['sgg'] if rr else ''
+        if not city:
+            city = CITY_OF.get(stem.split('_')[0], '경기도')
+        when = '%s-%s-%s' % m.groups() if m else ''
+        idx['sources']['adr-' + stem] = {'tier': 1, 'publisher': '%s (%s 기준)' % (city, when), 'title': '%s 정비사업 현황' % city,
+                                         'url': 'https://www.data.go.kr'}
     for code, (sname, fname) in SIDO.items():
         if sname not in files:
             continue
