@@ -142,7 +142,50 @@
     "label": "그 밖의 지역"
    }
   },
-  "smallNote": "주택임대차보호법 시행령(2023.2.21 개정) 현행 기준이에요. 실제로는 그 집의 가장 오래된 담보권(근저당 등)이 설정된 날의 기준이 적용돼서 더 낮을 수 있어요. 최우선변제액은 낙찰가의 절반을 넘을 수 없어요."
+  "smallNote": "주택임대차보호법 시행령(2023.2.21 개정) 현행 기준이에요. 실제로는 그 집의 가장 오래된 담보권(근저당 등)이 설정된 날의 기준이 적용돼서 더 낮을 수 있어요. 최우선변제액은 낙찰가의 절반을 넘을 수 없어요.",
+  "trend": {
+   "region": "서울",
+   "unit": "아파트 낙찰가율(%)",
+   "note": "지지옥션 월간 보고서에서 확인한 달만 넣었어요.",
+   "points": [
+    [
+     "1월",
+     107.8,
+     "newsis-auction-2601"
+    ],
+    [
+     "3월",
+     99.3,
+     "newsis-auction-2603"
+    ],
+    [
+     "7월",
+     101.0,
+     "heraldk-auction-2608"
+    ],
+    [
+     "8월",
+     97.0,
+     "heraldk-auction-2608"
+    ],
+    [
+     "9월",
+     94.7,
+     "inews-auction-2609"
+    ],
+    [
+     "10월",
+     100.1,
+     "fnnews-auction-2610"
+    ]
+   ]
+  },
+  "seoulWin": {
+   "v": 21.8,
+   "when": "2026년 10월",
+   "src": "fnnews-auction-2610",
+   "note": "서울 아파트 낙찰률(경매에 나온 물건 중 실제 팔린 비율)"
+  }
  },
  "links": [
   {
@@ -160,6 +203,11 @@
    "name": "대법원 법원경매정보",
    "what": "지역별 경매 물건, 매각기일, 매각물건명세서·감정평가서",
    "url": "https://www.courtauction.go.kr"
+  },
+  {
+   "name": "온비드 (공매)",
+   "what": "한국자산관리공사(캠코)가 하는 공매 물건. 법원경매와 다른 제도예요",
+   "url": "https://www.onbid.co.kr"
   },
   {
    "name": "대법원 인터넷등기소",
@@ -250,6 +298,36 @@
    "publisher": "서울시 정비사업 정보몽땅",
    "title": "정비사업 정보몽땅 소개 (추정 분담금 조회)",
    "url": "https://cleanup.seoul.go.kr/cleanup/view/cleanupSumry.do"
+  },
+  "newsis-auction-2601": {
+   "tier": 2,
+   "publisher": "뉴시스 (2026-02-05, 지지옥션 인용)",
+   "title": "서울 아파트 경매 낙찰가율 107.8%",
+   "url": "https://www.newsis.com/view/NISX20260205_0003504361"
+  },
+  "newsis-auction-2603": {
+   "tier": 2,
+   "publisher": "뉴시스 (2026-04-08, 지지옥션 인용)",
+   "title": "서울 아파트 낙찰가율 99.3%, 반년 만에 100% 밑돎",
+   "url": "https://www.newsis.com/view/NISX20260408_0003582837"
+  },
+  "heraldk-auction-2608": {
+   "tier": 2,
+   "publisher": "헤럴드경제 (2026-09-08, 지지옥션 인용)",
+   "title": "8월 서울 아파트 낙찰가율 97.0%(7월 101.0%)",
+   "url": "https://www.heraldk.com/article/2026090718423474722"
+  },
+  "inews-auction-2609": {
+   "tier": 2,
+   "publisher": "아이뉴스24 (2026-10, 지지옥션 인용)",
+   "title": "9월 서울 아파트 경매 낙찰가율 94.7%",
+   "url": "https://inews24.com/view/2012732"
+  },
+  "fnnews-auction-2610": {
+   "tier": 2,
+   "publisher": "파이낸셜뉴스 (2026-11-05, 지지옥션 인용)",
+   "title": "10월 서울 낙찰가율 100.1%, 낙찰률 21.8%",
+   "url": "https://www.fnnews.com/news/202611051354330255"
   }
  }
 }
