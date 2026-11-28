@@ -786,13 +786,13 @@ function priceSec(u){const P=D.pr,L=P.local,r=u.region&&L.regions[u.region]?u.re
   if(rk){h+=RT?'<div class="ptiles rv">'+[[pre+'아파트 전세 평균',RT.jeonse],[pre+'월세 평균 (월)',RT.mrent],[pre+'월세 보증금 평균',RT.mdep]].filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div>':'<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 아파트 전·월세 평균 금액은 공개된 최신 자료를 찾지 못했어요. 아래 실거래 평균(배포 버전)이나 네이버 부동산 매물로 확인하세요.</p>';
     h+='<div id="live" class="rv" style="margin-top:12px"></div><details class="fold rv"><summary>참고: '+esc(nm)+' 매매 시세</summary><div class="ptiles">'+T.filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div></details>';
     const ids=[...new Set([...(RT?Object.values(RT).map(o=>o.src):[]),...P.sido.src])];
-    h+='<details class="fold rv"><summary>실거래가·매물 사이트 바로가기</summary><div class="card">'+P.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>'+srcHtml(ids)+'</section>';return h}
+    h+='<details class="fold rv"><summary>실거래가·통계 사이트 바로가기</summary><div class="card">'+P.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>'+srcHtml(ids)+'</section>';return h}
   h+='<div class="ptiles rv">'+T.filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div>';
-  if(miss.length)h+='<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 '+esc(miss.join(', '))+' 평균은 공개된 최신 자료를 찾지 못했어요. 대장아파트나 관심 단지는 KB부동산에서 확인하세요.</p>';
+  if(miss.length)h+='<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 '+esc(miss.join(', '))+' 평균은 공개된 최신 자료를 찾지 못했어요. 대장아파트나 관심 단지는 위 네이버 부동산에서 단지 이름으로 확인하세요.</p>';
   h+='<div id="live" class="rv" style="margin-top:12px"></div>';
-  if(R0.lead)h+='<div class="card lead rv"><span class="badge b-ok">대장아파트</span><h3>'+esc(R0.lead.name)+'</h3><p class="sub" style="margin:0">'+esc(R0.lead.info)+' (KB부동산 월간 선도아파트, 2026년 7월)</p><a class="lnk" href="https://kbland.kr" target="_blank" rel="noopener"><span><b>KB부동산에서 현재 시세 보기</b><span>검색창에 단지 이름을 입력하세요</span></span>'+EXT+'</a></div>';
+  if(R0.lead)h+='<div class="card lead rv"><span class="badge b-ok">대장아파트</span><h3>'+esc(R0.lead.name)+'</h3><p class="sub" style="margin:0">'+esc(R0.lead.info)+' (KB부동산 월간 선도아파트, 2026년 7월)</p><a class="lnk" href="https://m.land.naver.com/search/result/'+encodeURIComponent(R0.lead.name)+'" target="_blank" rel="noopener"><span><b>네이버 부동산에서 이 단지 보기</b><span>매물·호가와 단지 정보를 한곳에서 봐요</span></span>'+EXT+'</a></div>';
   const ids=[...new Set(['allinfo-avg',...Object.values(R0).map(o=>o&&o.src).filter(Boolean),...P.sido.src])];
-  h+='<details class="fold rv"><summary>실거래가·매물 사이트 바로가기</summary><div class="card">'+P.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>'+srcHtml(ids)+'</section>';
+  h+='<details class="fold rv"><summary>실거래가·통계 사이트 바로가기</summary><div class="card">'+P.links.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>'+srcHtml(ids)+'</section>';
   return h}
 
 /* ---------- 사기 예방 ---------- */

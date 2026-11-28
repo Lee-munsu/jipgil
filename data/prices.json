@@ -287,18 +287,6 @@
    "what": "주간·월간 가격지수 원문 통계",
    "url": "https://www.reb.or.kr/r-one",
    "tier": 1
-  },
-  {
-   "name": "KB부동산",
-   "what": "KB시세, 매물, 단지 정보",
-   "url": "https://kbland.kr",
-   "tier": 2
-  },
-  {
-   "name": "네이버 부동산",
-   "what": "매물 검색, 단지별 호가",
-   "url": "https://land.naver.com",
-   "tier": 2
   }
  ],
  "local": {
