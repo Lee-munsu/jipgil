@@ -1,0 +1,23 @@
+name: Jipgil municipal source check
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/jipgil_check_public_sources.py
+      - .github/workflows/jipgil-source-check.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public source pages
+        run: python3 scripts/jipgil_check_public_sources.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: municipal-source-check
+          path: source-check.json
+          retention-days: 7
