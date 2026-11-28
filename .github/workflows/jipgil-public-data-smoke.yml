@@ -1,11 +1,6 @@
 name: Jipgil public data smoke test
 on:
   workflow_dispatch:
-    inputs:
-      endpoint:
-        description: Official odcloud API endpoint from Swagger (without query)
-        required: true
-        type: string
 permissions:
   contents: read
 jobs:
@@ -15,14 +10,13 @@ jobs:
     steps:
       - env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
-          ENDPOINT: ${{ inputs.endpoint }}
         run: |
           python - <<'PY'
           import os, re, urllib.request, urllib.parse, urllib.error, json
           key = os.environ.get("DATA_GO_KR_API_KEY")
           if not key:
               raise SystemExit("Secret missing")
-          endpoint = os.environ["ENDPOINT"].strip()
+          endpoint = "https://api.odcloud.kr/api/15160169/v1/uddi:4d7f16a9-b0fd-4d07-b266-d0ad82aeaf34"
           if not re.fullmatch(r"https://api\.odcloud\.kr/api/15160169/v1/uddi:[a-fA-F0-9-]+", endpoint):
               raise SystemExit("Invalid national dataset endpoint")
           class NoRedirect(urllib.request.HTTPRedirectHandler):
