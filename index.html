@@ -284,6 +284,18 @@ details.vf>p{margin:6px 0 2px 24px}
 .lad{margin:10px 0 6px}.lt{position:relative;height:10px;border-radius:5px;background:var(--soft);margin:10px 6px}.lz{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--g1);opacity:.35}
 .lp{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}.p1{background:var(--mute)}.p2{background:var(--g2)}.p3{background:var(--coral)}.p4{background:var(--g1)}
 .ll{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.ll li{display:flex;align-items:center;gap:8px;font-size:13px}.ll .lp{position:static;margin:0;flex:none;width:12px;height:12px;border:0;box-shadow:none}.ll span{flex:1;color:var(--mute)}.ll b{white-space:nowrap}
+/* price map */
+.pmh-b{fill:var(--card)}.pmh-l{stroke:var(--line);stroke-width:2.2}:root{--pm-zero:color-mix(in srgb,var(--mute) 35%,var(--card))}
+.pminfo b.na{font-size:14px;font-weight:700;color:var(--mute)}
+.pm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pm-h h3{margin:0;font-size:17px}.pm-h small{font-size:12px;color:var(--mute);font-weight:500}
+.pm-v{margin-top:8px}
+.pmsvg{margin:10px auto 0;max-width:420px}.pmsvg svg{display:block;width:100%;height:auto}
+.pmsvg path[data-pma]{stroke:color-mix(in srgb,var(--mute) 45%,var(--card));stroke-width:.8;cursor:pointer;transition:fill .3s}
+.pmsvg path[data-pma]:focus{outline:none;stroke:var(--ink);stroke-width:1.6}
+.pmsvg .selo{fill:none;stroke:var(--ink);stroke-width:2;pointer-events:none}
+.pml{font:700 9px "Gothic A1",sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:2.2px;stroke-opacity:.7}
+.pminfo{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;background:var(--soft);border-radius:14px;padding:10px 14px;margin:10px 0 6px}.pminfo span{font-weight:800}.pminfo b{font-size:18px;font-weight:800}
+.pmleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute)}.pmleg i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.pmleg .u{background:var(--coral)}.pmleg .d{background:var(--blue)}.pmleg .n{background:repeating-linear-gradient(45deg,var(--line) 0 2px,var(--card) 2px 4px);box-shadow:inset 0 0 0 1px var(--line)}.pmleg .z{background:var(--pm-zero)}.pmleg .t{margin-left:auto}
 /* pages */
 [hidden]{display:none!important}
 .paged section.blk{padding-top:14px;min-height:calc(100vh - 220px)}
@@ -813,13 +825,45 @@ const cls=v=>v>0?'up':v<0?'dn':'';
 function dvRows(obj,me){const e=Object.entries(obj).sort((a,b)=>b[1]-a[1]);const mx=Math.max(...e.map(x=>Math.abs(x[1])),.05);
   return e.map(([k,v])=>'<div class="dv'+(k===me?' me':'')+'"><span class="lab">'+esc(k)+(k===me?' (내 지역)':'')+'</span><div class="track"><i class="'+(v>0?'u':v<0?'d':'z')+'" style="'+(v>=0?'left':'right')+':50%;--w:'+Math.max(Math.abs(v)/mx*50,.8).toFixed(1)+'%"></i></div><b class="'+cls(v)+'">'+pct(v)+'</b></div>').join('')}
 let prMode='sale';
+/* ---------- 시세 지도 ---------- */
+let PM=null,PMS={k:'sale',v:'sido',sel:null};
+const PM_SMALL=['서울','인천','대전','광주','대구','울산','부산','세종'];
+function pmLoad(){return PM?Promise.resolve(PM):fetch('data/pricemap.json').then(r=>r.ok?r.json():null).then(j=>(PM=j)).catch(()=>null)}
+function pmCard(u){const sg=u.region==='서울',gu=u.district?u.district.replace(/구$/,''):'';
+  PMS={k:'sale',v:sg?'seoul':'sido',sel:sg&&gu?gu:(u.region&&u.region!=='기타'?u.region:null),gu:gu,rg:u.region};
+  return '<div class="card pmap rv" id="pmap"><div class="pm-h"><h3>이번 주 아파트값 <small>지난주 대비</small></h3><div class="tog" role="group" aria-label="매매 또는 전세"><button type="button" data-pmk="sale" class="on" aria-pressed="true">매매</button><button type="button" data-pmk="jeonse" aria-pressed="false">전세</button></div></div>'+
+   (sg?'<div class="tog pm-v" role="group" aria-label="지도 범위"><button type="button" data-pmv="seoul" class="on" aria-pressed="true">서울 구별</button><button type="button" data-pmv="sido" aria-pressed="false">전국</button></div>':'')+
+   '<div id="pmsvg" class="pmsvg"><p class="sub" style="margin:0">지도를 불러오는 중이에요...</p></div><div id="pminfo" class="pminfo" aria-live="polite"></div>'+
+   '<div class="pmleg"><span><i class="u"></i>올랐어요</span><span><i class="d"></i>내렸어요</span><span><i class="z"></i>그대로</span><span><i class="n"></i>자료 없음</span><span class="t">지역을 누르면 숫자가 나와요</span></div>'+
+   '<details class="fold"><summary>순위로 보기</summary><div id="pmrank" class="in"></div></details>'+
+   '<p class="sub" style="margin:6px 0 0">'+esc(D.pr.title)+' · '+esc(D.pr.week)+'</p></div>'}
+function pmVals(v,k){const P=D.pr;return ((v==='seoul'?P.seoulGu:P.sido)||{})[k]||{}}
+function pmDraw(){const box=$('#pmsvg');if(!box)return;if(!PM){box.innerHTML='<p class="sub" style="margin:0">지도를 불러오지 못했어요. 아래 순위로 확인하세요.</p>';pmInfo();return}
+  const M=PM[PMS.v],vals=pmVals(PMS.v,PMS.k),mx=Math.max(.05,...Object.values(vals).map(Math.abs));
+  const col=v=>v==null?'url(#pmh)':v===0?'var(--pm-zero)':'color-mix(in srgb,'+(v>0?'var(--coral)':'var(--blue)')+' '+Math.round(30+70*Math.abs(v)/mx)+'%,var(--card))';
+  const lab=(k,a)=>(PMS.v==='sido'&&PM_SMALL.includes(k))?'':'<text x="'+a.x+'" y="'+a.y+'" class="pml'+(vals[k]!=null&&Math.abs(vals[k])/mx>.55?' on':'')+'">'+esc(k)+'</text>';
+  const ent=Object.entries(M.areas),sel=PMS.sel;
+  box.innerHTML='<svg viewBox="'+M.vb+'" role="group" aria-label="'+(PMS.v==='seoul'?'서울 구별':'전국 시도별')+' '+(PMS.k==='sale'?'매매':'전세')+' 변동 지도"><defs><pattern id="pmh" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="pmh-b"/><line x1="0" y1="0" x2="0" y2="5" class="pmh-l"/></pattern></defs>'+
+   ent.map(([k,a])=>'<path d="'+a.d+'" data-pma="'+esc(k)+'" tabindex="0" role="button" aria-label="'+esc(k)+' '+(vals[k]!=null?pct(vals[k]):'자료 없음')+'" style="fill:'+col(vals[k])+'"'+(k===sel?' class="sel"':'')+'></path>').join('')+
+   (sel&&M.areas[sel]?'<path d="'+M.areas[sel].d+'" class="selo" aria-hidden="true"></path>':'')+
+   ent.map(([k,a])=>lab(k,a)).join('')+'</svg>';
+  pmInfo();const rk=$('#pmrank');if(rk)rk.innerHTML=Object.keys(vals).length?dvRows(vals,PMS.v==='seoul'?PMS.gu:PMS.rg):'<p class="sub" style="margin:0">자료가 없어요.</p>'}
+function pmInfo(){const o=$('#pminfo');if(!o)return;const k=PMS.sel,P=D.pr;
+  if(!k){const g=l=>(P.summary.find(x=>x.label===l)||{}).value;o.innerHTML='<span>전국</span><b class="'+cls(g('전국 매매'))+'">매매 '+pct(g('전국 매매'))+'</b><b class="'+cls(g('전국 전세'))+'">전세 '+pct(g('전국 전세'))+'</b>';return}
+  const s=pmVals(PMS.v,'sale')[k],j=pmVals(PMS.v,'jeonse')[k],nb=(l,v)=>v==null?'<b class="na">'+l+' 자료 없음</b>':'<b class="'+cls(v)+'">'+l+' '+pct(v)+'</b>';
+  o.innerHTML='<span>'+esc(k+(PMS.v==='seoul'?'구':''))+(k===(PMS.v==='seoul'?PMS.gu:PMS.rg)?' (내 지역)':'')+'</span>'+nb('매매',s)+nb('전세',j)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pma]');if(a){PMS.sel=a.dataset.pma;pmDraw();return}
+  const b=e.target.closest('[data-pmk],[data-pmv]');if(!b)return;
+  if(b.dataset.pmk){PMS.k=b.dataset.pmk}else{PMS.v=b.dataset.pmv;PMS.sel=PMS.v==='seoul'?(R&&R.u.district?R.u.district.replace(/구$/,''):null):'서울'}
+  b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});pmDraw()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('[data-pma]')){e.preventDefault();PMS.sel=e.target.dataset.pma;pmDraw();const n=$('#pmsvg [data-pma="'+PMS.sel+'"]');if(n)n.focus()}});
 function priceSec(u){const P=D.pr,L=P.local,r=u.region&&L.regions[u.region]?u.region:'기타',R0=L.regions[r];
   const ms=P.sido.sale[r],mj=P.sido.jeonse[r];const nm=r==='기타'?'전국':r;
   const tile=(lab,o)=>'<div class="ptile'+(o?'':' none')+'"><span>'+esc(lab)+'</span><b>'+(o?esc(o.v):'자료 없음')+'</b>'+(o?'<small>'+esc(o.when)+'</small>':'<small>공개된 최신 자료를 찾지 못했어요</small>')+'</div>';
   const rk=mKind(u)!=='buy',RT=(L.rent||{})[r];
   let h='<section class="blk" id="s-price"><h2 class="h2 disp rv">'+esc(regionName(u)||nm)+' 아파트 '+(rk?'전·월세 ':'')+'시세</h2><p class="sub rv">'+esc(rk?'전세 보증금과 월세 평균, 그리고 매물을 바로 볼 수 있는 링크예요.':L.note)+'</p>'+naverCard(u);
   const pre=u.district?nm+' 전체 ':'';
-  h+='<div class="card rv"><div class="wk"><span>'+esc(pre)+'이번 주 매매</span><b class="'+cls(ms)+'">'+(r==='기타'?pct((P.summary.find(x=>x.label==='전국 매매')||{}).value):pct(ms))+'</b><span>'+esc(pre)+'전세</span><b class="'+cls(mj)+'">'+(r==='기타'?pct((P.summary.find(x=>x.label==='전국 전세')||{}).value):pct(mj))+'</b></div><p class="sub" style="margin:4px 0 0">'+esc(P.title)+' · '+esc(P.week)+' · 지난주 대비</p></div>';
+  h+=pmCard(u);
   const T=[[pre+'평균 거래가',R0.avg],[pre+'84㎡ (국민평형)',R0.p84],[pre+'59㎡ (소형)',R0.p59],[R0.newer&&R0.newer.label,R0.newer],[R0.older&&R0.older.label,R0.older]];const miss=[['84㎡',R0.p84],['59㎡',R0.p59],['연식별(신축·20년 넘은 아파트)',R0.newer]].filter(x=>!x[1]).map(x=>x[0]);
   if(rk){h+=RT?'<div class="ptiles rv">'+[[pre+'아파트 전세 평균',RT.jeonse],[pre+'월세 평균 (월)',RT.mrent],[pre+'월세 보증금 평균',RT.mdep]].filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div>':'<p class="sub rv" style="margin:8px 2px 0">'+esc(nm)+'의 아파트 전·월세 평균 금액은 공개된 최신 자료를 찾지 못했어요. 아래 실거래 평균(배포 버전)이나 네이버 부동산 매물로 확인하세요.</p>';
     h+='<div id="live" class="rv" style="margin-top:12px"></div><details class="fold rv"><summary>참고: '+esc(nm)+' 매매 시세</summary><div class="ptiles">'+T.filter(x=>x[1]).map(x=>tile(x[0],x[1])).join('')+'</div></details>';
@@ -920,7 +964,7 @@ function setFold(sec,closed,init){sec.classList.toggle('closed',closed);const b=
 /* ---------- 페이지 넘기기 ---------- */
 let PG=[],PGi=0;
 function pgName(sec){const d=(DOCKL||[]).find(x=>x[0]===sec.id);if(d)return d[1];const h=sec.querySelector('h2');const t=h?h.textContent.replace(/\s+/g,' ').trim():'';return t.length>12?t.slice(0,11)+'…':t}
-function paginate(){PG=$$('#app section.blk');document.body.classList.add('paged');const n=PG.length;
+function paginate(){if($('#pmap'))pmLoad().then(pmDraw);PG=$$('#app section.blk');document.body.classList.add('paged');const n=PG.length;
   PG.forEach((sec,i)=>{const nav=document.createElement('nav');nav.className='pager';nav.setAttribute('aria-label','페이지 이동');
     nav.innerHTML='<p class="pgc">'+(i+1)+' / '+n+' 페이지</p><div class="pgb">'+(i>0?'<button type="button" class="pv" data-pg="'+(i-1)+'"><small>이전</small><b>← '+esc(pgName(PG[i-1]))+'</b></button>':'')+(i<n-1?'<button type="button" class="nx" data-pg="'+(i+1)+'" aria-label="다음 페이지: '+esc(pgName(PG[i+1]))+'"><b>다음: '+esc(pgName(PG[i+1]))+' →</b></button>':'<button type="button" class="nx" data-pg="0"><b>처음 페이지로 ↺</b></button>')+'</div>';
     sec.appendChild(nav)});
