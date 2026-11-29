@@ -1,0 +1,1078 @@
+{
+ "asOf": "2026-11-28",
+ "note": "동 경계는 통계청 2013년 행정동 자료라 지금 이름·경계와 다를 수 있어요. 단계는 자료마다 기준일이 달라요(기사·고시로 직접 확인한 구역 > 서울시 2026년 6월 > 국토교통부 2026년 5월 등록 자료). 정확한 내용은 토지이음·시군구청·조합에서 확인하세요.",
+ "zones": [
+  {
+   "id": "hn3",
+   "name": "한남3구역",
+   "type": "redev",
+   "stage": "move",
+   "dongs": [
+    "한남동"
+   ],
+   "note": "서울 최대 재개발이에요. 2024년 12월 보도 기준 이주율 96%, 2026년 착공이 목표였어요. 그 뒤 단계가 더 나아갔을 수 있어요.",
+   "asOf": "2024-12",
+   "src": [
+    "fn-hannam3"
+   ],
+   "stale": true,
+   "sgg": "서울 용산구"
+  },
+  {
+   "id": "hn5",
+   "name": "한남5구역",
+   "type": "redev",
+   "stage": "plan",
+   "dongs": [
+    "한남동"
+   ],
+   "note": "조합원 분양신청이 시작됐어요(2026.09). 이어서 관리처분계획 단계로 가요.",
+   "asOf": "2026-09",
+   "src": [
+    "mtn-hannam5"
+   ],
+   "stale": false,
+   "sgg": "서울 용산구"
+  },
+  {
+   "id": "hgm",
+   "name": "한강맨션",
+   "type": "recon",
+   "stage": "mgmt",
+   "dongs": [
+    "이촌2동"
+   ],
+   "note": "관리처분인가 뒤 3년 넘게 멈췄다가 재시동(2026.09). 최고 59층 1,668가구로 계획을 새로 짰어요.",
+   "asOf": "2026-09",
+   "src": [
+    "guru-hangang"
+   ],
+   "stale": false,
+   "sgg": "서울 용산구"
+  },
+  {
+   "id": "sbg",
+   "name": "서빙고신동아",
+   "type": "recon",
+   "stage": "zone",
+   "dongs": [
+    "서빙고동"
+   ],
+   "note": "정비구역 지정 고시 2026.02.12. 신속통합기획 가이드라인이 확정돼 있어요.",
+   "asOf": "2026-02",
+   "src": [
+    "seoul-seobinggo"
+   ],
+   "stale": false,
+   "sgg": "서울 용산구"
+  },
+  {
+   "id": "hch",
+   "name": "효창공원앞역세권",
+   "type": "redev",
+   "stage": "zone",
+   "dongs": [
+    "효창동"
+   ],
+   "note": "정비구역 지정·정비계획 결정 2026.04.16(약 10.3만㎡). 장기전세주택 도시정비형 재개발이에요.",
+   "asOf": "2026-04",
+   "src": [
+    "seoul-hyochang"
+   ],
+   "stale": false,
+   "sgg": "서울 용산구"
+  },
+  {
+   "id": "ss1",
+   "name": "성수 1지구",
+   "type": "redev",
+   "stage": "union",
+   "dongs": [
+    "성수1가1동",
+    "성수1가2동"
+   ],
+   "note": "GS건설 선정. 최고 69층 3,014가구 계획. 성수전략정비구역은 4개 지구로 나뉘어 있고, 4곳 모두 시공사가 정해졌어요. 사업시행인가 여부는 지구마다 직접 확인하세요.",
+   "asOf": "2026-09",
+   "src": [
+    "tf-seongsu",
+    "guru-seongsu"
+   ],
+   "stale": false,
+   "sgg": "서울 성동구"
+  },
+  {
+   "id": "ss2",
+   "name": "성수 2지구",
+   "type": "redev",
+   "stage": "union",
+   "dongs": [
+    "성수2가1동"
+   ],
+   "note": "DL이앤씨가 우선협상대상자로 선정(2026.09). 성수전략정비구역은 4개 지구로 나뉘어 있고, 4곳 모두 시공사가 정해졌어요. 사업시행인가 여부는 지구마다 직접 확인하세요.",
+   "asOf": "2026-09",
+   "src": [
+    "tf-seongsu",
+    "guru-seongsu"
+   ],
+   "stale": false,
+   "sgg": "서울 성동구"
+  },
+  {
+   "id": "ss3",
+   "name": "성수 3지구",
+   "type": "redev",
+   "stage": "union",
+   "dongs": [
+    "성수1가2동",
+    "성수1가1동"
+   ],
+   "note": "삼성물산 선정. 성수전략정비구역은 4개 지구로 나뉘어 있고, 4곳 모두 시공사가 정해졌어요. 사업시행인가 여부는 지구마다 직접 확인하세요.",
+   "asOf": "2026-09",
+   "src": [
+    "tf-seongsu",
+    "guru-seongsu"
+   ],
+   "stale": false,
+   "sgg": "서울 성동구"
+  },
+  {
+   "id": "ss4",
+   "name": "성수 4지구",
+   "type": "redev",
+   "stage": "union",
+   "dongs": [
+    "성수2가3동",
+    "성수2가1동"
+   ],
+   "note": "롯데건설 선정. 2031년 착공이 목표예요. 성수전략정비구역은 4개 지구로 나뉘어 있고, 4곳 모두 시공사가 정해졌어요. 사업시행인가 여부는 지구마다 직접 확인하세요.",
+   "asOf": "2026-09",
+   "src": [
+    "tf-seongsu",
+    "hk-seongsu4"
+   ],
+   "stale": false,
+   "sgg": "서울 성동구"
+  },
+  {
+   "id": "nr1",
+   "name": "노량진1구역",
+   "type": "redev",
+   "stage": "mgmt",
+   "dongs": [
+    "노량진1동"
+   ],
+   "note": "관리처분인가 2024년, 2026년 착공 예정으로 보도됐어요. 그 뒤 진행은 확인이 필요해요.",
+   "asOf": "2026-03",
+   "src": [
+    "seoul-noryangjin1",
+    "tf-noryangjin"
+   ],
+   "stale": true,
+   "sgg": "서울 동작구"
+  },
+  {
+   "id": "nr6",
+   "name": "노량진6구역",
+   "type": "redev",
+   "stage": "build",
+   "dongs": [
+    "노량진1동",
+    "노량진2동"
+   ],
+   "note": "2026년 4월 일반분양 예정으로 보도됐어요. 노량진뉴타운 8개 구역 중 7곳이 관리처분인가를 받았어요.",
+   "asOf": "2026-03",
+   "src": [
+    "tf-noryangjin"
+   ],
+   "stale": false,
+   "sgg": "서울 동작구"
+  },
+  {
+   "id": "hs11",
+   "name": "흑석11구역",
+   "type": "redev",
+   "stage": "build",
+   "dongs": [
+    "흑석동"
+   ],
+   "note": "일반분양(써밋더힐)을 앞두고 있다고 보도됐어요(2026.03).",
+   "asOf": "2026-03",
+   "src": [
+    "tf-heukseok"
+   ],
+   "stale": false,
+   "sgg": "서울 동작구"
+  },
+  {
+   "id": "hs204",
+   "name": "흑석동 204-104 일대",
+   "type": "redev",
+   "stage": "pre",
+   "dongs": [
+    "흑석동"
+   ],
+   "note": "2014년 정비구역이 해제됐다가 다시 추진돼요. 2026.10 신속통합기획이 확정됐고, 최고 23층 817세대 안팎 계획이에요.",
+   "asOf": "2026-10",
+   "src": [
+    "etoday-heukseok204"
+   ],
+   "stale": false,
+   "sgg": "서울 동작구"
+  },
+  {
+   "id": "sd17",
+   "name": "사당17구역",
+   "type": "redev",
+   "stage": "zone",
+   "dongs": [
+    "사당1동",
+    "사당2동",
+    "사당3동",
+    "사당4동",
+    "사당5동"
+   ],
+   "note": "정비구역 결정 고시 2026.01.22.",
+   "asOf": "2026-01",
+   "src": [
+    "seoul-sadang17"
+   ],
+   "stale": false,
+   "sgg": "서울 동작구"
+  },
+  {
+   "id": "sd419",
+   "name": "사당동 419-1 일대",
+   "type": "redev",
+   "stage": "pre",
+   "dongs": [
+    "사당1동",
+    "사당2동",
+    "사당3동",
+    "사당4동",
+    "사당5동"
+   ],
+   "note": "신속통합기획 후보지(2025.08.27 선정). 설계 용역이 진행 중이에요.",
+   "asOf": "2026-09",
+   "src": [
+    "seoul-sadang419"
+   ],
+   "stale": false,
+   "sgg": "서울 동작구"
+  },
+  {
+   "id": "em",
+   "name": "은마아파트",
+   "type": "recon",
+   "stage": "plan",
+   "dongs": [
+    "대치1동",
+    "대치2동",
+    "대치4동"
+   ],
+   "note": "사업시행계획인가 2026.07.02. 최고 49층 5,850가구, 2028년 착공이 목표예요.",
+   "asOf": "2026-07",
+   "src": [
+    "gn-eunma"
+   ],
+   "stale": false,
+   "sgg": "서울 강남구"
+  },
+  {
+   "id": "ag2",
+   "name": "압구정2구역",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "압구정동"
+   ],
+   "note": "통합심의를 통과했어요(2026.07.02). 압구정 특별계획구역 중 첫 번째예요.",
+   "asOf": "2026-07",
+   "src": [
+    "tf-gangnam"
+   ],
+   "stale": false,
+   "sgg": "서울 강남구"
+  },
+  {
+   "id": "ag345",
+   "name": "압구정3·4·5구역",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "압구정동"
+   ],
+   "note": "정비계획 결정이 끝났고 시공자 선정을 진행 중이에요(2026.02 기준).",
+   "asOf": "2026-02",
+   "src": [
+    "gn-visit"
+   ],
+   "stale": false,
+   "sgg": "서울 강남구"
+  },
+  {
+   "id": "gp5",
+   "name": "개포주공5단지",
+   "type": "recon",
+   "stage": "move",
+   "dongs": [
+    "개포1동",
+    "개포2동",
+    "개포4동"
+   ],
+   "note": "이주가 진행 중이에요(2026.02 기준).",
+   "asOf": "2026-02",
+   "src": [
+    "gn-visit"
+   ],
+   "stale": false,
+   "sgg": "서울 강남구"
+  },
+  {
+   "id": "gp67",
+   "name": "개포주공6·7단지",
+   "type": "recon",
+   "stage": "plan",
+   "dongs": [
+    "개포1동",
+    "개포2동",
+    "개포4동"
+   ],
+   "note": "관리처분계획을 준비 중이에요(2026.02 기준).",
+   "asOf": "2026-02",
+   "src": [
+    "gn-visit"
+   ],
+   "stale": false,
+   "sgg": "서울 강남구"
+  },
+  {
+   "id": "md2",
+   "name": "목동 2단지",
+   "type": "recon",
+   "stage": "zone",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "정비구역 지정 완료, 최고 49층 3,300가구 계획(2026.03 기준).",
+   "asOf": "2026-03",
+   "src": [
+    "kb-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md3",
+   "name": "목동 3단지",
+   "type": "recon",
+   "stage": "comm",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "조합설립을 추진 중이에요(2026.09 기준).",
+   "asOf": "2026-09",
+   "src": [
+    "nt-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md4",
+   "name": "목동 4단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "조합설립을 마치고 시공사 입찰 중이에요(입찰 마감 11.16 예정).",
+   "asOf": "2026-10",
+   "src": [
+    "newsis-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md6",
+   "name": "목동 6단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "DL이앤씨가 시공사로 선정됐어요.",
+   "asOf": "2026-10",
+   "src": [
+    "newsis-mokdong",
+    "nt-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md7",
+   "name": "목동 7단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "조합설립인가 2026.07. 2,550가구에서 4,300가구대로 재건축을 계획해요.",
+   "asOf": "2026-07",
+   "src": [
+    "kb-mokdong",
+    "nt-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md8",
+   "name": "목동 8단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "대우건설이 우선협상대상자로 지정됐어요(2026.10).",
+   "asOf": "2026-10",
+   "src": [
+    "newsis-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md10",
+   "name": "목동 10단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "현대건설이 시공사로 선정됐어요.",
+   "asOf": "2026-10",
+   "src": [
+    "newsis-mokdong",
+    "nt-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md12",
+   "name": "목동 12단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "조합설립인가 2026.02. GS건설이 우선협상대상자예요.",
+   "asOf": "2026-10",
+   "src": [
+    "kb-mokdong",
+    "newsis-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md13",
+   "name": "목동 13단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "삼성물산이 우선협상대상자로 지정됐어요(2026.10).",
+   "asOf": "2026-10",
+   "src": [
+    "newsis-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "md14",
+   "name": "목동 14단지",
+   "type": "recon",
+   "stage": "zone",
+   "dongs": [
+    "목1동",
+    "목2동",
+    "목3동",
+    "목4동",
+    "목5동"
+   ],
+   "note": "정비계획 수립 단계(2026.03 기준). 대형 건설사들이 참여를 검토 중이에요(2026.09).",
+   "asOf": "2026-09",
+   "src": [
+    "kb-mokdong",
+    "nt-mokdong"
+   ],
+   "stale": false,
+   "sgg": "서울 양천구"
+  },
+  {
+   "id": "ud3",
+   "sgg": "부산 해운대구",
+   "name": "우동3구역",
+   "type": "redev",
+   "stage": "mgmt",
+   "dongs": [
+    "우1동",
+    "우2동"
+   ],
+   "note": "관리처분계획인가 고시(2026.05, 06.03 정정). 사업시행인가는 2025.02였어요.",
+   "asOf": "2026-06",
+   "src": [
+    "eum-udong3"
+   ],
+   "stale": false
+  },
+  {
+   "id": "js2",
+   "sgg": "부산 해운대구",
+   "name": "재송2구역",
+   "type": "recon",
+   "stage": "build",
+   "dongs": [
+    "재송1동",
+    "재송2동"
+   ],
+   "note": "일반분양(e편한세상 센텀 하이베뉴)을 앞두고 있다고 보도됐어요(2026.06).",
+   "asOf": "2026-06",
+   "src": [
+    "insight-jaesong2"
+   ],
+   "stale": false
+  },
+  {
+   "id": "gm5",
+   "sgg": "경기 광명시",
+   "name": "광명5구역",
+   "type": "redev",
+   "stage": "build",
+   "dongs": [
+    "광명1동",
+    "광명2동",
+    "광명3동",
+    "광명4동",
+    "광명5동",
+    "광명6동",
+    "광명7동"
+   ],
+   "note": "2027년 입주 예정(광명자이힐스테이트SK뷰). 광명뉴타운 11개 구역은 모두 분양을 마쳤어요.",
+   "asOf": "2026-02",
+   "src": [
+    "tf-gwangmyeong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "gm9",
+   "sgg": "경기 광명시",
+   "name": "광명9구역",
+   "type": "redev",
+   "stage": "build",
+   "dongs": [
+    "광명1동",
+    "광명2동",
+    "광명3동",
+    "광명4동",
+    "광명5동",
+    "광명6동",
+    "광명7동"
+   ],
+   "note": "2027년 입주 예정(광명롯데캐슬시그니처).",
+   "asOf": "2026-02",
+   "src": [
+    "tf-gwangmyeong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "gm11",
+   "sgg": "경기 광명시",
+   "name": "광명11구역",
+   "type": "redev",
+   "stage": "build",
+   "dongs": [
+    "광명1동",
+    "광명2동",
+    "광명3동",
+    "광명4동",
+    "광명5동",
+    "광명6동",
+    "광명7동"
+   ],
+   "note": "2029년 입주 예정(힐스테이트광명).",
+   "asOf": "2026-02",
+   "src": [
+    "tf-gwangmyeong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "gm12",
+   "sgg": "경기 광명시",
+   "name": "광명12구역",
+   "type": "redev",
+   "stage": "build",
+   "dongs": [
+    "광명1동",
+    "광명2동",
+    "광명3동",
+    "광명4동",
+    "광명5동",
+    "광명6동",
+    "광명7동"
+   ],
+   "note": "2029년 입주 예정(철산역자이).",
+   "asOf": "2026-02",
+   "src": [
+    "tf-gwangmyeong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "gm7",
+   "sgg": "경기 광명시",
+   "name": "광명7구역 (공공재개발)",
+   "type": "redev",
+   "stage": "union",
+   "dongs": [
+    "광명1동",
+    "광명2동",
+    "광명3동",
+    "광명4동",
+    "광명5동",
+    "광명6동",
+    "광명7동"
+   ],
+   "note": "정비구역 해제 뒤 공공재개발로 다시 추진해요. 사업시행자는 경기주택도시공사(GH)이고 시공사 입찰을 마감했어요(2026.02). 조합 대신 공공기관이 시행해서 조합설립 단계로 표시했어요.",
+   "asOf": "2026-02",
+   "src": [
+    "tf-gwangmyeong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "gm8",
+   "sgg": "경기 광명시",
+   "name": "광명8구역",
+   "type": "redev",
+   "stage": "pre",
+   "dongs": [
+    "광명1동",
+    "광명2동",
+    "광명3동",
+    "광명4동",
+    "광명5동",
+    "광명6동",
+    "광명7동"
+   ],
+   "note": "정비구역에서 해제됐다가 민간재개발로 다시 추진 중이에요. 조합설립 동의율 75%를 넘겼다고 보도됐어요(2026.02).",
+   "asOf": "2026-02",
+   "src": [
+    "tf-gwangmyeong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "cs7",
+   "sgg": "경기 광명시",
+   "name": "철산주공7단지",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "철산3동"
+   ],
+   "note": "조합설립인가 2026.04.29.",
+   "asOf": "2026-04",
+   "src": [
+    "gm-cheolsan"
+   ],
+   "stale": false
+  },
+  {
+   "id": "cs4",
+   "sgg": "경기 광명시",
+   "name": "철산주공4단지",
+   "type": "recon",
+   "stage": "comm",
+   "dongs": [
+    "철산3동"
+   ],
+   "note": "정비구역 지정 2025.08.04, 추진위원회 승인 2025.08.27.",
+   "asOf": "2026-04",
+   "src": [
+    "gm-cheolsan"
+   ],
+   "stale": false
+  },
+  {
+   "id": "yj",
+   "sgg": "경기 성남 분당구",
+   "name": "양지마을 (32구역)",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "수내1동"
+   ],
+   "note": "특별정비구역 지정(2026.01), 대신자산신탁 사업시행자 지정 고시(2026.07). 최고 37층 6,839세대 계획. 1기 신도시 선도지구(노후계획도시 특별법)라 조합 대신 신탁사·LH가 사업시행자를 맡아요. 사업시행자 지정을 조합설립 단계로 표시했어요. 성남시는 사업시행자 지정 고시 뒤 산 사람은 조합원 자격을 얻을 수 없다고 안내해요.",
+   "asOf": "2026-07",
+   "src": [
+    "dailian-yangji"
+   ],
+   "stale": false
+  },
+  {
+   "id": "sbm",
+   "sgg": "경기 성남 분당구",
+   "name": "시범단지 (23·S6 결합)",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "서현1동"
+   ],
+   "note": "한국자산신탁 사업시행자 지정(2026.06). 1기 신도시 선도지구(노후계획도시 특별법)라 조합 대신 신탁사·LH가 사업시행자를 맡아요. 사업시행자 지정을 조합설립 단계로 표시했어요. 성남시는 사업시행자 지정 고시 뒤 산 사람은 조합원 자격을 얻을 수 없다고 안내해요.",
+   "asOf": "2026-06",
+   "src": [
+    "ss-bundang"
+   ],
+   "stale": false
+  },
+  {
+   "id": "sbs",
+   "sgg": "경기 성남 분당구",
+   "name": "샛별마을 (31·S4 결합)",
+   "type": "recon",
+   "stage": "union",
+   "dongs": [
+    "분당동"
+   ],
+   "note": "하나자산신탁 사업시행자 지정(2026.06.26). 1기 신도시 선도지구(노후계획도시 특별법)라 조합 대신 신탁사·LH가 사업시행자를 맡아요. 사업시행자 지정을 조합설립 단계로 표시했어요. 성남시는 사업시행자 지정 고시 뒤 산 사람은 조합원 자격을 얻을 수 없다고 안내해요.",
+   "asOf": "2026-06",
+   "src": [
+    "ss-bundang"
+   ],
+   "stale": false
+  },
+  {
+   "id": "bp2",
+   "sgg": "인천 부평구",
+   "name": "부평2구역",
+   "type": "redev",
+   "stage": "mgmt",
+   "dongs": [
+    "부평1동",
+    "부평2동",
+    "부평3동",
+    "부평4동",
+    "부평5동",
+    "부평6동"
+   ],
+   "note": "관리처분계획 변경인가 고시(2026.09.21). 이미 관리처분 단계를 지났어요.",
+   "asOf": "2026-09",
+   "src": [
+    "eum-bupyeong2"
+   ],
+   "stale": false
+  },
+  {
+   "id": "bg5",
+   "sgg": "인천 부평구",
+   "name": "부개5구역",
+   "type": "redev",
+   "stage": "plan",
+   "dongs": [
+    "부개1동",
+    "부개2동",
+    "부개3동"
+   ],
+   "note": "사업시행계획인가 고시(2026.09.21).",
+   "asOf": "2026-09",
+   "src": [
+    "eum-bugae5"
+   ],
+   "stale": false
+  },
+  {
+   "id": "hsm",
+   "sgg": "인천 계양구",
+   "name": "효성새사미아파트",
+   "type": "recon",
+   "stage": "mgmt",
+   "dongs": [
+    "효성1동",
+    "효성2동"
+   ],
+   "note": "관리처분계획인가(2026.07). 이주·철거를 앞두고 있어요.",
+   "asOf": "2026-09",
+   "src": [
+    "kyeongin-hyoseong"
+   ],
+   "stale": false
+  },
+  {
+   "id": "dm5",
+   "sgg": "대전 서구",
+   "name": "도마변동5구역",
+   "type": "redev",
+   "stage": "plan",
+   "dongs": [
+    "도마1동",
+    "도마2동",
+    "변동"
+   ],
+   "note": "관리처분계획을 처음 세우는 중이에요(2026.11). 시공사 GS건설, 공사비가 7,969억원에서 9,960억원으로 조정됐어요.",
+   "asOf": "2026-11",
+   "src": [
+    "smart-domabyeon5"
+   ],
+   "stale": false
+  },
+  {
+   "id": "ym4",
+   "sgg": "대전 서구",
+   "name": "용문동4구역",
+   "type": "redev",
+   "stage": "zone",
+   "dongs": [
+    "용문동"
+   ],
+   "note": "정비계획 결정·정비구역 지정 고시(2026.10.16).",
+   "asOf": "2026-10",
+   "src": [
+    "eum-yongmun4"
+   ],
+   "stale": false
+  }
+ ],
+ "sources": {
+  "fn-hannam3": {
+   "tier": 2,
+   "publisher": "파이낸셜뉴스 (2024-12-24)",
+   "title": "한남3구역 6000가구 미니 신도시, 이주 진행",
+   "url": "https://www.fnnews.com/news/202412241842420824"
+  },
+  "mtn-hannam5": {
+   "tier": 2,
+   "publisher": "MTN (2026-09-21)",
+   "title": "한남5구역 조합원 분양신청 돌입",
+   "url": "https://news.mtn.co.kr/news-detail/2026092117000543031/share-modal"
+  },
+  "guru-hangang": {
+   "tier": 2,
+   "publisher": "더구루 (2026-09-04)",
+   "title": "한강맨션 재건축 재시동",
+   "url": "https://theguru.co.kr/mobile/article.html?no=106714"
+  },
+  "seoul-seobinggo": {
+   "tier": 1,
+   "publisher": "서울시 주택분야 누리집",
+   "title": "서빙고신동아 재건축 (정비구역 지정고시 2026.02.12)",
+   "url": "https://news.seoul.go.kr/citybuild/archives/531618"
+  },
+  "seoul-hyochang": {
+   "tier": 1,
+   "publisher": "서울특별시 고시 제2026-215호",
+   "title": "효창공원앞역세권 정비구역 지정 및 정비계획 결정",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11170TTC202604200001/%EA%B3%A0%EC%8B%9C%EB%AC%B8%28%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A0%9C2026-215%ED%98%B8%29.pdf"
+  },
+  "tf-seongsu": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-09-30)",
+   "title": "성수 재개발 시공사 선정 마무리",
+   "url": "https://news.tf.co.kr/read/ogmeta/2371163.htm"
+  },
+  "guru-seongsu": {
+   "tier": 2,
+   "publisher": "더구루 (2026-09-08)",
+   "title": "성수동 시공사 선정 눈앞",
+   "url": "https://theguru.co.kr/mobile/article.html?no=106819"
+  },
+  "hk-seongsu4": {
+   "tier": 2,
+   "publisher": "한국경제 (2026-02-27)",
+   "title": "성수4지구 한강변 1439가구, 2031년 착공 목표",
+   "url": "https://www.hankyung.com/article/2026022703881"
+  },
+  "seoul-noryangjin1": {
+   "tier": 1,
+   "publisher": "서울시 미디어허브",
+   "title": "노량진1구역 재개발 건축계획안 통과",
+   "url": "https://mediahub.seoul.go.kr/archives/2001928"
+  },
+  "tf-noryangjin": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-03-09)",
+   "title": "노량진뉴타운 8개 구역 중 7곳 관리처분인가, 6구역 분양",
+   "url": "https://news.tf.co.kr/read/economy/2299869.htm"
+  },
+  "tf-heukseok": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-03-23)",
+   "title": "흑석뉴타운 11구역 분양 앞둬",
+   "url": "https://news.tf.co.kr/read/ogmeta/2304997.htm"
+  },
+  "etoday-heukseok204": {
+   "tier": 2,
+   "publisher": "이투데이 (2026-10-29)",
+   "title": "흑석동 204-104 일대 신속통합기획 확정",
+   "url": "https://etoday.co.kr/news/view/2641565"
+  },
+  "seoul-sadang17": {
+   "tier": 1,
+   "publisher": "서울시 주택분야 누리집",
+   "title": "사당17구역 재개발 (정비구역 결정고시 2026.01.22)",
+   "url": "https://news.seoul.go.kr/citybuild/archives/531120"
+  },
+  "seoul-sadang419": {
+   "tier": 1,
+   "publisher": "서울시 주택분야 누리집",
+   "title": "사당동 419-1 일대 재개발 후보지 (기획중)",
+   "url": "https://news.seoul.go.kr/citybuild/?p=542565"
+  },
+  "gn-eunma": {
+   "tier": 1,
+   "publisher": "강남구청 (2026-07)",
+   "title": "은마아파트 사업시행계획인가",
+   "url": "https://www.gangnam.go.kr/board/B_000031/1075184/view.do?mid=ID01"
+  },
+  "tf-gangnam": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-07-07)",
+   "title": "압구정2구역 통합심의 통과",
+   "url": "https://news.tf.co.kr/read/ogmeta/2340462.htm"
+  },
+  "gn-visit": {
+   "tier": 1,
+   "publisher": "강남구청 (2026-02)",
+   "title": "재건축 현장간담회: 압구정·개포·대치 단계 현황",
+   "url": "https://www.gangnam.go.kr/board/B_000031/1074954/view.do?mid=ID01"
+  },
+  "nt-mokdong": {
+   "tier": 2,
+   "publisher": "뉴스토마토 (2026-09-17)",
+   "title": "목동 14개 단지 속도전",
+   "url": "https://newstomato.com/ReadNews.aspx?no=1314050"
+  },
+  "newsis-mokdong": {
+   "tier": 2,
+   "publisher": "뉴시스 (2026-10-25)",
+   "title": "30조 목동 속속 시공사 확정",
+   "url": "https://newsis.com/view/NISX20261020_0003833609"
+  },
+  "kb-mokdong": {
+   "tier": 2,
+   "publisher": "KB부동산 (2026-03)",
+   "title": "목동 신시가지 14개 단지 어디까지 왔나",
+   "url": "https://kbthink.com/realestate/basics/blog/260318.html"
+  },
+  "eum-udong3": {
+   "tier": 1,
+   "publisher": "부산 해운대구 고시 제2026-68호",
+   "title": "우동3구역 재개발 관리처분계획인가 고시",
+   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=636407"
+  },
+  "insight-jaesong2": {
+   "tier": 2,
+   "publisher": "인사이트 (2026-06)",
+   "title": "해운대 재송2구역 재건축 분양",
+   "url": "https://www.insight.co.kr/news/535029"
+  },
+  "tf-gwangmyeong": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-02-23)",
+   "title": "광명뉴타운 11개 구역 진행 현황",
+   "url": "https://news.tf.co.kr/read/economy/2294917.htm"
+  },
+  "gm-cheolsan": {
+   "tier": 1,
+   "publisher": "광명시 (2026-04-29 기준)",
+   "title": "철산·하안 재건축 추진현황",
+   "url": "https://www.gm.go.kr/pt/partInfo/ud/newtown/gm_rebuild.jsp"
+  },
+  "ss-bundang": {
+   "tier": 2,
+   "publisher": "서울신문 (2026-06-29)",
+   "title": "분당 선도지구 3곳 사업시행자 지정",
+   "url": "https://m.go.seoul.co.kr/news/2026/06/29/20260629500027"
+  },
+  "dailian-yangji": {
+   "tier": 2,
+   "publisher": "데일리안 (2026-07-27)",
+   "title": "분당 양지마을 사업시행자 지정 고시",
+   "url": "https://www.dailian.co.kr/news/view/1671228/"
+  },
+  "eum-bupyeong2": {
+   "tier": 1,
+   "publisher": "인천 부평구 고시 제2026-115호",
+   "title": "부평2구역 관리처분계획 변경인가 고시",
+   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?pageNo=89&seq=644534"
+  },
+  "eum-bugae5": {
+   "tier": 1,
+   "publisher": "인천 부평구 고시 제2026-110호",
+   "title": "부개5구역 사업시행계획인가 고시",
+   "url": "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=644531"
+  },
+  "kyeongin-hyoseong": {
+   "tier": 2,
+   "publisher": "경인일보 (2026-09)",
+   "title": "효성새사미아파트 관리처분계획인가",
+   "url": "https://www.kyeongin.com/article/1770115"
+  },
+  "smart-domabyeon5": {
+   "tier": 2,
+   "publisher": "스마트투데이 (2026-11-12)",
+   "title": "도마변동5구역 관리처분 최초 수립 단계",
+   "url": "https://www.smarttoday.co.kr/ko-kr/articles/113699"
+  },
+  "eum-yongmun4": {
+   "tier": 1,
+   "publisher": "대전광역시 고시 제2026-236호",
+   "title": "용문동4구역 정비구역 지정 고시",
+   "url": "https://eum.go.kr/web/gs/gv/gvGosiDet.jsp?pageNo=6&seq=643603"
+  }
+ }
+}
