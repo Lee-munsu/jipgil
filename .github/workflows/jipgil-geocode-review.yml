@@ -1,0 +1,26 @@
+name: Jipgil geocode review
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check input
+        run: test -f data/jipgil-address-review.csv
+      - name: Geocode address candidates
+        env:
+          KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
+        run: |
+          python3 scripts/jipgil_geocode.py data/jipgil-address-review.csv review.csv --limit 27
+          python3 - <<'PY'
+          import csv, collections
+          with open("review.csv", encoding="utf-8-sig") as f:
+              print(dict(collections.Counter(r["review_status"] for r in csv.DictReader(f))))
+          PY
+      - name: Remove temporary coordinate results
+        if: always()
+        run: rm -f review.csv
