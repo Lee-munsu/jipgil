@@ -211,7 +211,9 @@ test('호환성(법적 정확성 검증 아님): index.html 실제 bankLim과 �
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const ann = html.match(/function annuity\(rate,years\)\{[^\n]*?\}/)[0];
   const bl = html.match(/function bankLim\(p,inc,debt,u\)\{[\s\S]*?return\{lim[^}]*\}\}/)[0];
-  const bankLim = new Function('D', ann + '\n' + bl + '\nreturn bankLim;')({ lr: LR });
+  // PR #4 이후 bankLim은 loanAsm()(사용자가 바꾼 금리·기간)을 써요 → 있으면 함께 가져오고, 입력칸은 비어 있다고 봐요(기본 가정).
+  const asm = (html.match(/function loanAsm\(\)\{[^\n]*?\}\}/) || [''])[0];
+  const bankLim = new Function('D', 'numIn', ann + '\n' + asm + '\n' + bl + '\nreturn bankLim;')({ lr: LR }, () => null);
   const z = LR.zones.regulated, A = LR.assume;
   for (const [p, inc, debt] of [[70000, 6000, 0], [70000, 3000, 0], [200000, 20000, 0], [40000, 5000, 1200]]) {   // 만원
     const exp = bankLim(p, inc, debt, { zone: 'regulated' }).lim;
