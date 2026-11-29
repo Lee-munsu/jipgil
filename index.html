@@ -241,6 +241,7 @@ body.has-dock .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
 .crtall{margin:6px 0 2px}.crtall summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--coralink)}.crtall ul{list-style:none;margin:6px 0 0;padding:0}.crtall li{padding:5px 8px;border-radius:10px;font-size:13px;line-height:1.5}.crtall li b{display:block}.crtall li span{color:var(--mute)}.crtall li.on{background:var(--peach)}.crtchk{display:inline-block;margin-top:6px;font-size:13px}
 .vwarn{background:var(--butter);color:var(--butterink);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-size:14px}.vwarn ul{margin:4px 0 0;padding-left:18px}.vlist{display:block;margin:2px 0 6px}
 .field input[aria-invalid=true],.field select[aria-invalid=true]{outline:2.5px solid #e5533d;outline-offset:-2px}
+#arf .field.dim{opacity:.5}#arf .field[hidden]{display:none}
 .rck-n{font:600 13px "Gothic A1",sans-serif;color:var(--mute);margin-left:4px}.rck{list-style:none;margin:0;padding:0}.rck>li{padding:10px 0;border-bottom:1px dashed var(--line)}.rck>li:last-child{border:0}.rck-h b{display:block;font-size:14px}.rck-h small{display:block;color:var(--mute);font-size:12px;line-height:1.5}
 .rck-s{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.rck-s select{flex:none;min-height:40px;border:0;border-radius:12px;padding:0 10px;background:var(--soft);font-size:14px;font-weight:700}.rck-s input{flex:1;min-width:150px;min-height:40px;border:0;border-radius:12px;padding:0 12px;background:var(--soft);font-size:14px}
 .rck>li[data-s=found] select{background:#fde2dd;color:#a3271a}.rck>li[data-s=na] select,.rck>li[data-s=done] select{background:var(--peach);color:var(--coralink)}.rck-need{display:none;color:#c2410c;font-size:12px;margin-top:4px}.rck>li.need .rck-need{display:block}.rck>li.need input{outline:2px solid #f0b429}
@@ -762,7 +763,9 @@ function rdCheck(u){const items=['토지이음에 주소를 넣어 정비구역�
   return '<section class="blk" id="s-chk"><h2 class="h2 disp rv">계약 전 체크리스트</h2><div class="card rv"><ul class="chk">'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div><div class="card rv"><h3 style="margin:0 0 6px">바로가기</h3>'+D.inv.links.filter(l=>!l.only||l.only===u.region).filter(l=>!/경매/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></section>'}
 
 /* 경매 */
-/* ==AUCALC-START== 경매 순수 계산 함수: 화면(DOM)·전역 자료(D, R)를 쓰지 않아요. tests/auction-calc.test.mjs가 이 구간만 잘라 시험해요. */
+/* ==AUCALC-START== 경매 순수 계산 함수: 화면(DOM)·전역 자료(D, R)를 쓰지 않아요. tests/auction-calc.test.mjs가 이 구간만 잘라 시험해요.
+   원칙(AUC-002): 모르면 0이 아니라 null(미확정). 미확정·오류·상충이 있으면 판단 보류. 어떤 경우에도 "안전·입찰 권유" 판정은 내지 않아요.
+   법 기준(대항력·우선변제·소액임차인)은 일반적인 해석으로 계산한 추정이에요. 공식 자료·전문가 확인 전에는 확정하지 않아요. */
 const AUC=(()=>{
   const RS=['unk','na','found','done'];
   const RIGHTS=[
@@ -778,56 +781,124 @@ const AUC=(()=>{
     ['share','지분 매각','건물 전체가 아닌 일부 지분만 매각되는지'],
     ['landright','대지권 (미등기·없음)','대지권이 없거나 미등기면 토지 비용을 따로 물 수 있어요'],
     ['special','특별매각조건','재매각 보증금 20%, 농지취득자격증명 등 매각조건에 붙은 특별 조건']];
+  const MAXW=10000000;   // 1,000억원(만원 단위). 이보다 큰 금액은 단위 실수로 보고 계산하지 않아요(넘침 방지).
+  const MAXINC=1000000;  // 연소득 100억원
   const num=raw=>{const s=raw==null?'':String(raw).trim();if(s==='')return{v:null,st:'empty'};const v=Number(s);return isFinite(v)?{v,st:'ok'}:{v:null,st:'bad'}};
   const isDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s};
   // 날짜 문자열에 하루를 더해요. 시간대(한국 UTC+9)에 영향받지 않도록 UTC로 계산해요.
   const plus1=s=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)};
+  // 한국 날짜(YYYY-MM-DD). 기기 시간대와 무관해요.
+  const todayKST=(now=new Date())=>new Date(now.getTime()+9*3600e3).toISOString().slice(0,10);
   const minPrice=(appr,cut,fail)=>appr*Math.pow(1-cut/100,fail);
   const maxBid=(mk,marginPct,mv,fix,extra,taxRate)=>(mk*(1-marginPct/100)-mv-fix-extra)/(1+taxRate);
-  // 계산기 입력 검증. raw: 화면에서 읽은 문자열. 반환: 숫자 값, 오류(계산 막음), 경고(계산은 하되 표시), 칸별 표시
-  function checkBid(raw){const F={appr:'감정가',mk:'지금 시세',mv:'명도·이사비',fix:'수리비',extra:'떠안을 돈',margin:'목표 안전마진',inc:'연소득',bid:'내 입찰가'};
-    const v={},err=[],warn=[],bad={};const p=k=>{const r=num(raw[k]);v[k]=r.v;if(r.st==='bad'){err.push(F[k]+'에 숫자가 아닌 값이 있어요');bad[k]=1}else if(r.v!=null&&r.v<0){err.push(F[k]+'은(는) 0보다 작을 수 없어요');bad[k]=1}return r};
+  const COSTS={mv:'명도·이사비',fix:'수리비',extra:'떠안을 돈'};
+  // 비용 상태: unknown(빈칸) · assumed(추정·가정값) · verified(확인함, 근거 있음) · stale(조건이 바뀐 예전 계산값)
+  const costState=(v,sel,stale)=>v==null?'unknown':stale?'stale':sel==='verified'?'verified':'assumed';
+
+  // 계산기 입력 검증. raw: 화면에서 읽은 문자열(+ mvS·fixS·extraS 상태 선택값, extraStale). 반환: 값, 오류(계산 막음), 경고, 칸 표시, 비용 상태
+  function checkBid(raw){const F={appr:'감정가',mk:'지금 시세',mv:'명도·이사비',fix:'수리비',extra:'떠안을 돈',margin:'목표 안전마진',inc:'연소득',bid:'내 입찰가',depr:'입찰보증금 비율'};
+    const MONEY=['appr','mk','mv','fix','extra','bid'];
+    const v={},err=[],warn=[],bad={};const p=k=>{const r=num(raw[k]);v[k]=r.v;if(r.st==='bad'){err.push(F[k]+'에 숫자가 아닌 값이 있어요');bad[k]=1}else if(r.v!=null&&r.v<0){err.push(F[k]+'은(는) 0보다 작을 수 없어요');bad[k]=1}
+      else if(r.v!=null&&MONEY.includes(k)&&r.v>MAXW){err.push(F[k]+'이(가) 너무 커요(1,000억원 초과). 단위가 만원인지 확인해 주세요');bad[k]=1}
+      else if(k==='inc'&&r.v!=null&&r.v>MAXINC){err.push('연소득이 너무 커요(100억원 초과). 단위가 만원인지 확인해 주세요');bad[k]=1}};
     Object.keys(F).forEach(p);
     const fail=num(raw.fail).v,cut=num(raw.cut).v;
     if(fail==null||!Number.isInteger(fail)||fail<0||fail>10){err.push('유찰 횟수가 올바르지 않아요');bad.fail=1}
     if(cut==null||cut<=0||cut>=100){err.push('저감률이 올바르지 않아요');bad.cut=1}
-    if(!bad.appr&&!v.appr){err.push('감정가를 넣어 주세요');bad.appr=bad.appr||(v.appr===0?1:0)}
-    if(!bad.mk&&!v.mk){err.push('지금 시세를 넣어 주세요');bad.mk=bad.mk||(v.mk===0?1:0)}
+    if(!bad.appr&&!v.appr){err.push('감정가를 넣어 주세요');bad.appr=v.appr===0?1:0}
+    if(!bad.mk&&!v.mk){err.push('지금 시세를 넣어 주세요');bad.mk=v.mk===0?1:0}
+    if(!bad.bid&&v.bid===0){err.push('내 입찰가는 0보다 커야 해요. 비워 두면 추천값으로 계산해요');bad.bid=1}
     if(!bad.margin&&v.margin!=null&&v.margin>=100){err.push('목표 안전마진은 100%보다 작아야 해요');bad.margin=1}
-    const need=!err.length;
-    if(need){
+    if(!bad.depr&&v.depr!=null&&(v.depr<=0||v.depr>=100)){err.push('입찰보증금 비율은 0%보다 크고 100%보다 작아야 해요');bad.depr=1}
+    const cost={mv:costState(v.mv,raw.mvS),fix:costState(v.fix,raw.fixS),extra:costState(v.extra,raw.extraS,raw.extraStale)};
+    const unknown=Object.keys(cost).filter(k=>cost[k]==='unknown'||cost[k]==='stale');
+    if(!err.length){
       const r=v.mk/v.appr;if(r>2||r<0.5)warn.push('시세가 감정가의 '+Math.round(r*100)+'%예요. 단위(만원)나 숫자를 다시 확인해 보세요');
       if(v.appr>1000000||v.mk>1000000)warn.push('100억원이 넘는 금액이에요. 단위가 만원인지 확인해 보세요');
       if(v.margin!=null&&v.margin>50)warn.push('안전마진 '+v.margin+'%는 아주 높아요. 최대 입찰가가 지나치게 낮게 나올 수 있어요');
-      if(v.extra==null)warn.push('떠안을 돈을 아직 넣지 않았어요. 권리분석 전이라 0원으로 확정하지 않고, 이 금액을 뺀 계산으로 보여드려요');
+      unknown.forEach(k=>warn.push(cost[k]==='stale'?'['+COSTS[k]+'] 예전 조건으로 계산한 값이에요. 권리분석에서 다시 반영해 주세요':'['+COSTS[k]+'] 칸이 비어 있어요. 0원으로 보지 않고, 이 비용을 뺀 조건부 계산으로 보여드려요'));
       const min=minPrice(v.appr,cut,fail);
       if(v.bid!=null&&v.bid>0&&v.bid<min){err.push('내 입찰가가 최저매각가격보다 낮아요. 이렇게 쓰면 입찰이 무효예요');bad.bid=1}
       if(v.bid!=null&&v.bid>v.mk)warn.push('내 입찰가가 지금 시세보다 높아요');}
-    return{v:Object.assign(v,{fail,cut,margin:v.margin==null?10:v.margin}),err,warn,bad,extraKnown:v.extra!=null}}
-  // 입찰가 판정. 권리 확인이 끝나지 않았거나 떠안을 돈이 미확정이면 초록(ok)으로 올리지 않아요.
-  function bidVerdict(min,maxB,avg,rightsClear,extraKnown){if(!(maxB>0)||maxB<min)return'bad';if(avg>maxB)return'mid';return rightsClear&&extraKnown?'ok':'cap'}
-  // 세입자 1명 판정. 날짜는 'YYYY-MM-DD'. bid가 없으면 배당 금액과 떠안을 돈이 미확정(null)이에요.
-  function tenant(t){const err=[];
-    ['base','mv'].forEach(k=>{if(!isDate(t[k]))err.push(k)});if(t.fix&&!isDate(t.fix))err.push('fix');
+    return{v:Object.assign(v,{fail,cut,margin:v.margin==null?10:v.margin,depr:v.depr==null?10:v.depr}),err,warn,bad,cost,unknownCosts:unknown,
+      costsKnown:!unknown.length,costsVerified:Object.values(cost).every(s=>s==='verified'),extraKnown:cost.extra!=='unknown'&&cost.extra!=='stale'}}
+
+  // 대출 상태: blocked(보유 주택 등으로 어려움) · unknown(연소득 없음 → 미확정) · est(규칙으로 어림한 추정, 심사 전)
+  const loanState=(inc,noLoan)=>noLoan?'blocked':inc>0?'est':'unknown';
+
+  // 입찰가 판정. 'ok'(초록·권유)는 없어요. bad: 수익 안 남 · over: 내 입찰가가 최대 입찰가 초과 · mid: 평균 낙찰가보다 최대가가 낮음
+  // hold: 권리·비용이 미확정이라 판단 보류 · range: 넣은 가정에서는 가격 범위 안(여전히 조건부)
+  function bidVerdict(o){const{min,maxB,avg,bid,rights,costsKnown}=o;
+    if(!(maxB>0)||!isFinite(maxB)||maxB<min)return'bad';
+    if(bid!=null&&bid>maxB)return'over';
+    if(avg>maxB)return'mid';
+    if(rights!=='clear'||!costsKnown)return'hold';
+    return'range'}
+  // 자금 판단: 권리·비용이 모두 정해졌을 때만, 대출 없이(현금만) 기준으로 비교해요. 그 밖에는 null(표시 안 함).
+  function funds(o){const{netAssets,cashNoLoan,rights,costsKnown}=o;if(netAssets==null||rights!=='clear'||!costsKnown||!isFinite(cashNoLoan))return null;return netAssets>=cashNoLoan?'enough':'short'}
+
+  // 세입자 판정. t.who: unk(미확인) · none(세입자 없음 확인, whyNone 근거 필요) · one(1명) · many(2명 이상 → 자동 합산 안 함)
+  // t.occ(인도·점유): unk · same(전입일 이전부터 거주 확인) · date(입주일 따로: occd) · no(거주 안 함 확인)
+  // t.ask(배당요구): unk · y · n.  날짜 'YYYY-MM-DD'. 모르는 값은 null로 남기고 hold에 이유를 적어요.
+  function tenant(t){const who=t.who||'unk';
+    if(who==='none')return(t.whyNone||'').trim()?{state:'none',err:null,hold:[]}:{state:'unk',err:null,hold:['who-why']};
+    if(who==='many')return{state:'many',err:null,hold:['many'],take:null};
+    if(who!=='one')return{state:'unk',err:null,hold:['who'],take:null};
+    const err=[],today=t.today||todayKST(),occ=['same','date','no'].includes(t.occ)?t.occ:'unk',ask=['y','n'].includes(t.ask)?t.ask:'unk';
+    ['base','mv'].forEach(k=>{if(!isDate(t[k]))err.push(k)});if(t.fix&&!isDate(t.fix))err.push('fix');if(occ==='date'&&!isDate(t.occd))err.push('occd');
+    ['base','mv','fix','occd'].forEach(k=>{if(isDate(t[k])&&t[k]>today&&!err.includes(k))err.push('future-'+k)});
     const dep=num(t.dep),bid=num(t.bid),sen=num(t.sen);
-    if(dep.st!=='ok'||dep.v<=0)err.push('dep');if(bid.st==='bad'||(bid.v!=null&&bid.v<0))err.push('bid');if(sen.st==='bad'||(sen.v!=null&&sen.v<0))err.push('sen');
-    if(err.length)return{err};
-    const D=dep.v,B=bid.v||0,S=sen.v||0,dk=t.mv<t.base,small=D<=t.cap,pool=B?B*0.99:0,sp=small&&B?Math.min(t.pay,D,pool/2):0,notes=[];
-    let got=sp,firstRank=null;if(small)notes.push(B?'small':'small-nobid');
-    if(t.ask&&t.fix){const eff=t.fix>plus1(t.mv)?t.fix:plus1(t.mv);firstRank=eff<t.base;const room=Math.max(0,pool-sp-(firstRank?0:S));got+=Math.min(D-sp,room);notes.push(firstRank?'rank1':(S?'rank-late':'rank-late-nosen'))}
-    else notes.push(t.ask?'nofix':'noask');
-    // 떠안을 돈: 대항력 없음 → 0, 배당요구 안 함 → 보증금 전액, 배당요구 했는데 낙찰가 없음 → 미확정(null)
-    const take=!dk?0:!t.ask?D:(B?Math.max(0,D-got):null);
-    if(!B)notes.push('nobid');
-    return{err:null,dk,small,sp,got:B?got:null,take,firstRank,notes}}
-  // 권리 체크 종합. items: {id:{s:'unk'|'na'|'found'|'done', why:'근거'}}. 근거 없는 해당 없음·확인 완료는 미확인으로 셉니다.
-  function rightsVerdict(items,ten){const c={unk:[],na:[],found:[],done:[]};
-    RIGHTS.forEach(([id])=>{const x=items&&items[id]||{},s=RS.includes(x.s)?x.s:'unk',ok=(x.why||'').trim().length>0;c[(s==='na'||s==='done')&&!ok?'unk':s].push(id)});
-    let level=c.found.length?'review':c.unk.length?'hold':c.done.length?'checked':'clear';
-    // 세입자 계산 결과가 대항력 있음이거나 떠안을 돈이 미확정이면 '문제 없음'으로 올리지 않아요.
-    if(ten&&!ten.err&&(ten.dk||ten.take==null||ten.take>0)&&level==='clear')level='checked';
-    return{level,c}}
-  return{RIGHTS,RS,num,isDate,plus1,minPrice,maxBid,checkBid,bidVerdict,tenant,rightsVerdict}})();
+    if(dep.st!=='ok'||dep.v<=0||dep.v>MAXW)err.push('dep');if(bid.st==='bad'||(bid.v!=null&&(bid.v<=0||bid.v>MAXW)))err.push('bid');if(sen.st==='bad'||(sen.v!=null&&(sen.v<0||sen.v>MAXW)))err.push('sen');
+    if(err.length)return{state:'one',err,hold:['err'],take:null};
+    const D=dep.v,B=bid.v,S=sen.v,hold=[],notes=[];
+    // 대항요건 = 인도(점유) + 전입. 둘 중 늦은 날 다음 날 0시에 효력. 말소기준권리 날짜보다 앞서야 대항력.
+    const kday=occ==='date'&&t.occd>t.mv?t.occd:t.mv;let dk;
+    if(occ==='no'){dk=false;notes.push('no-occ')}
+    else if(t.mv>=t.base){dk=false;notes.push('mv-late')}
+    else if(occ==='unk'){dk=null;hold.push('occ');notes.push('occ-unk')}
+    else dk=kday<t.base;
+    // 소액임차인: 말소기준권리(담보권 설정일) 당시 기준을 써야 해요. 자료는 smallFrom 이후 기준만 있어요.
+    const smallKnown=!!t.smallFrom&&t.base>=t.smallFrom,small=smallKnown?D<=t.cap:null;
+    if(!smallKnown){notes.push('small-old');hold.push('small-basis')}
+    const pool=B!=null?B*0.99:null;  // 경매 비용 약 1%를 뺀 배당 재원(추정)
+    let sp=null,got=null,rank=null;
+    if(ask==='n'){sp=0;got=0;notes.push('noask')}
+    else if(ask==='unk'){hold.push('ask');notes.push('ask-unk')}
+    else{
+      if(occ==='no'){sp=0;got=0;rank='none';notes.push('no-occ-pay')}
+      else{
+        if(small===false)sp=0;else if(small===true&&pool!=null)sp=Math.min(t.pay,D,pool/2);
+        const spU=sp==null?0:sp;   // 소액 기준을 모르면 최우선변제를 빼고(0) 보수적으로 계산
+        if(!t.fix){rank='nofix';notes.push('nofix');if(pool!=null)got=spU}
+        else if(occ==='unk'){rank='unk';notes.push('rank-unk');hold.push('rank')}
+        else{const e=t.fix<=kday?{day:plus1(kday),n:0}:{day:t.fix,n:1};  // n:0 = 그날 0시, n:1 = 그날 낮
+          rank=e.n===0?(e.day<=t.base?'first':'late'):(e.day<t.base?'first':e.day===t.base?'same':'late');notes.push('rank-'+rank)}
+        if(pool==null){notes.push('nobid');hold.push('bid')}
+        else if(rank==='first')got=spU+Math.min(D-spU,Math.max(0,pool-spU));
+        else if(rank==='late'||rank==='same'){if(S==null){hold.push('sen');notes.push('sen-unk')}else got=spU+Math.min(D-spU,Math.max(0,pool-spU-S))}
+        if(small===true&&pool!=null)notes.push('small');else if(small===true)notes.push('small-nobid')}}
+    const take=dk===false?0:dk==null?null:ask==='n'?D:got==null?null:Math.max(0,D-got);
+    if(take==null&&!hold.length)hold.push('take');
+    return{state:'one',err:null,dk,kday,small,smallKnown,sp,got,take,takeMax:dk===false?0:D,rank,ask,occ,notes,hold,conservative:!smallKnown&&take!=null&&dk===true}}
+
+  // 세입자 입력 서명: 떠안을 돈을 계산기에 반영한 뒤 조건(날짜·보증금·낙찰가·채권 등)이 바뀌었는지 알아내요.
+  const tenantSig=t=>JSON.stringify(['who','whyNone','base','mv','occ','occd','fix','dep','ask','cap','pay','bid','sen'].map(k=>t[k]==null?'':String(t[k]).trim()));
+  // 반영값 상태: null(반영한 적 없음) · fresh · stale(조건 바뀜 → 다시 반영) · manual(칸을 직접 고침)
+  function applyState(applied,sig,extraRaw){if(!applied)return null;if(String(extraRaw==null?'':extraRaw).trim()!==String(applied.v))return'manual';return applied.sig===sig?'fresh':'stale'}
+
+  // 권리 종합. items: {id:{s,why}}. ten: tenant() 결과(없으면 미확인). 근거 없는 해당 없음·확인 완료는 미확인으로 셉니다.
+  // review(발견) > hold(미확인·오류·누락·상충) > checked(확인 완료가 있음 = 위험 없음 아님) > clear(모두 근거 있는 해당 없음)
+  function rightsVerdict(items,ten){const c={unk:[],na:[],found:[],done:[]},st={};
+    RIGHTS.forEach(([id])=>{const x=items&&items[id]||{},s=RS.includes(x.s)?x.s:'unk',ok=(x.why||'').trim().length>0,k=(s==='na'||s==='done')&&!ok?'unk':s;c[k].push(id);st[id]=k});
+    const conflicts=[],ts=ten&&ten.state;
+    if((ts==='many'||(ts==='one'&&ten.dk!==false))&&st.tenant==='na')conflicts.push('tenant-na');  // '선순위' 임차인 항목: 대항력이 없다고 보이면 해당 없음과 맞아요
+    if(ts==='none'&&st.tenant==='found')conflicts.push('tenant-found');
+    if(ts==='many'&&st.multi==='na')conflicts.push('multi-na');
+    if((ts==='one'||ts==='none')&&st.multi==='found')conflicts.push('multi-found');
+    const tHold=!ten?'tenant-missing':ten.err?'tenant-err':ts==='unk'?'tenant-unk':ts==='many'?'tenant-many':ts==='one'&&(ten.dk==null||ten.take==null)?'tenant-open':null;
+    const level=c.found.length?'review':(c.unk.length||conflicts.length||tHold)?'hold':(c.done.length||(ts==='one'&&ten.dk))?'checked':'clear';
+    return{level,c,conflicts,tenant:tHold}}
+  return{RIGHTS,RS,MAXW,num,isDate,plus1,todayKST,minPrice,maxBid,checkBid,loanState,bidVerdict,funds,tenant,tenantSig,applyState,rightsVerdict}})();
 /* ==AUCALC-END== */
 function auGuide(u){const A=D.inv.auction,rt=auRate(u),cut=A.cut[u.region]||A.cut['기타'];
   const S=[['내 지역 규제·대출 확인','토지거래허가와 잔금대출 규칙부터 봐요. 대출이 안 되면 필요한 현금이 크게 달라져요.','s-au-rule','규제 보기'],
@@ -856,31 +927,44 @@ function auRule(u){const reg=u.zone==='regulated',after=(u.houses||0)+1;
   return h+srcHtml(['newsis-auction-toheo','daum-toheo-1015','herald-toheo-2611'])+'</section>'}
 function auBid(u){const A=D.inv.auction,cut=A.cut[u.region]||A.cut['기타'],mk=marketPrice(u);const inc=u.householdIncome!=null?u.householdIncome:(u.myIncome||'');
   return '<section class="blk" id="s-au-bid"><h2 class="h2 disp rv">입찰가 계산기</h2><p class="sub rv">감정가와 시세를 넣으면 이번 회차 최저가, 내가 쓸 수 있는 최대 입찰가, 필요한 현금을 계산해요.</p>'+
-  '<form id="auf" class="card lcf two rv" onsubmit="return false">'+fld('au-appr','감정가 (만원)','','매각물건명세서')+'<div class="field"><label for="au-fail">유찰 횟수</label>'+sel('au-fail',[0,1,2,3,4,5].map(n=>[n,n?n+'번 유찰':'신건 (처음)']),0)+'</div><div class="field"><label for="au-cut">저감률</label>'+sel('au-cut',[[20,'20%'],[30,'30%']],cut)+'</div>'+fld('au-mk','지금 시세 (만원)',mk||'','같은 단지 최근 실거래')+fld('au-mv','명도·이사비 (만원)',300)+fld('au-fix','수리비 (만원)',500)+fld('au-extra','떠안을 돈 (만원)','','권리분석 후 입력 (없으면 0)')+fld('au-margin','목표 안전마진 (%)',10)+fld('au-inc','연소득 (만원, 대출 계산)',inc)+fld('au-bidv','내 입찰가 (만원, 비우면 추천값)','','')+'</form>'+
+  '<form id="auf" class="card lcf two rv" onsubmit="return false">'+fld('au-appr','감정가 (만원)','','매각물건명세서')+'<div class="field"><label for="au-fail">유찰 횟수</label>'+sel('au-fail',[0,1,2,3,4,5].map(n=>[n,n?n+'번 유찰':'신건 (처음)']),0)+'</div><div class="field"><label for="au-cut">저감률</label>'+sel('au-cut',[[20,'20%'],[30,'30%']],cut)+'</div>'+fld('au-mk','지금 시세 (만원)',mk||'','같은 단지 최근 실거래')+fld('au-mv','명도·이사비 (만원)',300,'모르면 비움')+'<div class="field"><label for="au-mv-s">명도·이사비 상태</label>'+sel('au-mv-s',[['assumed','추정·가정'],['verified','확인함']],'assumed')+'</div>'+fld('au-fix','수리비 (만원)',500,'모르면 비움')+'<div class="field"><label for="au-fix-s">수리비 상태</label>'+sel('au-fix-s',[['assumed','추정·가정'],['verified','확인함']],'assumed')+'</div>'+fld('au-extra','떠안을 돈 (만원)','','권리분석 후 입력. 없음이 확인되면 0')+'<div class="field"><label for="au-extra-s">떠안을 돈 상태</label>'+sel('au-extra-s',[['assumed','추정·가정'],['verified','확인함']],'assumed')+'</div>'+fld('au-margin','목표 안전마진 (%)',10)+fld('au-inc','연소득 (만원, 대출 계산)',inc)+fld('au-bidv','내 입찰가 (만원, 비우면 추천값)','','')+fld('au-depr','입찰보증금 비율 (%)',10,'매각조건에서 확인 (재매각은 20% 등)')+'</form>'+
   (mk?'<p class="sub rv" style="margin:6px 4px 0">시세는 '+esc(u.region)+' 84㎡ 평균으로 채웠어요. 같은 단지 실거래가로 바꿔 넣으세요.</p>':'')+'<p class="sub rv" style="margin:4px 4px 0">'+esc(A.cutNote)+'</p><div id="auout" class="card rv"></div>'+srcHtml(['albup-cut'])+'</section>'}
-const AU_IDS={appr:'au-appr',mk:'au-mk',mv:'au-mv',fix:'au-fix',extra:'au-extra',margin:'au-margin',inc:'au-inc',bid:'au-bidv',fail:'au-fail',cut:'au-cut'};
+const AU_IDS={appr:'au-appr',mk:'au-mk',mv:'au-mv',fix:'au-fix',extra:'au-extra',margin:'au-margin',inc:'au-inc',bid:'au-bidv',fail:'au-fail',cut:'au-cut',depr:'au-depr',mvS:'au-mv-s',fixS:'au-fix-s',extraS:'au-extra-s'};
 function auBidRun(){const o=$('#auout');if(!o)return;const u=R.u,A=D.inv.auction,raw={};
   Object.entries(AU_IDS).forEach(([k,id])=>{raw[k]=($('#'+id)||{}).value});
+  const ap=R.auApply||null,aps=AUC.applyState(ap&&ap.v!=null?ap:null,R.auSig,raw.extra);raw.extraStale=aps==='stale';
   const r=AUC.checkBid(raw);Object.entries(AU_IDS).forEach(([k,id])=>{const e=$('#'+id);if(e){if(r.bad[k])e.setAttribute('aria-invalid','true');else e.removeAttribute('aria-invalid')}});
   const onlyMissing=r.err.length&&r.err.every(t=>/넣어 주세요$/.test(t));
   if(onlyMissing){o.innerHTML='<p class="sub" style="margin:0">감정가와 지금 시세를 넣으면 계산해요.</p>';return}
+  // 오류가 있으면 그래프·판정·자금 표시를 모두 지우고 오류만 보여줘요.
   if(r.err.length){o.innerHTML=vcard('bad','입력을 확인해 주세요','<span class="vlist">'+r.err.map(t=>'· '+esc(t)).join('<br>')+'</span>계산은 값을 고친 뒤에 다시 보여드려요.');return}
-  const v=r.v,appr=v.appr,mk=v.mk,mv=v.mv||0,fix=v.fix||0,ex=v.extra||0,mg=v.margin,inc=v.inc||0,fail=v.fail,cut=v.cut;
-  const reg=u.zone==='regulated',tp=taxPct(mk,(u.houses||0)+1,reg)/100,min=AUC.minPrice(appr,cut,fail),next=min*(1-cut/100),dep=min*0.1;
+  const v=r.v,appr=v.appr,mk=v.mk,mv=v.mv||0,fix=v.fix||0,ex=v.extra||0,mg=v.margin,inc=v.inc||0,fail=v.fail,cut=v.cut;  // 빈칸 비용은 0으로 확정하지 않고 '조건부 계산'으로 표시
+  const reg=u.zone==='regulated',tp=taxPct(mk,(u.houses||0)+1,reg)/100,min=AUC.minPrice(appr,cut,fail),next=min*(1-cut/100),dep=min*v.depr/100;
   const rt=auRate(u),avg=appr*rt.v/100,maxB=AUC.maxBid(mk,mg,mv,fix,ex,tp);
-  const sug=maxB<min?null:Math.min(maxB,Math.max(min,avg));const bid=v.bid||sug||min;
-  const noLoan=u.houses>=1&&u.capital;const loan=noLoan||!inc?0:bankLim(Math.min(bid,appr),inc,0,u).lim;
-  const cost=bid*(1+tp)+mv+fix+ex,cash=Math.max(0,cost-loan),safe=mk-cost,rc=R.auRL==='clear';
-  const kind=AUC.bidVerdict(min,maxB,avg,rc,r.extraKnown);
-  let h=r.warn.length?'<div class="vwarn"><b>확인해 보세요</b><ul>'+r.warn.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'';
-  h+='<div class="mrange"><span>최대 입찰가 (안전마진 '+mg+'% 남기는 선)</span><b>'+(maxB>0?wm(maxB):'계산 불가')+'</b><small>시세에서 마진·명도·수리·인수금액·취득세를 빼고 거꾸로 계산했어요'+(r.extraKnown?'':'. <span style="font-weight:800;color:var(--coralink)">떠안을 돈은 아직 빼지 않았어요</span>')+'</small></div>';
-  h+='<p class="vhead">가격 한눈에 <small>(초록 구간이 입찰해 볼 만한 범위)</small></p>'+ladder([[min,'최저가',wm(min),'p1'],[avg,'예상 낙찰가',wm(avg),'p2']].concat(maxB>0?[[maxB,'내 최대 입찰가',wm(maxB),'p3']]:[]).concat([[mk,'지금 시세',wm(mk),'p4']]),maxB>min?[min,maxB]:null);
-  const why=[r.extraKnown?'':'떠안을 돈이 아직 정해지지 않았고',rc?'':'권리 체크리스트에 미확인이나 추가 검토 항목이 남아 있어서'].filter(Boolean).join(', ');
-  h+=kind==='bad'?vcard('bad','이번 회차는 목표 수익이 안 나와요','최저가 '+wm(min)+'가 최대 입찰가보다 높아요. 유찰되면 다음 회차 최저가는 <b>'+wm(next)+'</b>예요.'):kind==='mid'?vcard('mid','낙찰 확률은 낮을 수 있어요',esc(rt.mine||u.region in A.rates?u.region:'전국')+' 평균 낙찰가율('+rt.v+'%, '+esc(rt.when)+')로 보면 보통 '+wm(avg)+' 안팎에서 낙찰돼요. 내 최대 입찰가가 그보다 낮아요.'):kind==='cap'?vcard('mid','가격은 범위 안이에요 · 종합 판단은 보류','최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이예요. 하지만 '+why+' "입찰해 볼 만하다"고 말하기는 일러요. <button class="tlink" type="button" data-jump="s-au-right">권리분석 마저 하기</button>'):vcard('ok','입찰해 볼 만해요','최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이에서 쓰면 돼요. 지역 평균 낙찰가 수준('+wm(avg)+')이 이 범위 안에 있고, 권리 체크리스트도 모두 근거와 함께 "해당 없음"이에요.');
-  const LB='<span class="badge b-q">추정·미확정</span>';
-  h+='<ul class="mlist">'+[['이번 회차 최저매각가',wm(min)],['입찰보증금 (최저가의 10%, 입찰 당일 수표)',wm(dep)],['지역 평균 낙찰가율로 본 예상 낙찰가',wm(avg)+' ('+rt.v+'%)'],['<b>내 입찰가로 계산</b>',wm(bid)],['+ 취득세 (약 '+(tp*100).toFixed(1)+'%)',wm(bid*tp)],['+ 명도·수리·떠안을 돈'+(r.extraKnown?'':' <small>(떠안을 돈 미반영)</small>'),wm(mv+fix+ex)],['<b>총비용</b>',wm(cost)],['− 경락잔금대출 '+LB,noLoan?'어려워요 (보유 주택)':inc?wm(loan):'연소득을 넣어 주세요'],['<b>필요한 현금</b> <small>(대출 추정 기준)</small>',wm(cash)],['시세 대비 남는 돈',(safe<0?'−':'')+wm(Math.abs(safe))+' ('+Math.round(safe/mk*100)+'%)']].map(x=>'<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>').join('')+'</ul>';
-  h+='<p class="sub" style="margin:8px 0 0">'+LB+' 대출은 일반 주택담보대출 규칙(LTV·DSR)으로 어림한 값이에요. 경락잔금대출은 은행·상품·심사에 따라 달라서, 입찰 전에 은행에서 한도를 꼭 확인하세요.</p>';
-  if(u.netAssets!=null)h+='<p class="mhave '+(u.netAssets>=cash?'ok':'bad')+'">내 순자산 <b>'+wm(u.netAssets)+'</b> → '+(u.netAssets>=cash?'필요한 현금을 낼 수 있어요':'약 '+wm(cash-u.netAssets)+' 부족해요')+' <small>(대출 추정 기준)</small></p>';
+  const sug=maxB<min?null:Math.min(maxB,Math.max(min,avg)),bidIn=v.bid,bid=bidIn||sug||min,bidLab=bidIn?'내 입찰가':sug?'추천 입찰가 (가정)':'최저가 기준 (가정)';
+  const noLoan=u.houses>=1&&u.capital,ls=AUC.loanState(inc,noLoan),loan=ls==='est'?bankLim(Math.min(bid,appr),inc,0,u).lim:0;
+  const cost=bid*(1+tp)+mv+fix+ex,cashNo=cost,cashLoan=Math.max(0,cost-loan),safe=mk-cost,rl=R.auRL||'hold';
+  const kind=AUC.bidVerdict({min,maxB,avg,bid:bidIn,rights:rl,costsKnown:r.costsKnown});
+  const UNK=r.unknownCosts.map(k=>({mv:'명도·이사비',fix:'수리비',extra:'떠안을 돈'})[k]);
+  let h=aps==='stale'?vcard('bad','떠안을 돈이 예전 계산값이에요','권리분석의 날짜·보증금·낙찰가·채권 등이 바뀌었어요. 권리분석에서 <b>다시 반영</b>하기 전까지 이 값은 미확정으로 봐요. <button class="tlink" type="button" data-jump="s-au-right">권리분석으로 가기</button>'):'';
+  h+=r.warn.length?'<div class="vwarn"><b>확인해 보세요</b><ul>'+r.warn.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>':'';
+  const cond=!r.costsKnown?'알려진 비용만 뺀 조건부 값이에요. 미확정 비용('+UNK.join('·')+')이 정해지면 더 낮아져요':'넣은 비용과 추정 취득세를 기준으로 한 가정값이에요';
+  h+='<div class="mrange"><span>'+(r.costsKnown?'가정 기준 최대 입찰가':'조건부 최대 입찰가')+' (안전마진 '+mg+'%)</span><b>'+(maxB>0?wm(maxB):'계산 불가')+'</b><small>시세에서 마진·명도·수리·인수금액·취득세(추정)를 빼고 거꾸로 계산했어요. '+esc(cond)+'</small></div>';
+  // 가격 그래프: 권장 색(초록)·구간 없이 위치만 보여줘요.
+  h+='<p class="vhead">가격 위치 <small>(가정값 · 권장 범위가 아니에요)</small></p>'+ladder([[min,'최저가',wm(min),'p1'],[avg,'예상 낙찰가',wm(avg),'p2']].concat(maxB>0?[[maxB,(r.costsKnown?'':'조건부 ')+'최대 입찰가',wm(maxB),'p3']]:[]).concat(bidIn?[[bidIn,'내 입찰가',wm(bidIn),'p2']]:[]).concat([[mk,'지금 시세',wm(mk),'p4']]),null);
+  const why=[!r.costsKnown?'미확정 비용('+UNK.join('·')+')이 있고':'',rl==='review'?'권리 체크리스트에 추가 검토 항목이 있어서':rl!=='clear'?'권리 확인(체크리스트·세입자)이 끝나지 않아서':''].filter(Boolean).join(' ');
+  h+=kind==='bad'?vcard('bad','이번 회차는 목표 마진이 안 나와요','최저가 '+wm(min)+'가 최대 입찰가보다 높아요. 유찰되면 다음 회차 최저가는 <b>'+wm(next)+'</b>예요.')
+    :kind==='over'?vcard('bad','내 입찰가가 최대 입찰가를 넘어요','내 입찰가 '+wm(bidIn)+'는 '+(r.costsKnown?'가정 기준':'조건부')+' 최대 입찰가 '+wm(maxB)+'보다 '+wm(bidIn-maxB)+' 높아요. 이 값으로 낙찰되면 목표 마진 '+mg+'%를 남기지 못해요.')
+    :kind==='mid'?vcard('mid','낙찰 확률은 낮을 수 있어요',esc(rt.mine||u.region in A.rates?u.region:'전국')+' 평균 낙찰가율('+rt.v+'%, '+esc(rt.when)+')로 보면 보통 '+wm(avg)+' 안팎에서 낙찰돼요. 최대 입찰가가 그보다 낮아요.')
+    :kind==='hold'?vcard('mid','종합 판단 보류','가격만 보면 최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이지만, '+why+' 판단하지 않아요. <button class="tlink" type="button" data-jump="s-au-right">권리분석 마저 하기</button>')
+    :vcard('mid','넣은 가정에서는 가격 범위 안이에요','최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이예요. 취득세·대출·낙찰가율은 추정이고, 체크리스트 밖의 위험(당해세·점유 상황 등)은 반영하지 않았어요. 입찰 여부는 공식 서류와 전문가 확인 뒤에 정하세요.');
+  const LB='<span class="badge b-q">추정·미확정</span>',AS='<span class="badge b-q">가정</span>',cs=k=>r.cost[k]==='verified'?'':r.cost[k]==='unknown'?' <small>(미입력 · 미반영)</small>':r.cost[k]==='stale'?' <small>(예전 계산값)</small>':' <small>(추정)</small>';
+  const loanTxt=ls==='blocked'?'어려워요 (보유 주택) → 대출 없이 계산':ls==='unknown'?'미확정 (연소득을 넣으면 추정)':wm(loan);
+  h+='<ul class="mlist">'+[['이번 회차 최저매각가',wm(min)],['입찰보증금 (최저가의 '+v.depr+'%) '+AS+' <small>매각조건에서 비율 확인</small>',wm(dep)],['지역 평균 낙찰가율로 본 예상 낙찰가',wm(avg)+' ('+rt.v+'%)'],['<b>'+bidLab+'</b>',wm(bid)],['+ 취득세 '+LB+' <small>(시세 기준 약 '+(tp*100).toFixed(1)+'%, 실제 취득가·조건 확인 필요)</small>',wm(bid*tp)],['+ 명도·이사비'+cs('mv'),wm(mv)],['+ 수리비'+cs('fix'),wm(fix)],['+ 떠안을 돈'+cs('extra'),wm(ex)],['<b>총비용</b>'+(r.costsKnown?'':' <small>(알려진 비용만)</small>'),wm(cost)],['<b>필요한 현금 · 대출 없이</b>',wm(cashNo)],['− 경락잔금대출 '+LB,loanTxt]].concat(ls==='est'?[['<b>필요한 현금 · 대출 추정 기준</b> '+LB,wm(cashLoan)]]:[]).concat([['시세 대비 남는 돈'+(r.costsKnown?'':' <small>(조건부)</small>'),(safe<0?'−':'')+wm(Math.abs(safe))+' ('+Math.round(safe/mk*100)+'%)']]).map(x=>'<li><span>'+x[0]+'</span><b>'+x[1]+'</b></li>').join('')+'</ul>';
+  h+='<p class="sub" style="margin:8px 0 0">'+LB+' 대출은 일반 주택담보대출 규칙(LTV·DSR)으로 어림한 값이에요. 경락잔금대출은 은행·상품·심사에 따라 달라서, 입찰 전에 은행에서 한도를 꼭 확인하세요. 대출이 안 나올 수 있으니 "대출 없이" 금액도 함께 보세요.</p>';
+  const fd=AUC.funds({netAssets:u.netAssets,cashNoLoan:cashNo,rights:rl,costsKnown:r.costsKnown});
+  if(u.netAssets!=null)h+=fd?'<p class="mhave">내 순자산 <b>'+wm(u.netAssets)+'</b> · 대출 없이 필요한 현금 '+wm(cashNo)+' → '+(fd==='enough'?'숫자상으로는 낼 수 있는 금액이에요':'약 '+wm(cashNo-u.netAssets)+' 모자라요')+' <small>(순자산은 바로 쓸 수 있는 현금과 달라요)</small></p>'
+    :'<p class="mhave">내 순자산과 필요한 현금 비교는 <b>보류</b>해요 <small>(권리 확인이나 비용이 아직 정해지지 않았어요)</small></p>';
   o.innerHTML=h+(rt.src?srcHtml([rt.src]):'<p class="sub" style="margin:8px 0 0">예상 낙찰가는 내가 법원경매 매각통계에서 확인해 저장한 값으로 계산했어요.</p>')}
 function smallTier(u){return u.region==='서울'?'서울':['경기','인천','세종'].includes(u.region)?'과밀':['부산','대구','대전','광주','울산'].includes(u.region)?'광역':'기타'}
 function auRight(u){const T=D.inv.auction.small,SO=[['unk','미확인'],['na','해당 없음'],['found','발견·추가 검토'],['done','확인 완료']];
@@ -889,36 +973,51 @@ function auRight(u){const T=D.inv.auction.small,SO=[['unk','미확인'],['na','�
   '<div class="card rv"><h3 style="margin:0 0 4px">권리 체크리스트 <small class="rck-n" id="rck-n"></small></h3><p class="sub" style="margin:0 0 8px">매각물건명세서·등기부등본·현황조사서를 보고 하나씩 골라요. <b>해당 없음</b>과 <b>확인 완료</b>는 근거를 적어야 인정돼요. 확인 완료는 "위험 없음"과 달라요.</p><form id="arc" onsubmit="return false"><ol class="rck">'+
   AUC.RIGHTS.map(([id,t,d])=>'<li data-id="'+id+'"><div class="rck-h"><b>'+esc(t)+'</b><small>'+esc(d)+'</small></div><div class="rck-s"><select id="rk-'+id+'" aria-label="'+esc(t)+' 상태">'+SO.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select><input id="rw-'+id+'" type="text" maxlength="80" autocomplete="off" placeholder="근거 (예: 명세서 11/20 기재 없음)" aria-label="'+esc(t)+' 근거"></div><small class="rck-need">근거를 적어야 인정돼요. 지금은 미확인으로 봐요.</small></li>').join('')+
   '</ol></form><p class="sub" style="margin:8px 0 0">체크 상태와 근거는 이 화면에만 있고 저장되지 않아요. 서류 원문이나 다른 사람의 개인정보는 적지 마세요.</p></div>'+
-  '<h3 class="h3 rv" style="margin:18px 4px 6px">세입자 보증금 계산 <small style="font-weight:400;color:var(--mute)">(세입자 1명 기준)</small></h3>'+
-  '<form id="arf" class="card lcf two rv" onsubmit="return false">'+fld('ar-base','말소기준권리 날짜','','','date')+fld('ar-mv','세입자 전입신고일','','','date')+fld('ar-fix','세입자 확정일자 (없으면 비움)','','','date')+fld('ar-dep','세입자 보증금 (만원)','','예: 20000')+'<div class="field"><label for="ar-ask">세입자가 배당요구를 했나요?</label>'+sel('ar-ask',[['y','했어요'],['n','안 했어요']],'y')+'</div><div class="field"><label for="ar-tier">소액임차인 지역 기준</label>'+sel('ar-tier',Object.entries(T).map(([k,v])=>[k,v.label]),smallTier(u))+'</div>'+fld('ar-bid','예상 낙찰가 (만원)','','위 계산기 입찰가')+fld('ar-sen','세입자보다 앞선 채권 (만원)',0,'근저당 등 합계')+'</form>'+
+  '<h3 class="h3 rv" style="margin:18px 4px 6px">세입자 보증금 계산 <small style="font-weight:400;color:var(--mute)">(세입자 1명 기준 · 추정)</small></h3>'+
+  '<form id="arf" class="card lcf two rv" onsubmit="return false">'+'<div class="field"><label for="ar-who">세입자(점유자)가 있나요?</label>'+sel('ar-who',[['unk','아직 확인 안 함'],['none','없음 확인 (근거 필요)'],['one','1명'],['many','2명 이상']],'unk')+'</div><div class="field"><label for="ar-who-why">세입자 없음 근거</label><input id="ar-who-why" type="text" maxlength="80" autocomplete="off" placeholder="예: 현황조사서 11/20 점유자 없음"></div>'+fld('ar-base','말소기준권리 날짜','','','date')+fld('ar-mv','세입자 전입신고일','','','date')+'<div class="field"><label for="ar-occ">실제로 살고 있나요? (인도·점유)</label>'+sel('ar-occ',[['unk','아직 확인 안 함'],['same','전입일 이전부터 거주 확인'],['date','입주일이 따로 있어요'],['no','살지 않음 확인']],'unk')+'</div>'+fld('ar-occd','입주(인도)일','','','date')+fld('ar-fix','세입자 확정일자 (없으면 비움)','','','date')+fld('ar-dep','세입자 보증금 (만원)','','예: 20000')+'<div class="field"><label for="ar-ask">세입자가 배당요구를 했나요?</label>'+sel('ar-ask',[['unk','아직 확인 안 함'],['y','했어요'],['n','안 했어요']],'unk')+'</div><div class="field"><label for="ar-tier">소액임차인 지역 기준</label>'+sel('ar-tier',Object.entries(T).map(([k,v])=>[k,v.label]),smallTier(u))+'</div>'+fld('ar-bid','예상 낙찰가 (만원)','','위 계산기 입찰가')+fld('ar-sen','세입자보다 앞선 채권 (만원)','','모르면 비움 (0으로 보지 않아요)')+'</form>'+
   '<details class="fold rv"><summary>말소기준권리가 뭐예요?</summary><div class="card"><p style="margin:0">등기부의 근저당·가압류·압류·담보가등기·경매개시결정 가운데 <b>가장 날짜가 빠른 것</b>이에요. 이 날짜보다 늦은 권리는 낙찰되면 모두 지워지고, 이보다 <b>먼저 전입한 세입자</b>는 대항력이 있어서 보증금을 다 못 받으면 낙찰자가 떠안아요.</p></div></details>'+
   '<div id="arout" class="card rv"></div><p class="sub rv" style="margin:6px 4px 0">'+esc(D.inv.auction.smallNote)+'</p>'+srcHtml(['thecheck-small'])+'</section>'}
-const AR_NOTE={small:sp=>'소액임차인이라 '+wm(sp)+'을 가장 먼저 받아요','small-nobid':()=>'소액임차인 기준에 들어요. 예상 낙찰가를 넣으면 먼저 받는 금액을 계산해요',rank1:()=>'확정일자가 말소기준권리보다 빨라 1순위로 배당받아요','rank-late':()=>'확정일자 순위가 말소기준권리보다 늦어요','rank-late-nosen':()=>'확정일자 순위가 말소기준권리보다 늦어요 (앞선 채권 금액을 넣으면 더 정확해요)',nofix:()=>'확정일자가 없어 순위 배당은 못 받아요',noask:()=>'배당요구를 안 해서 법원 배당을 받지 않아요',nobid:()=>'예상 낙찰가를 넣으면 배당 금액이 정확해져요'};
-const AR_ERR={base:'말소기준권리 날짜',mv:'전입신고일',fix:'확정일자',dep:'보증금(0보다 큰 숫자)',bid:'예상 낙찰가',sen:'앞선 채권'};
-function auRightRun(){const o=$('#arout');if(!o)return;const v=id=>(($('#'+id)||{}).value||'').trim(),T=D.inv.auction.small[v('ar-tier')]||{cap:0,pay:0};
-  // 1) 세입자 1명 계산
-  let ten=null,h='';const base=v('ar-base'),mv=v('ar-mv'),dep=v('ar-dep');
-  if(!base&&!mv&&!dep)h='<p class="sub" style="margin:0">말소기준권리 날짜, 전입신고일, 보증금을 넣으면 판정해요. 세입자가 없으면 비워 두고, 체크리스트의 첫 항목에 근거를 적어 "해당 없음"으로 골라 주세요.</p>';
-  else{ten=AUC.tenant({base,mv,fix:v('ar-fix'),dep,ask:v('ar-ask')==='y',cap:T.cap,pay:T.pay,bid:v('ar-bid')||v('au-bidv'),sen:v('ar-sen')});
-    if(ten.err)h=vcard('mid','입력을 확인해 주세요','다음 값을 확인해 주세요: '+ten.err.map(k=>AR_ERR[k]).join(', ')+'.');
-    else{const sc='<br><small>세입자 1명 기준 판정이에요. 세입자가 여럿이면 사람마다 따로 넣고, 체크리스트도 함께 확인하세요.</small>';
-      h=ten.dk?(ten.take>0?vcard('bad','대항력 있는 세입자예요','낙찰자가 약 <b>'+wm(ten.take)+'</b>을 떠안아요. 입찰가를 그만큼 낮춰야 해요. 전입일('+esc(mv)+')이 말소기준권리('+esc(base)+')보다 빨라요.'+sc)
-        :ten.take==null?vcard('mid','대항력 있는 세입자예요','떠안을 돈은 <b>예상 낙찰가를 넣어야</b> 계산돼요. 배당을 하나도 못 받으면 최대 보증금 '+wm(+dep)+'을 떠안아요.'+sc)
-        :vcard('mid','대항력 있는 세입자예요','추정으로는 보증금을 배당으로 모두 받아 떠안을 돈이 없어요. 다만 배당 순서·금액이 달라지면 바뀌니 계산기에 0을 넣기 전에 다시 확인하세요.'+sc))
-        :vcard('mid','이 세입자의 보증금은 떠안지 않아요','전입일이 말소기준권리 날짜와 같거나 늦어서 대항력이 없어요. 그래도 집을 비워 달라고 협의(명도)해야 해요.'+sc);
-      h+='<ul class="mlist"><li><span>세입자가 배당으로 받을 돈 (추정)</span><b>'+(ten.got!=null?wm(ten.got):'낙찰가 필요')+'</b></li><li><span><b>낙찰자가 떠안을 돈</b></span><b>'+(ten.take==null?'미확정':ten.take>0?wm(ten.take):'없음 (추정)')+'</b></li></ul><ul class="chk">'+ten.notes.map(k=>'<li>'+esc(AR_NOTE[k](ten.sp))+'</li>').join('')+'</ul>';
-      if(ten.take>0)h+='<button class="btn pri" type="button" id="ar-apply" data-v="'+Math.round(ten.take)+'" style="margin-top:8px">입찰가 계산기에 반영하기</button>';
-      h+='<p class="sub" style="margin:8px 0 0">경매 비용(약 1%)만 먼저 뺀 단순 계산이에요. 당해세·임금채권 등이 있으면 달라져요. 큰 금액은 꼭 전문가에게 확인하세요.</p>'}}
+const AR_NOTE={small:sp=>'소액임차인 기준에 들어 최우선변제로 약 '+wm(sp)+'을 받을 수 있는 것으로 추정해요 (말소기준권리 당시 기준 확인 필요)','small-nobid':()=>'소액임차인 기준에 들어요. 예상 낙찰가를 넣으면 최우선변제 추정액을 계산해요','small-old':()=>'말소기준권리 날짜가 지금 소액임차인 기준(2023.2.21)보다 앞서요. 그때 기준 금액은 아직 넣지 않아 최우선변제를 빼고 보수적으로 계산했어요',
+  'rank-first':()=>'확정일자 효력이 말소기준권리보다 앞서는 것으로 보여요(추정). 배당 순서는 법원 배당표로 확정돼요','rank-late':()=>'확정일자 효력이 말소기준권리보다 늦어요. 앞선 채권이 먼저 배당받는다고 보고 계산했어요','rank-same':()=>'확정일자 날짜가 말소기준권리와 같은 날이에요. 같은 순위(나눠 받음)일 수 있어 보수적으로 늦은 순위로 계산했어요',
+  'rank-unk':()=>'인도(점유) 시점을 몰라 배당 순서를 추정하지 않았어요','sen-unk':()=>'세입자보다 앞선 채권 금액을 넣어야 배당액을 추정해요(빈칸을 0으로 보지 않아요)',nofix:()=>'확정일자가 없으면 순위에 따른 배당은 받지 못해요',noask:()=>'배당요구를 안 했다면 법원 배당을 받지 않아요(배당액 0원으로 봐요)','ask-unk':()=>'배당요구 여부를 확인하면 배당·인수 금액을 추정해요(매각물건명세서·배당요구 종기)',
+  'occ-unk':()=>'실제로 살고 있는지(인도·점유)를 확인해야 대항력을 판단해요. 전입만으로는 알 수 없어요','no-occ':()=>'살지 않는 것으로 확인했다면 대항력이 없는 것으로 봐요. 현장·현황조사서로 다시 확인하세요','no-occ-pay':()=>'살지 않으면 우선변제·최우선변제를 받기 어려워 배당을 0원으로 봤어요','mv-late':()=>'전입일이 말소기준권리 날짜와 같거나 늦어 대항력이 없는 것으로 봐요',nobid:()=>'예상 낙찰가를 넣으면 배당 금액을 추정해요'};
+const AR_ERR={base:'말소기준권리 날짜',mv:'전입신고일',fix:'확정일자',occd:'입주(인도)일',dep:'보증금(0보다 큰 숫자)',bid:'예상 낙찰가(0보다 큰 숫자)',sen:'앞선 채권','future-base':'말소기준권리 날짜(미래)','future-mv':'전입신고일(미래)','future-fix':'확정일자(미래)','future-occd':'입주일(미래)'};
+const AR_HOLD={who:'세입자가 있는지 아직 확인하지 않았어요','who-why':'"세입자 없음"의 근거를 적어 주세요',many:'세입자가 2명 이상이에요. 사람마다 따로 확인해야 해서 자동으로 합산하지 않아요',occ:'실제 거주(인도·점유) 여부',ask:'배당요구 여부','small-basis':'말소기준권리 당시 소액임차인 기준',rank:'배당 순서',bid:'예상 낙찰가',sen:'앞선 채권 금액',take:'떠안을 돈'};
+function auTenantIn(){const v=id=>(($('#'+id)||{}).value||'').trim(),T=D.inv.auction.small[v('ar-tier')]||{cap:0,pay:0};
+  return{who:v('ar-who'),whyNone:v('ar-who-why'),base:v('ar-base'),mv:v('ar-mv'),occ:v('ar-occ'),occd:v('ar-occd'),fix:v('ar-fix'),dep:v('ar-dep'),ask:v('ar-ask'),cap:T.cap,pay:T.pay,smallFrom:D.inv.auction.smallFrom||null,bid:v('ar-bid')||v('au-bidv'),sen:v('ar-sen')}}
+function auRightRun(){const o=$('#arout');if(!o)return;const v=id=>(($('#'+id)||{}).value||'').trim();
+  // 1) 세입자 판정
+  const tin=auTenantIn(),ten=AUC.tenant(tin);R.auSig=AUC.tenantSig(tin);let h='';
+  const occd=$('#ar-occd');if(occd)occd.closest('.field').hidden=tin.occ!=='date';const ww=$('#ar-who-why');if(ww)ww.closest('.field').hidden=tin.who!=='none';
+  $$('#arf .field').forEach(f=>{const id=(f.querySelector('input,select')||{}).id||'';if(!['ar-who','ar-who-why'].includes(id)&&id)f.classList.toggle('dim',tin.who!=='one')});
+  const sc='<br><small>세입자 1명 기준 추정이에요. 법 기준(대항력·우선변제·소액임차인)은 공식 자료와 전문가 확인이 필요해요.</small>';
+  if(ten.state==='unk')h=vcard('mid','세입자 확인 전 · 판단 보류',esc(AR_HOLD[ten.hold[0]]||'세입자 정보를 확인해 주세요')+'. 매각물건명세서·현황조사서·전입세대열람으로 확인한 뒤 골라 주세요.');
+  else if(ten.state==='none')h=vcard('mid','세입자 없음으로 기록했어요','근거: '+esc(tin.whyNone)+'. 서류와 현장 점유 상황이 다르면 다시 고쳐 주세요. 확인한 내용이 "위험 없음"을 뜻하지는 않아요.');
+  else if(ten.state==='many')h=vcard('bad','세입자가 2명 이상 · 판단 보류','사람마다 전입일·확정일자·배당요구가 달라 자동으로 합산하지 않아요. 한 명씩 "1명"으로 바꿔 계산해 보고, 배당 순서는 전문가와 확인하세요. 떠안을 돈은 미확정이에요.');
+  else if(ten.err)h=vcard('bad','입력을 확인해 주세요','다음 값을 확인해 주세요: '+ten.err.map(k=>esc(AR_ERR[k]||k)).join(', ')+'. 고치기 전에는 판정하지 않아요.');
+  else{const hold=ten.hold.filter(k=>AR_HOLD[k]).map(k=>AR_HOLD[k]);
+    h=ten.dk===false?vcard('mid','대항력이 없는 것으로 보여요 (추정)','이 판단으로는 낙찰자가 보증금을 떠안지 않아요. 그래도 집을 비워 달라고 협의(명도)해야 해요.'+sc)
+      :ten.dk==null?vcard('mid','대항력 판단 보류','전입일('+esc(tin.mv)+')은 말소기준권리('+esc(tin.base)+')보다 빠르지만, 실제 거주(인도) 시점을 확인해야 해요. 대항력이 있다면 최대 보증금 '+wm(ten.takeMax)+'을 떠안을 수 있어요.'+sc)
+      :ten.take==null?vcard('bad','대항력이 있을 수 있어요 · 떠안을 돈 미확정','확인할 것: '+esc(hold.join(', '))+'. 배당을 하나도 못 받으면 최대 보증금 '+wm(ten.takeMax)+'을 떠안아요.'+sc)
+      :ten.take>0?vcard('bad','대항력이 있는 것으로 보여요 (추정)','낙찰자가 약 <b>'+wm(ten.take)+'</b>을 떠안을 수 있어요'+(ten.conservative?' (소액임차인 금액을 뺀 보수 계산)':'')+'. 입찰가를 그만큼 낮춰야 해요.'+sc)
+      :vcard('mid','대항력이 있는 것으로 보여요 (추정)','추정으로는 배당으로 보증금을 모두 받아 떠안을 돈이 없어요. 배당 순서·금액이 달라지면 바뀌니 계산기에 0을 넣기 전에 다시 확인하세요.'+sc);
+    h+='<ul class="mlist"><li><span>세입자가 배당으로 받을 돈 (추정)</span><b>'+(ten.got!=null?wm(ten.got):'미확정')+'</b></li><li><span><b>낙찰자가 떠안을 돈</b></span><b>'+(ten.take==null?'미확정 (최대 '+wm(ten.takeMax)+')':ten.take>0?wm(ten.take)+' (추정)':'없음 (추정)')+'</b></li></ul><ul class="chk">'+ten.notes.filter(k=>AR_NOTE[k]).map(k=>'<li>'+esc(AR_NOTE[k](ten.sp))+'</li>').join('')+'</ul>';
+    if(ten.take!=null)h+='<button class="btn pri" type="button" id="ar-apply" data-v="'+Math.round(ten.take)+'" style="margin-top:8px">입찰가 계산기에 반영하기 (추정값)</button>';
+    h+='<p class="sub" style="margin:8px 0 0">경매 비용(약 1%)만 먼저 뺀 단순 계산이에요. 당해세·임금채권 등이 있으면 달라져요. 큰 금액은 꼭 전문가에게 확인하세요.</p>'}
+  const ap=R.auApply,aps=AUC.applyState(ap,R.auSig,v('au-extra'));
+  if(aps==='stale')h=vcard('bad','계산기에 반영한 떠안을 돈이 예전 값이에요','반영한 뒤 세입자 조건이나 낙찰가가 바뀌었어요. 위 결과를 확인하고 다시 반영해 주세요.')+h;
   o.innerHTML=h;
   // 2) 체크리스트 종합
   const items={};AUC.RIGHTS.forEach(([id])=>{const s=v('rk-'+id),w=v('rw-'+id);items[id]={s,why:w};const li=$('#arc li[data-id="'+id+'"]');if(li){li.dataset.s=s;li.classList.toggle('need',(s==='na'||s==='done')&&!w)}});
   const rv=AUC.rightsVerdict(items,ten),c=rv.c,nm=ids=>ids.map(id=>AUC.RIGHTS.find(x=>x[0]===id)[1]),N=AUC.RIGHTS.length,cnt=$('#rck-n');
   if(cnt)cnt.textContent='확인 '+(N-c.unk.length)+' / '+N;R.auRL=rv.level;
-  const sm=$('#arsum');if(sm){const L=rv.level,dk=ten&&!ten.err&&(ten.dk||ten.take==null||ten.take>0);
-    sm.innerHTML=L==='review'?vcard('bad','추가 검토가 필요한 권리가 있어요 · 종합 판단 보류','발견: <b>'+nm(c.found).map(esc).join(', ')+'</b>. 법무사·변호사 등 전문가 확인 전에는 입찰가를 정하지 마세요.'+(c.unk.length?' 미확인 항목도 '+c.unk.length+'개 남아 있어요.':''))
-      :L==='hold'?vcard('mid','아직 확인하지 않은 항목이 '+c.unk.length+'개예요 · 종합 판단 보류','확인 전에는 안전하다고 표시하지 않아요. 남은 항목: '+nm(c.unk).slice(0,3).map(esc).join(', ')+(c.unk.length>3?' 외 '+(c.unk.length-3)+'개':'')+'.')
-      :L==='checked'?vcard('mid','모든 항목을 확인했어요 · 확인 완료가 "위험 없음"은 아니에요',(c.done.length?'확인 완료 '+c.done.length+'개('+nm(c.done).map(esc).join(', ')+')는 그 내용이 입찰가 계산에 반영됐는지 다시 보세요. ':'')+(dk?'세입자 계산에서 대항력이 있거나 떠안을 돈이 남아 있어요.':''))
-      :vcard('ok','체크리스트 '+N+'개 항목에서 문제를 찾지 못했어요','모든 항목이 근거와 함께 "해당 없음"이에요. 이 목록 밖의 위험(당해세·임금채권, 현장 점유 상황 등)은 따로 확인하세요.')}
+  const CF={'tenant-na':'체크리스트는 "선순위 임차인 해당 없음"인데 세입자 계산에는 세입자가 있어요','tenant-found':'세입자 없음으로 골랐는데 체크리스트에는 임차인 문제가 "발견"이에요','multi-na':'세입자가 2명 이상인데 체크리스트는 "여러 명 해당 없음"이에요','multi-found':'체크리스트는 "세입자 여러 명 발견"인데 세입자 계산은 1명 이하예요'};
+  const TH={'tenant-missing':'세입자 계산이 없어요','tenant-err':'세입자 계산 입력에 오류가 있어요','tenant-unk':'세입자 확인이 끝나지 않았어요','tenant-many':'세입자가 여러 명이라 사람마다 확인이 필요해요','tenant-open':'세입자 대항력·떠안을 돈이 미확정이에요'};
+  const sm=$('#arsum');if(sm){const L=rv.level,extra=[...rv.conflicts.map(k=>CF[k]),rv.tenant?TH[rv.tenant]:''].filter(Boolean);
+    sm.innerHTML=L==='review'?vcard('bad','추가 검토가 필요한 권리가 있어요 · 종합 판단 보류','발견: <b>'+nm(c.found).map(esc).join(', ')+'</b>. 법무사·변호사 등 전문가 확인 전에는 입찰가를 정하지 마세요.'+(c.unk.length?' 미확인 항목도 '+c.unk.length+'개 남아 있어요.':'')+(extra.length?'<br>· '+extra.map(esc).join('<br>· '):''))
+      :L==='hold'?vcard('mid','확인이 끝나지 않았어요 · 종합 판단 보류',(c.unk.length?'미확인 항목 '+c.unk.length+'개: '+nm(c.unk).slice(0,3).map(esc).join(', ')+(c.unk.length>3?' 외 '+(c.unk.length-3)+'개':'')+'. ':'')+(extra.length?'<br>· '+extra.map(esc).join('<br>· '):'')+'<br>확인 전에는 안전하다고 표시하지 않아요.')
+      :L==='checked'?vcard('mid','모든 항목을 확인했어요 · 확인 완료가 "위험 없음"은 아니에요',(c.done.length?'확인 완료 '+c.done.length+'개('+nm(c.done).map(esc).join(', ')+')는 그 내용이 입찰가 계산에 반영됐는지 다시 보세요. ':'')+(ten&&ten.dk?'세입자에게 대항력이 있는 것으로 보여요.':''))
+      :vcard('mid','체크리스트 '+N+'개 항목을 근거와 함께 "해당 없음"으로 기록했어요','이 기록이 "안전하다"는 뜻은 아니에요. 이 목록 밖의 위험(당해세·임금채권, 현장 점유 상황 등)은 따로 확인하세요.')}
   auBidRun()}
 function myRate(u){const m=(store.get('jg-aurate')||{})[u.region];return m&&m.v?{v:m.v,when:'내가 확인한 값 ('+m.when+')',src:null,mine:1}:null}
 function auRate(u){const A=D.inv.auction;return myRate(u)||A.rates[u.region]||A.rates['전국']}
@@ -1177,7 +1276,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
     if(tl){tl.querySelector('b').textContent=rt?rt.v+'%':'직접 확인';tl.querySelector('small').textContent=rt?rt.when:'아래 3분 확인법을 보세요'}
     $('#aus-msg').innerHTML=m?'저장했어요. <b>'+m.v+'%</b>를 입찰가 계산기에 쓰고 있어요. <button type="button" class="tlink" id="aus-clear">지우기</button>':'지웠어요. 다시 기사 수치(없으면 전국 평균)로 계산해요.';
     if(t.id==='aus-clear')$('#aus-v').value='';auBidRun();return}
-  if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;auBidRun();jump('s-au-bid')}return}
+  if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;const s=$('#au-extra-s');if(s)s.value='assumed';R.auApply={v:t.dataset.v,sig:R.auSig};auRightRun();jump('s-au-bid')}return}
   if(t.id==='home'){wz=null;home();return}
   if(t.id==='restart'){startWiz('none');return}
   if(t.dataset.p){openSheet(t.dataset.p);return}
