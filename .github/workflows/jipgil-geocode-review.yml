@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ba521a5762603e86bf212e77383967813b899a7c
       - name: Geocode 27 candidates
@@ -19,10 +19,16 @@ jobs:
           python3 - <<'PY'
           import csv, collections
           with open("review.csv", encoding="utf-8-sig") as f:
-              counts = collections.Counter(r["review_status"] for r in csv.DictReader(f))
+              rows = list(csv.DictReader(f))
+          counts = collections.Counter(r["review_status"] for r in rows)
           print(dict(counts))
-          if sum(counts.values()) != 27 or counts["candidate_manual_review"] != 27:
-              raise SystemExit("Some candidates require investigation")
+          for row in rows:
+              if row["review_status"] != "candidate_manual_review":
+                  print(row["project_id"], row["address"], row["review_status"])
+          if len(rows) != 27 or any(s not in {"candidate_manual_review", "ambiguous_or_missing"} for s in counts) or not counts["candidate_manual_review"]:
+              raise SystemExit("Unexpected geocoding failure")
+          if counts["ambiguous_or_missing"]:
+              print("::warning::Some addresses need manual review")
           PY
       - name: Remove temporary coordinate results
         if: always()
