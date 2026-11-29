@@ -233,6 +233,13 @@ body.has-dock .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
 .lcf.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:600px){.lcf.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lcf.two .field label{font-size:12px}}
 .vc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:20px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh);border-left:6px solid var(--line)}.vc b{font-size:16px}.vc p{margin:4px 0 0;font-size:14px;line-height:1.6}.vdot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--line)}
 .vc.ok{border-left-color:#3aa76d}.vc.ok .vdot{background:#3aa76d}.vc.mid{border-left-color:#f0b429}.vc.mid .vdot{background:#f0b429}.vc.bad{border-left-color:#e5533d}.vc.bad .vdot{background:#e5533d}
+.sth .sbtn{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;width:100%;margin:0 0 12px}.sth .sbtn svg{width:16px;height:16px}
+.sflow{list-style:none;counter-reset:sf;margin:0 0 12px;padding:0}.sflow>li{counter-increment:sf;position:relative;padding:7px 0 7px 34px;font-size:14px;line-height:1.9;border-bottom:1px dashed var(--line)}.sflow>li:last-child{border:0}.sflow>li::before{content:counter(sf);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:8px;background:var(--coral);color:#fff;display:grid;place-items:center;font:400 14px "Jua",sans-serif}.sflow small{display:block;color:var(--mute);font-size:12px;line-height:1.5;margin-top:4px}
+.ui{display:inline-block;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:0 8px;margin:0 2px;font-size:13px;font-weight:700;line-height:1.7;white-space:nowrap}.ui.hl{background:var(--peach);color:var(--coralink);border-color:transparent}.uar{color:var(--mute);font-weight:800;margin:0 1px}.crt{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.crt .ui{margin:0}
+.mtab{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);border-radius:14px;padding:8px}.mtab div{background:var(--card);border-radius:10px;padding:8px 6px;text-align:center}.mtab span{display:block;font-size:12px;color:var(--mute)}.mtab b{display:block;font-size:18px;margin:2px 0}.mtab small{font-size:11px;color:var(--mute);line-height:1.35}.mtab .on{outline:2.5px solid var(--coral)}.mtab .on small{color:var(--coralink);font-weight:700}
+.mycrt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:8px 10px;border-radius:12px;background:var(--peach)}.mycrt span{font-size:13px;color:var(--mute)}.mycrt span::after{content:" →"}.mycrt b{color:var(--coralink);font-size:15px}
+.crtall{margin:6px 0 2px}.crtall summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--coralink)}.crtall ul{list-style:none;margin:6px 0 0;padding:0}.crtall li{padding:5px 8px;border-radius:10px;font-size:13px;line-height:1.5}.crtall li b{display:block}.crtall li span{color:var(--mute)}.crtall li.on{background:var(--peach)}.crtchk{display:inline-block;margin-top:6px;font-size:13px}
+.srow{display:flex;gap:8px;align-items:flex-end}.srow .btn{flex:none}.tlink{border:0;background:none;padding:0;color:var(--coralink);font-weight:700;text-decoration:underline;cursor:pointer;font-size:inherit}
 .tbars{display:flex;align-items:flex-end;justify-content:space-around;gap:6px;height:150px;margin:10px 0 8px}.tb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}.tb i{display:block;width:100%;max-width:34px;border-radius:8px 8px 0 0;background:var(--soft)}.tb.hi i{background:var(--coral)}.tb b{font-size:12px}.tb span{font-size:12px;color:var(--mute)}
 .stl{list-style:none;margin:0;padding:0}.stl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.stl li:last-child{border:0}.stl .sn{flex:none;width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--mute);display:grid;place-items:center;font:400 14px "Jua",sans-serif}.stl li.past{opacity:.55}.stl li.now .sn{background:var(--coral);color:#fff}.stl li.now{background:var(--peach);border-radius:12px;padding:10px;border:0}.stl p{margin:4px 0 0;font-size:14px}
 .scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scn div{background:var(--soft);border-radius:14px;padding:10px 12px}.scn span{display:block;font-size:12px;color:var(--mute);font-weight:700}.scn b{font-size:18px;font-weight:800;color:var(--okink)}.scn .neg b{color:var(--badink)}
@@ -715,7 +722,7 @@ function rdCheck(u){const items=['토지이음에 주소를 넣어 정비구역�
   return '<section class="blk" id="s-chk"><h2 class="h2 disp rv">계약 전 체크리스트</h2><div class="card rv"><ul class="chk">'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div><div class="card rv"><h3 style="margin:0 0 6px">바로가기</h3>'+D.inv.links.filter(l=>!l.only||l.only===u.region).filter(l=>!/경매/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></section>'}
 
 /* 경매 */
-function auGuide(u){const A=D.inv.auction,rt=A.rates[u.region]||A.rates['전국'],cut=A.cut[u.region]||A.cut['기타'];
+function auGuide(u){const A=D.inv.auction,rt=auRate(u),cut=A.cut[u.region]||A.cut['기타'];
   const S=[['내 지역 규제·대출 확인','토지거래허가와 잔금대출 규칙부터 봐요. 대출이 안 되면 필요한 현금이 크게 달라져요.','s-au-rule','규제 보기'],
    ['물건 찾기','법원경매정보 사이트에서 지역·용도·가격대로 찾아요. 처음에는 아파트만 보세요.','s-au-local','찾는 법 보기'],
    ['권리분석 (떠안을 돈이 있나?)','세입자 보증금, 유치권처럼 낙찰자가 대신 물어야 하는 게 있는지 봐요. 경매에서 가장 중요한 단계예요.','s-au-right','권리분석 하기'],
@@ -748,16 +755,16 @@ function auBidRun(){const o=$('#auout');if(!o)return;const g=id=>+(($('#'+id)||{
   const appr=g('au-appr'),fail=g('au-fail'),cut=g('au-cut'),mk=g('au-mk'),mv=g('au-mv'),fix=g('au-fix'),ex=g('au-extra'),mg=g('au-margin'),inc=g('au-inc');
   if(!appr||!mk){o.innerHTML='<p class="sub" style="margin:0">감정가와 지금 시세를 넣으면 계산해요.</p>';return}
   const reg=u.zone==='regulated',tp=taxPct(mk,(u.houses||0)+1,reg)/100,min=appr*Math.pow(1-cut/100,fail),next=min*(1-cut/100),dep=min*0.1;
-  const rt=(A.rates[u.region]||A.rates['전국']),avg=appr*rt.v/100,maxB=(mk*(1-mg/100)-mv-fix-ex)/(1+tp);
+  const rt=auRate(u),avg=appr*rt.v/100,maxB=(mk*(1-mg/100)-mv-fix-ex)/(1+tp);
   const sug=maxB<min?null:Math.min(maxB,Math.max(min,avg));const bid=g('au-bidv')||sug||min;
   const noLoan=u.houses>=1&&u.capital;const loan=noLoan||!inc?0:bankLim(Math.min(bid,appr),inc,0,u).lim;
   const cost=bid*(1+tp)+mv+fix+ex,cash=Math.max(0,cost-loan),safe=mk-cost;
   let h='<div class="mrange"><span>최대 입찰가 (안전마진 '+mg+'% 남기는 선)</span><b>'+(maxB>0?wm(maxB):'계산 불가')+'</b><small>시세에서 마진·명도·수리·인수금액·취득세를 빼고 거꾸로 계산했어요</small></div>';
   h+='<p class="vhead">가격 한눈에 <small>(초록 구간이 입찰해 볼 만한 범위)</small></p>'+ladder([[min,'최저가',wm(min),'p1'],[avg,'예상 낙찰가',wm(avg),'p2']].concat(maxB>0?[[maxB,'내 최대 입찰가',wm(maxB),'p3']]:[]).concat([[mk,'지금 시세',wm(mk),'p4']]),maxB>min?[min,maxB]:null);
-  h+=maxB<min?vcard('bad','이번 회차는 목표 수익이 안 나와요','최저가 '+wm(min)+'가 최대 입찰가보다 높아요. 유찰되면 다음 회차 최저가는 <b>'+wm(next)+'</b>예요.'):avg>maxB?vcard('mid','낙찰 확률은 낮을 수 있어요',esc(u.region in A.rates?u.region:'전국')+' 평균 낙찰가율('+rt.v+'%, '+esc(rt.when)+')로 보면 보통 '+wm(avg)+' 안팎에서 낙찰돼요. 내 최대 입찰가가 그보다 낮아요.'):vcard('ok','입찰해 볼 만해요','최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이에서 쓰면 돼요. 지역 평균 낙찰가 수준('+wm(avg)+')이 이 범위 안에 있어요.');
+  h+=maxB<min?vcard('bad','이번 회차는 목표 수익이 안 나와요','최저가 '+wm(min)+'가 최대 입찰가보다 높아요. 유찰되면 다음 회차 최저가는 <b>'+wm(next)+'</b>예요.'):avg>maxB?vcard('mid','낙찰 확률은 낮을 수 있어요',esc(rt.mine||u.region in A.rates?u.region:'전국')+' 평균 낙찰가율('+rt.v+'%, '+esc(rt.when)+')로 보면 보통 '+wm(avg)+' 안팎에서 낙찰돼요. 내 최대 입찰가가 그보다 낮아요.'):vcard('ok','입찰해 볼 만해요','최저가 '+wm(min)+'~최대 '+wm(maxB)+' 사이에서 쓰면 돼요. 지역 평균 낙찰가 수준('+wm(avg)+')이 이 범위 안에 있어요.');
   h+='<ul class="mlist">'+[['이번 회차 최저매각가',wm(min)],['입찰보증금 (최저가의 10%, 입찰 당일 수표)',wm(dep)],['지역 평균 낙찰가율로 본 예상 낙찰가',wm(avg)+' ('+rt.v+'%)'],['<b>내 입찰가로 계산</b>',wm(bid)],['+ 취득세 (약 '+(tp*100).toFixed(1)+'%)',wm(bid*tp)],['+ 명도·수리·떠안을 돈',wm(mv+fix+ex)],['<b>총비용</b>',wm(cost)],['− 경락잔금대출',noLoan?'어려워요 (보유 주택)':inc?wm(loan):'연소득을 넣어 주세요'],['<b>필요한 현금</b>',wm(cash)],['시세 대비 남는 돈',(safe<0?'−':'')+wm(Math.abs(safe))+' ('+Math.round(safe/mk*100)+'%)']].map(r=>'<li><span>'+r[0]+'</span><b>'+r[1]+'</b></li>').join('')+'</ul>';
   if(u.netAssets!=null)h+='<p class="mhave '+(u.netAssets>=cash?'ok':'bad')+'">내 순자산 <b>'+wm(u.netAssets)+'</b> → '+(u.netAssets>=cash?'필요한 현금을 낼 수 있어요':'약 '+wm(cash-u.netAssets)+' 부족해요')+'</p>';
-  o.innerHTML=h+srcHtml([rt.src])}
+  o.innerHTML=h+(rt.src?srcHtml([rt.src]):'<p class="sub" style="margin:8px 0 0">예상 낙찰가는 내가 법원경매 매각통계에서 확인해 저장한 값으로 계산했어요.</p>')}
 function smallTier(u){return u.region==='서울'?'서울':['경기','인천','세종'].includes(u.region)?'과밀':['부산','대구','대전','광주','울산'].includes(u.region)?'광역':'기타'}
 function auRight(u){const T=D.inv.auction.small;
   return '<section class="blk" id="s-au-right"><h2 class="h2 disp rv">권리분석 도우미</h2><p class="sub rv">세입자가 있는 집이면, 낙찰자가 보증금을 떠안는지 계산해요. 날짜는 등기부등본과 매각물건명세서에 나와요.</p>'+
@@ -780,9 +787,25 @@ function auRightRun(){const o=$('#arout');if(!o)return;const v=id=>($('#'+id)||{
   if(take>0)h+='<button class="btn pri" type="button" id="ar-apply" data-v="'+Math.round(take)+'" style="margin-top:8px">입찰가 계산기에 반영하기</button>';
   h+='<p class="sub" style="margin:8px 0 0">경매 비용(약 1%)만 먼저 뺀 단순 계산이에요. 당해세·임금채권 등이 있으면 달라져요. 큰 금액은 꼭 전문가에게 확인하세요.</p>';
   o.innerHTML=h}
-function auLocal(u){const A=D.inv.auction,rt=A.rates[u.region],cut=A.cut[u.region]||A.cut['기타'];
-  return '<section class="blk" id="s-au-local"><h2 class="h2 disp rv">'+esc(u.region||'우리')+' 경매 시장</h2><div class="ptiles rv">'+[['아파트 낙찰가율',rt?rt.v+'%':'자료 없음',rt?rt.when:'공개된 지역 수치를 찾지 못했어요'],['전국 아파트 낙찰가율',A.rates['전국'].v+'%',A.rates['전국'].when],['유찰 시 저감률',cut+'%','관할 법원마다 달라요']].map(t=>'<div class="ptile"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></div>').join('')+'</div>'+
-  auTrend()+'<div class="card rv"><h3 style="margin:0 0 6px">이 숫자, 이렇게 써요</h3><ul class="chk"><li>낙찰가율이 100% 안팎이면 감정가 수준에서 낙찰돼요. 감정가가 시세보다 낮을 때만 이득이에요</li><li>낙찰가율이 낮은 지역은 유찰을 기다려 볼 만하지만, 다른 사람도 같은 생각을 해요</li><li>감정가는 보통 몇 달 전 시세 기준이라 지금 시세와 꼭 비교하세요</li></ul></div>'+
+function myRate(u){const m=(store.get('jg-aurate')||{})[u.region];return m&&m.v?{v:m.v,when:'내가 확인한 값 ('+m.when+')',src:null,mine:1}:null}
+function auRate(u){const A=D.inv.auction;return myRate(u)||A.rates[u.region]||A.rates['전국']}
+function myCourt(u,C){if(!u.district)return null;const d=u.district;return C.find(c=>c.a.some(x=>d===x||d.indexOf(x+' ')===0))||null}
+function auCourts(u,A,C){if(!C.length)return '<small>사는 시·군을 맡는 지방법원(또는 지원)을 고르세요</small>';
+  const mine=myCourt(u,C),one=C.length===1;
+  let h=mine?'<div class="mycrt"><span>'+esc(u.district)+'</span><b>'+esc(mine.n)+'</b></div>':one?'<div class="mycrt"><span>'+esc(u.region)+'</span><b>'+esc(C[0].n)+'</b></div>':'<small>'+(u.district?esc(u.district)+'의 법원은 아래 공식 확인에서 찾아 주세요. ':'구·시를 고르지 않아서 전체 목록을 보여드려요. ')+'</small>';
+  if(!one)h+='<details class="crtall"'+(mine?'':' open')+'><summary>'+(mine?'다른 구·시는 어느 법원?':esc(u.region)+' 법원별 담당 지역')+'</summary><ul>'+C.map(c=>'<li'+(c===mine?' class="on"':'')+'><b>'+esc(c.n)+'</b><span>'+c.a.map(esc).join(' · ')+'</span></li>').join('')+'</ul></details>';
+  return h+'<a class="tlink crtchk" href="'+esc(A.courtCheck)+'" target="_blank" rel="noopener">내 동네 관할 법원 공식 확인 (동 이름 검색)</a><small>'+esc(A.courtNote||'')+'</small>'}
+function auStat(u){const A=D.inv.auction,C=(A.courts||{})[u.region]||[],m=myRate(u),pub=A.rates[u.region];
+  const ui=t=>'<span class="ui">'+esc(t)+'</span>',ar='<span class="uar">›</span>';
+  return '<div class="card rv sth" id="au-stat"><h3 style="margin:0 0 2px">우리 지역 낙찰가율 직접 확인하기</h3><p class="sub" style="margin:0 0 10px">'+(pub?'위 숫자보다 더 최근이거나 더 좁은 지역(시·군)이 궁금할 때':'이 지역은 공개된 기사 수치가 없어서 직접 보는 게 가장 정확해요')+' · 3분이면 돼요</p>'+
+  '<a class="btn pri sbtn" href="https://www.courtauction.go.kr" target="_blank" rel="noopener">법원경매정보 열기 '+EXT+'</a>'+
+  '<ol class="sflow"><li><b>맨 위 메뉴</b>에서 '+ui('매각통계')+'를 눌러요</li><li>'+ui('용도별 매각통계')+'를 골라요</li><li><b>법원</b>을 골라요'+auCourts(u,A,C)+'</li><li><b>용도</b> '+ui('주거용')+ar+ui('아파트')+', <b>기간</b>은 지난 한 달'+'</li><li>결과 표에서 <b>매각가율</b> 칸을 봐요</li></ol>'+
+  '<div class="mtab" aria-hidden="true"><div><span>매각건수</span><b>12</b></div><div><span>매각률</span><b>35%</b><small>= 낙찰률<br>(팔린 비율)</small></div><div class="on"><span>매각가율</span><b>82%</b><small>= 낙찰가율<br>이 숫자예요</small></div></div><p class="sub" style="margin:4px 0 10px;text-align:center">예시 화면이에요. 실제 숫자는 사이트에서 확인하세요.</p>'+
+  '<div class="srow"><div class="field" style="margin:0;flex:1"><label for="aus-v">확인한 매각가율 (%)</label><input id="aus-v" type="number" inputmode="decimal" min="1" max="200" value="'+(m?m.v:'')+'" placeholder="예: 82"></div><button class="btn pri" type="button" id="aus-save">저장</button></div>'+
+  '<p class="sub" id="aus-msg" style="margin:6px 0 0">'+(m?'저장된 값 <b>'+m.v+'%</b>를 입찰가 계산기에 쓰고 있어요. <button type="button" class="tlink" id="aus-clear">지우기</button>':'저장하면 입찰가 계산기의 예상 낙찰가가 이 숫자로 바뀌어요. 이 기기에만 저장돼요.')+'</p>'+(C.length?srcHtml([...new Set(C.map(c=>c.src))]):'')+'</div>'}
+function auLocal(u){const A=D.inv.auction,rt=myRate(u)||A.rates[u.region],cut=A.cut[u.region]||A.cut['기타'];
+  return '<section class="blk" id="s-au-local"><h2 class="h2 disp rv">'+esc(u.region||'우리')+' 경매 시장</h2><div class="ptiles rv">'+[['아파트 낙찰가율',rt?rt.v+'%':'직접 확인',rt?rt.when:'아래 3분 확인법을 보세요'],['전국 아파트 낙찰가율',A.rates['전국'].v+'%',A.rates['전국'].when],['유찰 시 저감률',cut+'%','관할 법원마다 달라요']].map(t=>'<div class="ptile"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></div>').join('')+'</div>'+
+  auStat(u)+auTrend()+'<div class="card rv"><h3 style="margin:0 0 6px">이 숫자, 이렇게 써요</h3><ul class="chk"><li>낙찰가율이 100% 안팎이면 감정가 수준에서 낙찰돼요. 감정가가 시세보다 낮을 때만 이득이에요</li><li>낙찰가율이 낮은 지역은 유찰을 기다려 볼 만하지만, 다른 사람도 같은 생각을 해요</li><li>감정가는 보통 몇 달 전 시세 기준이라 지금 시세와 꼭 비교하세요</li></ul></div>'+
   '<div class="card rv"><h3 style="margin:0 0 6px">경매 물건, 이렇게 찾아요</h3><ol class="how"><li>아래 <b>대법원 법원경매정보</b> 링크를 열어요</li><li>물건 검색에서 법원(또는 지역), 용도 <b>아파트</b>, 감정가 범위를 골라요</li><li>마음에 드는 물건은 <b>매각물건명세서·현황조사서·감정평가서</b>를 꼭 열어 봐요. 세입자와 떠안을 권리가 여기에 나와요</li><li>사건번호를 적어 두고 위의 권리분석·입찰가 계산기에 숫자를 넣어요</li></ol><p class="sub" style="margin:8px 0 0">법원경매는 공식 목록 자료(API)가 없어서 이 사이트 안에 물건을 직접 보여드리지 못해요. <b>온비드 공매</b>(캠코가 하는 별도 제도) 목록은 사이트 안에서 보여드리는 방법을 준비하고 있어요.</p></div>'+
   '<div class="card rv"><h3 style="margin:0 0 6px">물건 찾기·서류 확인</h3>'+D.inv.links.filter(l=>/경매|등기|실거래|온비드/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div>'+srcHtml(['hk-auction-2610','kmib-auction-2610'])+'</section>'}
 
@@ -1015,6 +1038,12 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
   if(t.id==='redo'||t.id==='redo2'){startWiz(U&&isInv(U)?U.goal:'none');return}
   if(t.dataset.pg!=null){showPage(+t.dataset.pg);return}
   if(t.dataset.jump){jump(t.dataset.jump);return}
+  if(t.id==='aus-save'||t.id==='aus-clear'){const u=R.u,all=store.get('jg-aurate')||{},v=+(($('#aus-v')||{}).value||0);
+    if(t.id==='aus-save'){if(!(v>=20&&v<=200)){$('#aus-msg').innerHTML='20~200 사이 숫자로 넣어 주세요. 표의 <b>매각가율</b> 칸 숫자예요.';return}const d=new Date();all[u.region]={v:Math.round(v*10)/10,when:(d.getMonth()+1)+'/'+d.getDate()+' 저장'}}else delete all[u.region];
+    store.set('jg-aurate',all);const m=myRate(u),A=D.inv.auction,rt=m||A.rates[u.region],tl=$('#s-au-local .ptile');
+    if(tl){tl.querySelector('b').textContent=rt?rt.v+'%':'직접 확인';tl.querySelector('small').textContent=rt?rt.when:'아래 3분 확인법을 보세요'}
+    $('#aus-msg').innerHTML=m?'저장했어요. <b>'+m.v+'%</b>를 입찰가 계산기에 쓰고 있어요. <button type="button" class="tlink" id="aus-clear">지우기</button>':'지웠어요. 다시 기사 수치(없으면 전국 평균)로 계산해요.';
+    if(t.id==='aus-clear')$('#aus-v').value='';auBidRun();return}
   if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;auBidRun();jump('s-au-bid')}return}
   if(t.id==='home'){wz=null;home();return}
   if(t.id==='restart'){startWiz('none');return}
