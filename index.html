@@ -319,6 +319,7 @@ body.m-easy .xp,body:not(.m-easy):not(.m-pro) .xp{display:none!important}body.m-
 .pst.cond{background:var(--butter);color:var(--butterink)}.pst.unk{background:var(--soft);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}.pst.done{background:var(--okbg);color:var(--okink)}
 .rec .pst{position:absolute;top:14px;right:14px}
 .mhave.info{background:var(--soft)}
+.ckresume{margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--line);font-size:14px}.ckresume[hidden]{display:none}.ckre[hidden]{display:none}
 .ckleft{margin:10px 0 0;font-size:13px}.ckleft span{display:inline-block;margin:4px 6px 0 0;padding:3px 9px;border-radius:999px;background:var(--badbg);color:var(--badink);font-weight:700;font-size:12px}
 /* pages */
 [hidden]{display:none!important}
@@ -572,7 +573,7 @@ const HC=window.JGHome;
 const getMode=()=>store.get('jg-mode')==='pro'?'pro':'easy';
 function setMode(m){document.body.classList.toggle('m-pro',m==='pro');document.body.classList.toggle('m-easy',m!=='pro');store.set('jg-mode',m);
   $$('[data-mode]').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
-function homeTop(u,ny,nm){const k=mKind(u),ck=store.get('jg-ck')||{},done=CK.filter((c,i)=>ck[i]).length;
+function homeTop(u,ny,nm){const k=mKind(u),done=ckState().done;
   const st={hasPrice:!!(u.housePrice||hpGuess(u)),hasIncome:u.householdIncome!=null||u.myIncome!=null,hasDeposit:false,yes:ny,may:nm,ckDone:done,ckTotal:CK.length};
   const acts=HC.nextActions(k==='buy'?(u.goal==='save'?'save':'buy'):k,st);
   const L=D.lr,z=L.zones[u.zone||'local'];
@@ -996,7 +997,7 @@ function fraudPick(u){const rent=u.goal==='jeonse'||u.goal==='monthly',cap=['서
   if(!out.length){add('empty','가장 흔한 전세 피해 유형이에요');add('trust','최근 늘어난 수법이에요');add('double','대리인 계약에서 자주 생겨요')}
   return out.slice(0,3)}
 function fraudCard(t,why,i){return '<details class="type rv'+(why?' hot':'')+'" style="--i:'+(i%3)+'"'+(why&&i===0?' open':'')+'><summary><b>'+esc(t.name)+'</b><span>'+esc(why||t.how.split('.')[0])+'</span></summary><p><b>어떻게 속이나요?</b> '+lt(t.how)+'</p><p class="pv"><b>이렇게 막아요</b> '+lt(t.prevent)+'</p>'+(t.src?srcHtml(t.src):'<p class="sub" style="margin:0 0 8px">일반 안전 수칙</p>')+'</details>'}
-function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';const ck=store.get('jg-ck')||{};const all=[...F.types,...F.buyerTypes];
+function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';const CV=ckState();const all=[...F.types,...F.buyerTypes];
   const picks=fraudPick(u);const who=[u.age!=null?u.age+'세':'',u.newlywed?'신혼':'',u.region&&u.region!=='기타'?u.region:'',CAT[u.goal]||''].filter(Boolean).join(' · ');
   let h='<section class="blk" id="s-safe"><h2 class="h2 disp rv">사기 예방, 나에게 맞게</h2><p class="sub rv">'+esc(who)+' 상황에서 특히 조심할 수법부터 보여드려요.</p>';
   h+='<div class="types">'+picks.map((p,i)=>{const t=all.find(x=>x.id===p.id);return t?fraudCard(t,p.why,i):''}).join('')+'</div>';
@@ -1004,7 +1005,7 @@ function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';cons
   h+='<details class="fold rv"><summary>다른 수법 '+rest.length+'가지 더 보기</summary><div class="types">'+rest.map((t,i)=>fraudCard(t,'',i)).join('')+'</div></details>';
   h+='<div class="card rv" style="margin-top:12px"><h3 style="margin:0 0 10px">'+esc(F.rule333.name)+'</h3><div class="r333">'+F.rule333.stages.map((st,i)=>'<details class="stg"'+(i===0?' open':'')+'><summary><b>'+esc(st.stage)+'</b><span>'+st.items.length+'가지 확인</span></summary><span class="sn">'+(i+1)+'</span><ul>'+st.items.map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul>'+(st.note?'<p class="sub" style="margin:4px 0 0">'+esc(st.note)+'</p>':'')+'</details>').join('')+'</div>'+srcHtml([...new Set(F.rule333.stages.flatMap(x=>x.src))])+'</div>';
   if(u.goal==='buy')h+='<div class="card rv"><h3 style="margin:0 0 8px">'+esc(F.buyer.title)+'</h3><ul class="chk">'+F.buyer.items.map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul></div>';
-  const ckHtml='<div class="ckbar"><i id="ckbar" style="width:0"></i></div><p class="sub" id="ckres" style="margin:0 0 4px"></p><div class="ck" id="ck">'+CK.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(ck[i]?' checked':'')+'><span><b>'+lt(c[0])+'</b> <em class="pst ckst" data-ck="'+i+'"></em><br><span class="sub">'+lt(c[1])+'</span></span></label>').join('')+'</div><div class="ckleft" id="ckleft" aria-live="polite"></div>'+srcHtml(CK_SRC);
+  const ckHtml='<div class="ckbar"><i id="ckbar" style="width:0"></i></div><p class="sub" id="ckres" style="margin:0 0 4px"></p><div class="ckresume" id="ckresume"'+(CV.resumable.length?'':' hidden')+'><p style="margin:0 0 6px">이 기기에 예전 체크 기록이 있어요. <b>'+CV.resumable.length+'개</b> 항목은 내용이 바뀌지 않았어요. <b>같은 집(같은 계약)</b>을 확인하던 거라면 이어서 쓸 수 있어요. 내용이 바뀐 항목은 다시 확인해야 해요.</p><button class="btn" type="button" id="ck-resume">같은 집이에요 · 이어서 쓰기</button> <button class="ghost" type="button" id="ck-dismiss">다른 집이에요</button></div><p class="sub" id="cksave" style="color:var(--badink)" hidden>이 기기에 저장하지 못했어요. 새로고침하면 지금 체크가 사라질 수 있어요.</p><div class="ck" id="ck">'+CK.map((c,i)=>{const r=CV.rows[i];return '<label><input type="checkbox" data-id="'+c[3]+'"'+(r.checked?' checked':'')+'><span><b>'+lt(c[0])+'</b> <em class="pst ckst" data-ck="'+c[3]+'"></em> <em class="pst unk ckre" data-id="'+c[3]+'"'+(r.recheck?'':' hidden')+'>내용이 바뀌어 다시 확인</em><br><span class="sub">'+lt(c[1])+'</span></span></label>'}).join('')+'</div><div class="ckleft" id="ckleft" aria-live="polite"></div>'+srcHtml(CK_SRC);
   h+=rent?'<div class="card rv"><h3 style="margin:0 0 2px">계약 전 체크리스트</h3>'+ckHtml+'</div>':'<details class="fold rv"><summary>전·월세 계약 체크리스트 보기</summary><div class="card">'+ckHtml+'</div></details>';
   h+='<details class="fold rv"><summary>계약 전에 직접 확인하는 사이트</summary><div class="card">'+F.tools.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>';
   h+='<div class="card help rv"><h3 style="margin:0 0 8px">피해가 의심되면 바로 연락하세요</h3><div class="tels">'+F.help.map(x=>'<div class="tel"><b>'+esc(x.tel)+'</b><span>'+esc(x.name)+'<br>'+esc(x.what)+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0">'+esc(F.helpNote)+'</p>'+srcHtml(['help-centers','report-channels'])+'</div>';
@@ -1046,16 +1047,18 @@ const ROADS={
   ['꾸준히 납입하기','가입기간과 납입 횟수가 점수와 자격에 영향을 줘요.',['2년 이상 유지해야 우대금리']],
   ['내 가점 확인','아래 계산기로 내 점수를 확인해요.',['무주택기간·부양가족·통장기간 84점 만점']],
   ['공고 확인·신청','청약홈에서 분양 공고를 보고 신청해요.',['특별공급(신혼·생애최초 등) 자격도 확인']]]]};
-const CK=[['등기부등본의 소유자와 집주인이 같은 사람인가요?','신분증으로 본인 확인. 대리인이면 위임장·인감증명서 확인','소유자 본인 확인'],
- ['등기부등본 을구의 근저당(선순위 채권)을 확인했나요?','근저당 같은 선순위 채권과 내 보증금을 더한 금액이 집값에서 얼마인지 따져 보세요. HUG 반환보증은 이 합계가 주택가격의 90% 이내여야 해요','선순위 채권'],
- ['전세가율을 선순위 채권과 함께 따져 봤나요?','전세가율(보증금 ÷ 매매가)만 낮다고 안전한 건 아니에요. 근저당·앞선 세입자 보증금·미납 세금을 더해서 봐야 해요','전세가율·선순위 함께'],
- ['압류·가압류·신탁 등기가 없나요?','신탁 등기가 있으면 신탁원부를 떼어 신탁회사의 동의가 있는지 확인하세요. 동의 없이 계약하면 집이 팔릴 때 새 주인에게 대항할 수 없어요','압류·신탁'],
- ['건축물대장에 불법건축물 표시가 없나요?','전세대출·보증보험이 거절될 수 있어요','불법건축물'],
- ['집주인의 국세·지방세 체납을 확인했나요?','계약 전에는 집주인 동의가 필요해요. 보증금 1천만원이 넘는 계약을 맺은 뒤에는 입주(임대차 시작)일까지 집주인 동의 없이 세무서에서 미납 국세를 열람할 수 있어요','세금 체납'],
- ['등록된 공인중개사인가요?','중개사무소 등록 여부 확인','중개사 등록'],
- ['전세보증금 반환보증에 가입할 수 있는 집인가요?','계약 전에 HUG·HF·SGI에 가입 가능 여부를 확인하세요. HUG는 빌라 등에서 보증금이 공시가격의 126%를 넘으면 가입이 어려워요','반환보증 가입 가능'],
- ['잔금일에 등기부등본을 다시 떼어 봤나요?','계약 후 새 대출이 생겼는지 확인','잔금일 등기부 재확인'],
- ['입주 당일 전입신고와 확정일자를 받았나요?','입주와 전입신고를 마치면 다음 날 0시부터 대항력이 생기고, 확정일자까지 받아야 우선변제권이 생겨요','전입신고·확정일자']];
+// [질문, 설명, 짧은 이름, 고유 id, rev]. 문구·법적 의미를 바꾸면 rev를 올려요(예전 체크는 "다시 확인"). 순서를 바꾸거나 넣고 빼도 id로 저장돼 체크가 옮겨가지 않아요.
+// rev 2: HOME-002에서 질문·안내가 바뀐 항목(선순위 채권, 전세가율, 압류·신탁, 세금 체납, 반환보증, 전입·확정일자).
+const CK=[['등기부등본의 소유자와 집주인이 같은 사람인가요?','신분증으로 본인 확인. 대리인이면 위임장·인감증명서 확인','소유자 본인 확인','owner',1],
+ ['등기부등본 을구의 근저당(선순위 채권)을 확인했나요?','근저당 같은 선순위 채권과 내 보증금을 더한 금액이 집값에서 얼마인지 따져 보세요. HUG 반환보증은 이 합계가 주택가격의 90% 이내여야 해요','선순위 채권','senior-debt',2],
+ ['전세가율을 선순위 채권과 함께 따져 봤나요?','전세가율(보증금 ÷ 매매가)만 낮다고 안전한 건 아니에요. 근저당·앞선 세입자 보증금·미납 세금을 더해서 봐야 해요','전세가율·선순위 함께','ratio-senior',2],
+ ['압류·가압류·신탁 등기가 없나요?','신탁 등기가 있으면 신탁원부를 떼어 신탁회사의 동의가 있는지 확인하세요. 동의 없이 계약하면 집이 팔릴 때 새 주인에게 대항할 수 없어요','압류·신탁','seizure-trust',2],
+ ['건축물대장에 불법건축물 표시가 없나요?','전세대출·보증보험이 거절될 수 있어요','불법건축물','illegal-building',1],
+ ['집주인의 국세·지방세 체납을 확인했나요?','계약 전에는 집주인 동의가 필요해요. 보증금 1천만원이 넘는 계약을 맺은 뒤에는 입주(임대차 시작)일까지 집주인 동의 없이 세무서에서 미납 국세를 열람할 수 있어요','세금 체납','tax-arrears',2],
+ ['등록된 공인중개사인가요?','중개사무소 등록 여부 확인','중개사 등록','broker',1],
+ ['전세보증금 반환보증에 가입할 수 있는 집인가요?','계약 전에 HUG·HF·SGI에 가입 가능 여부를 확인하세요. HUG는 빌라 등에서 보증금이 공시가격의 126%를 넘으면 가입이 어려워요','반환보증 가입 가능','return-guarantee',2],
+ ['잔금일에 등기부등본을 다시 떼어 봤나요?','계약 후 새 대출이 생겼는지 확인','잔금일 등기부 재확인','balance-day-registry',1],
+ ['입주 당일 전입신고와 확정일자를 받았나요?','입주와 전입신고를 마치면 다음 날 0시부터 대항력이 생기고, 확정일자까지 받아야 우선변제권이 생겨요','전입신고·확정일자','movein-fixdate',2]];
 const CK_SRC=['law-lease-3','moj-0717','ytn-tax-0118','korea-trust','khan-hug126','khug-jeonse'];
 function roadSec(u){const k=ROADS[u.goal]?u.goal:'buy',r=ROADS[k];
   let h='<section class="blk" id="s-road"><h2 class="h2 disp rv">'+r[0]+'</h2><p class="sub rv">단계를 누르면 할 일이 열려요.</p><div class="card rv"><div class="hstep" role="group" aria-label="단계 한눈에 보기">'+r[1].map((s,i)=>'<button type="button" data-rs="'+i+'"><i>'+(i+1)+'</i><span>'+esc(s[0])+'</span></button>').join('')+'</div><ol class="steps">'+r[1].map((s,i)=>'<li><details'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary><p style="margin:2px 0 4px">'+lt(s[1])+'</p><ul>'+s[2].map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul></details></li>').join('')+'</ol></div>';
@@ -1066,8 +1069,20 @@ function calcScore(){if(!$('#sc'))return;const g=k=>+($('#'+k).value||0);const u
   const zero=!u.homeless||(u.age<30&&u.married===false);
   const hy=zero?0:g('s-hy')<1?2:Math.min(32,2+2*Math.floor(g('s-hy')));const dp=Math.min(35,5+5*Math.max(0,Math.floor(g('s-dep'))));const m=g('s-acc'),ac=m<6?1:m<12?2:Math.min(17,2+Math.floor(m/12));
   $('#scout').innerHTML='<p class="sub" style="margin:0">내 청약 가점</p><div class="big">'+(hy+dp+ac)+'<span style="font-size:22px;color:var(--mute)"> / 84</span></div>'+[['무주택 기간',hy,32],['부양가족',dp,35],['청약통장',ac,17]].map(x=>'<p style="margin:10px 0 0;display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b>'+x[1]+' / '+x[2]+'</b></p><div class="meter"><i style="width:'+Math.round(x[1]/x[2]*100)+'%"></i></div>').join('')}
-function ckRes(){const ck=Object.fromEntries($$('#ck input').map(x=>[x.dataset.i,x.checked])),r=HC.ckSummary(ck,CK);$('#ckbar').style.width=Math.round(r.done/r.total*100)+'%';$('#ckres').textContent=r.msg;
-  $$('#ck .ckst').forEach(e=>{const on=ck[e.dataset.ck];e.textContent=on?'확인함':'미확인';e.className='pst ckst '+(on?'done':'unk')});
+const CK_KEY='jg-ck2',CK_OLD='jg-ck';let CKS=null,CKSAVE=true;
+const ckToday=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+function ckRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
+// 저장된 체크 상태(v2). 예전 jg-ck는 지우지 않고 이력으로만 읽어요.
+function ckLoad(){CKS=HC.ckMigrate(ckRaw(CK_KEY),ckRaw(CK_OLD));return CKS}
+function ckState(){return HC.ckView(CKS||ckLoad(),CK)}
+// 저장: 실패(저장 공간·사생활 보호 모드)하면 false. 화면의 체크는 메모리에 남기되, 예전 기록을 되살리지 않아요.
+function ckSave(next){CKS=next;try{const s=JSON.stringify(next);localStorage.setItem(CK_KEY,s);CKSAVE=localStorage.getItem(CK_KEY)===s}catch(e){CKSAVE=false}return CKSAVE}
+function ckRender(){const box=$('#ck');if(!box)return;const V=ckState();
+  V.rows.forEach(r=>{const x=box.querySelector('input[data-id="'+r.id+'"]');if(x)x.checked=r.checked;const lb=box.querySelector('.ckre[data-id="'+r.id+'"]');if(lb)lb.hidden=!r.recheck});
+  const rs=$('#ckresume');if(rs){rs.hidden=!V.resumable.length;const n=rs.querySelector('b');if(n)n.textContent=V.resumable.length+'개'}
+  const sv=$('#cksave');if(sv)sv.hidden=CKSAVE;ckRes()}
+function ckRes(){const V=ckState(),r=HC.ckSummary(Object.fromEntries(V.rows.map(x=>[x.id,x.checked])),CK);$('#ckbar').style.width=Math.round(r.done/r.total*100)+'%';$('#ckres').textContent=r.msg;
+  $$('#ck .ckst').forEach(e=>{const row=V.rows.find(x=>x.id===e.dataset.ck),on=!!(row&&row.checked);e.textContent=on?'확인함':row&&row.recheck?'다시 확인':'미확인';e.className='pst ckst '+(on?'done':'unk')});
   const L=$('#ckleft');if(L)L.innerHTML=(r.left.length?'<b>미확인 '+r.left.length+'개</b> '+r.left.map(x=>'<span>'+esc(x)+'</span>').join(''):'')+'<p class="sub" style="margin:6px 0 0">'+esc(r.note)+'</p>'}
 
 
@@ -1159,7 +1174,10 @@ $('#ov').addEventListener('click',closeSheet);
 document.addEventListener('toggle',e=>{if(e.target.open)e.target.querySelectorAll('.rv:not(.in)').forEach((x,i)=>setTimeout(()=>x.classList.add('in'),RM?0:i*60))},true);
 document.addEventListener('submit',e=>{if(e.target.id==='wnum'){e.preventDefault();answer($('#wv').value)}if(e.target.id==='sc'||e.target.id==='lc')e.preventDefault()});
 document.addEventListener('input',e=>{const f=e.target.closest('form');if(f){if(f.id==='rdf')rdJudge();if(f.id==='rdc'){if(e.target.id==='rc-years')e.target.dataset.touched=1;rdCalcRun()}if(f.id==='auf'){auBidRun();auRightRun()}if(f.id==='arf')auRightRun()}if(e.target.closest('#mnf'))calcMoney();if(e.target.closest('#lc'))calcLoan();if(e.target.closest('#sc'))calcScore()});
-document.addEventListener('change',e=>{if(e.target.closest('#ck')){store.set('jg-ck',Object.fromEntries($$('#ck input').map(x=>[x.dataset.i,x.checked])));ckRes()}});
+document.addEventListener('change',e=>{const x=e.target.closest('#ck input[data-id]');if(x){ckSave(HC.ckToggle(CKS||ckLoad(),CK,x.dataset.id,x.checked,ckToday()));ckRender()}});
+// 체크리스트 전용 클릭(이어 쓰기·다른 집) · 다른 탭에서 바뀐 체크 반영(예전 기록은 되살리지 않음)
+document.addEventListener('click',e=>{const t=e.target.closest('#ck-resume,#ck-dismiss');if(!t)return;const s=CKS||ckLoad();ckSave(t.id==='ck-resume'?HC.ckResume(s,CK,ckToday()):HC.ckDismissLegacy(s));ckRender()});
+window.addEventListener('storage',e=>{if(e.key===CK_KEY||e.key===null){ckLoad();ckRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))closeSheet();$('#tip').classList.remove('on')}});
 
 /* ---------- 시작 ---------- */
