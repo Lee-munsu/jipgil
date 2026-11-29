@@ -1,4 +1,4 @@
-# 집길 공통 금융 데이터 규격 v0.1 (HOME-003, 초안)
+# 집길 공통 금융 데이터 규격 v0.1.1 (HOME-003, 초안)
 
 - 근거: Issue #3 HOME-003 설계 제안(7255065019), 컨트롤타워 승인(7255227984)
 - 범위: **규격 · 순수 계산 함수(`lib/finance-core.js`) · 시험용 자료(fixture)**까지. 실제 API 연동·자료 수집·화면 변경·배포는 별도 승인 뒤에 해요.
@@ -36,7 +36,8 @@
 | `ratePct` | ✅ | 0~30, 모르면 `null`(0 금지) |
 | `baseMonth` | ✅ | 통계 기준월 `YYYY-MM` |
 | `publishedAt` · `retrievedAt` | 권장 | 공표일·수집일 `YYYY-MM-DD` |
-| `validUntil` | 권장 | 이 값을 써도 되는 마지막 날(한국 날짜). 지나면 자동값 사용 중지 |
+| `effectiveFrom` | 선택 | 이 날부터 사용(한국 날짜). 그 전이면 `not-yet` |
+| `validUntil` | ✅ (v0.1.1) | 이 값을 써도 되는 마지막 날(한국 날짜). **키가 없으면 오류**(빠뜨림), 형식 오류도 오류, 지나면 자동값 사용 중지 |
 | `verification_status` | ✅ | `verified` / `unverified` / `stale` |
 | `sourceId` | ✅ | `sources`에 있어야 함 |
 | `substitute` · `substituteNote` | 대체 시 ✅ | 다른 유형의 금리로 대신할 때(예: 경락잔금 → 일반 주담대) 사유 필수, 화면에 "유형 불일치" 표시 |
@@ -47,27 +48,33 @@
 시험용 예시: `tests/fixtures/finance-rates.sample.json` (`"sample": true`, 가상 값 — 실제 금리 아님).
 
 ## 3. 금리 고르기 (`resolveRate`)
-- `manual`(사용자 직접 입력)이 있으면 **그대로 사용, 자동값으로 덮어쓰지 않음**
-- `auto`: 자료 값. `validUntil`이 지났으면 `expired` → 금리 `null`. 화면은 "직접 입력하거나 가정임을 밝히고 선택" 안내
+- 금리 값은 숫자 또는 `"4.5"` 같은 10진 문자열만. `null`·빈칸·공백 → **missing(0%가 아님)**, `true/false`·`"0x5"`·`"1e1"`·범위 밖 → invalid. 명시적 `0`은 0%
+- `manual`(사용자 직접 입력)이 있으면 **그대로 사용, 자동값으로 덮어쓰지 않음**. 직접 입력 모드에서 칸이 비면 missing
+- `auto`: **운영 가능한 자료만** 적용 — `verification_status: verified` + 시험용 아님(`sample` 아님) + 출처 `license_status: allowed` + 기한 `active`. 아니면 `blocked`(또는 `expired`), 금리 `null`, 참고값은 `candidatePct`로만
+- 보수 가산 `scenarioBumpPp`는 0~5pp, 가산 뒤 금리가 30%를 넘으면 invalid
 - `conservative`: 자동 + `scenarioBumpPp`(기본 1) → `hypothetical: true`
 - 미검증·대체 금리는 경고를 함께 돌려줌
 
 ## 4. 규제 기한 (P0)
-- 규제 규칙에 `validUntil`(한국 날짜)을 둬요. `regulationStatus`가 `expired`이면 `estimateLoanLimit`은 **한도를 내지 않고 `hold`**. 형식이 잘못된 기한도 `hold`. 자동 연장하지 않아요.
+- 규제 **항목마다** `validUntil`(한국 날짜)과 `verification_status`, `sourceId`를 둬요. 기한이 정말 없는 규제만 `validUntil: null`로 **명시**해요.
+- `regulationStatus`: `active` · `no-expiry` · `expired` · `not-yet` · `invalid`(형식 오류) · `unknown`(**키 없음**) · `unverified`. `active`·`no-expiry`이면서 `verified`일 때만 사용 가능.
+- `estimateLoanLimit`은 그 밖의 상태에서 **한도를 내지 않고 `hold`**. 기존 부채(`existingAnnualDebtServiceWon`)를 넣지 않아도 `hold`(명시적 0원과 구분). 자동 연장·자동 해제하지 않아요. 월 상환액 계산은 규제와 무관하게 계속 돼요.
+- 지금 `loanrules.json`에는 이 필드가 없어서, 그대로 연결하면 모든 한도 판정이 `hold`가 돼요(의도된 안전장치). 필드 추가는 CT 승인 후 별도 PR.
 - 우선 대상: 지방 스트레스 DSR 유예(2026-12-31), 토지거래허가구역(2026-12-31). loanrules.json에 필드를 넣는 일은 공통 데이터 변경이라 별도 승인 후.
 
 ## 5. 함수 목록 (`lib/finance-core.js`)
 | 함수 | 하는 일 |
 |---|---|
-| `calculateSchedule` | 월별 상환표(원리금균등·원금균등·만기일시), 원 단위 정수, 마지막 달 정리 |
+| `calculateSchedule` | 월별 상환표(원리금균등·원금균등·만기일시). 원금은 **원 단위 정수**만(0원 허용), 마지막 달 정리, 아주 작은 금리도 안정 계산 |
 | `calculateRepayment` | 첫 달·최대·마지막 상환액, 총이자, 첫해 원리금 |
 | `calculateInterestCost` | N개월 동안 낸 이자·원금·남은 원금(2·5·10년 비교용) |
 | `calculateRateScenarios` | 가상 금리 가산(+0, +1pp …) 비교 |
 | `resolveRate` | 자동·보수·직접 입력 금리 결정 |
 | `regulationStatus` | 규제 기한 상태(active / expired / no-expiry / unknown) |
-| `calculateStressDSR` | 스트레스 금리로 연 원리금·DSR(원리금균등만) |
-| `estimateLoanLimit` | min(LTV, 상한, DSR) 추정, 규제 만료·불명이면 hold |
-| `validateFinanceData` | 자료 형식 검사(오류 = 사용 금지, 경고 = 표시) |
+| `calculateStressDSR` | 스트레스 금리로 연 원리금·DSR. 원리금균등만, 다른 방식은 `hold`. 기존 부채 미입력이면 한도 판정 `null` |
+| `estimateLoanLimit` | min(LTV, 상한, DSR) 추정(원리금균등 가정). 기존 화면 `bankLim`과 같은 값인지는 **호환성 확인일 뿐 법적 정확성 검증이 아님** |
+| `validateFinanceData` | 자료 형식 검사. `ok`(형식) · `operational`(시험용 아님 + 이용허락 allowed) · 오류·경고. `rates`가 배열이 아니어도 예외 없이 오류, `regulations`(선택) 항목별 검사 |
+| `parseRate` · `validityStatus` · `manToWon` · `wonToMan` | 금리 값 읽기, 기한 상태(금리·규제 공통), 만원↔원 변환 |
 
 ## 6. 갱신 원칙 (실제 연동 때)
 - 키는 서버(Worker Secret) 또는 Actions Secret에만. 수집 → `validateFinanceData` 통과 → 한 번에 교체(원자적 갱신)
