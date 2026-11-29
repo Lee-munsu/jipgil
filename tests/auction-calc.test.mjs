@@ -92,7 +92,7 @@ test('입력 검증: 떠안을 돈을 비우면 0으로 확정하지 않아요',
   assert.deepEqual(r.err, []);
   assert.equal(r.extraKnown, false);
   assert.equal(r.v.extra, null);
-  assert.ok(r.warn.some(t => t.includes('[떠안을 돈] 칸이 비어')));
+  assert.ok(r.warn.some(t => t.includes('[인수금액] 칸이 비어')));
   assert.equal(r.costsKnown, false);
   assert.equal(chk({ extra: '0' }).extraKnown, true); // 직접 0을 넣으면 값은 있음(상태는 '추정' 또는 '확인함')
   assert.equal(chk({ extra: '0' }).cost.extra, 'assumed');
@@ -231,6 +231,7 @@ test('한국 날짜: 기기 시간대와 무관', () => {
   assert.equal(AUC.todayKST(new Date('2026-12-31T15:00:00Z')), '2027-01-01');
 });
 
+const NONE = { state: 'none', err: null, hold: [] };
 const T = { who: 'one', base: '2025-05-01', mv: '2025-04-01', occ: 'same', fix: '2025-04-01', dep: '20000', ask: 'y', cap: 5500, pay: 1900, smallFrom: '2023-02-21', bid: '30000', sen: '0', today: '2026-11-29' };
 const ten = o => AUC.tenant({ ...T, ...o });
 
@@ -263,7 +264,7 @@ test('세입자: 인도(점유)를 확인하지 않으면 대항력 판단 보�
   // 입주일이 말소기준보다 늦으면 전입이 빨라도 대항력 없음
   assert.equal(ten({ occ: 'date', occd: '2025-05-01' }).dk, false);
   assert.equal(ten({ occ: 'date', occd: '2025-04-30' }).dk, true);
-  assert.deepEqual(ten({ occ: 'date', occd: '' }).err, ['occd']);
+  assert.deepEqual(ten({ occ: 'date', occd: '' }).need, ['occd']);
 });
 
 test('세입자: 확정일자가 전입일 이전·당일이면 효력은 다음 날 0시 → 같은 날 낮 근저당보다 앞서요 (QA-001 P1-1)', () => {
@@ -328,7 +329,7 @@ test('세입자: 소액임차인 경계 (보증금 = 기준액은 포함, +1은 
 });
 
 test('세입자: 말소기준권리가 현행 소액 기준(2023.2.21)보다 앞서면 최우선변제를 빼고 보수 계산 (QA-001 P0-1)', () => {
-  const opt = { base: '2015-03-01', mv: '2015-01-01', occ: 'same', fix: '', dep: '9000', bid: '30000', ask: 'y' };
+  const opt = { base: '2015-03-01', mv: '2015-01-01', occ: 'same', fixS: 'none', fix: '', dep: '9000', bid: '30000', ask: 'y' };
   const r = ten(opt);
   assert.equal(r.smallKnown, false);
   assert.equal(r.small, null);
@@ -338,6 +339,74 @@ test('세입자: 말소기준권리가 현행 소액 기준(2023.2.21)보다 앞
   assert.equal(ten({ ...opt, base: '2023-02-21', mv: '2023-01-01' }).smallKnown, true);   // 경계: 시행일 당일은 현행 기준
   assert.equal(ten({ ...opt, base: '2023-02-20', mv: '2023-01-01' }).smallKnown, false);
   assert.equal(ten({ ...opt, smallFrom: null }).smallKnown, false);
+});
+
+test('AUC-003: 확정일자 빈칸은 "모름"(보류), "없음 확인"과 구분', () => {
+  const unk = ten({ fix: '' });                        // 상태를 고르지 않은 빈칸 → 모름
+  assert.equal(unk.fixS, 'unk');
+  assert.equal(unk.take, null);
+  assert.ok(unk.hold.includes('fix'));
+  const none = ten({ fixS: 'none', fix: '' });
+  assert.equal(none.rank, 'nofix');
+  assert.notEqual(none.take, null);
+  // 숨긴 칸 값은 판정에 섞지 않아요: '없음'을 골랐으면 남아 있는 날짜를 쓰지 않음
+  assert.equal(ten({ fixS: 'none', fix: '2025-04-01' }).rank, 'nofix');
+  assert.equal(ten({ fixS: 'unk', fix: '2025-04-01' }).rank, 'unk');
+  assert.equal(ten({ fixS: 'date', fix: '2025-04-01' }).rank, 'first');
+  assert.deepEqual(ten({ fixS: 'date', fix: '' }).need, ['fix']);
+  assert.equal(ten({ fixS: 'none', fix: '2099-01-01' }).err, null);   // 숨긴 미래 날짜도 오류로 세지 않음
+  assert.equal(ten({ occ: 'same', occd: '2099-01-01' }).err, null);   // 입주일 칸은 'date'일 때만
+});
+
+test('AUC-003: 아직 안 넣은 칸(빈칸)은 오류가 아니라 입력 대기(보류), 형식 오류만 오류', () => {
+  const r = AUC.tenant({ who: 'one', today: '2026-11-29' });
+  assert.equal(r.err, null);
+  assert.deepEqual(r.need, ['base', 'mv', 'dep']);
+  assert.equal(r.take, null);
+  assert.equal(r.dk, null);
+  assert.equal(AUC.rightsVerdict(allNa(), r).level, 'hold');
+  assert.deepEqual(AUC.nextSteps(r, null).slice(0, 3), ['need-base', 'need-mv', 'need-dep']);
+  const part = ten({ dep: '' });
+  assert.deepEqual(part.need, ['dep']);
+  assert.equal(part.takeMax, null);
+  assert.deepEqual(ten({ dep: '', base: '2025-13-01' }).err, ['base', 'dep']);   // 형식 오류가 섞이면 오류로 보여줌
+  assert.deepEqual(ten({ dep: 'abc' }).err, ['dep']);
+  assert.deepEqual(ten({ occ: 'date', occd: '', fixS: 'date', fix: '' }).need, ['occd', 'fix']);   // 고른 뒤 날짜를 아직 안 넣음
+  assert.deepEqual(ten({ fixS: 'date', fix: '2025-02-30' }).err, ['fix']);                           // 없는 날짜는 오류
+});
+
+test('AUC-003: 소액임차인 지역 기준을 모르면(cap·pay null) 보수 계산 + 보류', () => {
+  const r = ten({ cap: null, pay: null, dep: '5000' });
+  assert.equal(r.smallKnown, false);
+  assert.equal(r.small, null);
+  assert.ok(r.hold.includes('small-tier'));
+  assert.ok(r.notes.includes('small-tier-unk'));
+  assert.equal(r.sp, null);
+});
+
+test('AUC-003: 반영 뒤 분기를 바꾸면(1명→없음→1명, 1명→여러 명→1명) 반영값은 stale', () => {
+  const t = { ...T, bid: '10000' }, sig = AUC.tenantSig(t), ap = { v: '10100', sig };
+  assert.equal(AUC.applyState(ap, AUC.tenantSig({ ...t, who: 'none', whyNone: 'x' }), '10100'), 'stale');
+  assert.equal(AUC.applyState(ap, AUC.tenantSig({ ...t, who: 'many' }), '10100'), 'stale');
+  assert.equal(AUC.applyState(ap, AUC.tenantSig({ ...t, fixS: 'unk' }), '10100'), 'stale');
+  assert.equal(AUC.applyState(ap, AUC.tenantSig(t), '10100'), 'fresh');   // 원래대로 돌아오면 다시 같음
+});
+
+test('AUC-003: 다음 확인 행동 목록', () => {
+  const rv = (ten) => AUC.rightsVerdict(allNa(), ten);
+  assert.deepEqual(AUC.nextSteps(AUC.tenant({}), rv(AUC.tenant({}))).slice(0, 1), ['who']);
+  assert.equal(AUC.nextSteps(AUC.tenant({ who: 'none' }), null)[0], 'who-why');
+  assert.equal(AUC.nextSteps(AUC.tenant({ who: 'many' }), null)[0], 'many-expert');
+  const t1 = ten({ occ: 'unk', ask: 'unk', fix: '' });
+  const n1 = AUC.nextSteps(t1, rv(t1));
+  assert.deepEqual(n1.slice(0, 2), ['occ', 'ask']);            // 배당요구를 모르면 확정일자는 아직 묻지 않음
+  const t2 = ten({ occ: 'same', ask: 'y', fix: '' });
+  assert.equal(AUC.nextSteps(t2, null)[0], 'fix');               // 배당요구를 했으면 확정일자 확인
+  assert.ok(n1.includes('conflict'));
+  assert.equal(AUC.nextSteps(ten({ dep: '0' }), null)[0], 'tenant-input');
+  assert.ok(AUC.nextSteps(NONE, AUC.rightsVerdict({}, NONE)).includes('rights'));
+  assert.deepEqual(AUC.nextSteps(NONE, AUC.rightsVerdict(allNa(), NONE)), ['final']);
+  assert.ok(!AUC.nextSteps(NONE, AUC.rightsVerdict(allNa(), NONE)).includes('safe'));
 });
 
 test('세입자: 잘못된 입력·미래 날짜는 오류 목록으로', () => {
@@ -373,8 +442,6 @@ test('권리 종합: 발견이 하나라도 있으면 추가 검토(미확인보
 test('권리 종합: 확인 완료는 "문제 없음"과 구분', () => {
   assert.equal(AUC.rightsVerdict(allNa({ mgmt: { s: 'done', why: '체납 120만원, 계산기 반영' } }), NONE).level, 'checked');
 });
-
-const NONE = { state: 'none', err: null, hold: [] };
 
 test('권리 종합: 세입자 상태가 명시돼야 clear — null·오류는 보류 (AUC-002)', () => {
   assert.equal(AUC.rightsVerdict(allNa(), NONE).level, 'clear');

@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 
 BASE = os.environ.get('JG_BASE', 'http://localhost:8765')
 BAD = re.compile(r'(?<![A-Za-z])(?:NaN|undefined|Infinity)(?![A-Za-z])|\[object ')
-FORBID = ['입찰해 볼 만해요', '초록 구간이 입찰해 볼 만한', '1순위로 배당', '가장 먼저 받아요', '정확해져요', '필요한 현금을 낼 수 있어요']
+FORBID = ['입찰해 볼 만해요', '초록 구간이 입찰해 볼 만한', '1순위로 배당', '가장 먼저 받아요', '정확해져요', '필요한 현금을 낼 수 있어요', '1명으로 바꿔', '모두 지워지고']
 RES = []
 
 
@@ -44,6 +44,7 @@ async def open_auction(b, theme='light', width=390):
 
 async def setv(page, vals):
     for k, v in vals.items():
+        await page.evaluate(f"(()=>{{let e=document.getElementById({k!r});while(e){{if(e.tagName==='DETAILS')e.open=true;e=e.parentElement}}}})()")
         el = page.locator('#' + k)
         tag = await el.evaluate('e=>e.tagName')
         if tag == 'SELECT':
@@ -71,6 +72,7 @@ ALL_NA = None
 
 
 async def fill_checklist(page, status='na', why='명세서 11/20 기재 없음'):
+    await page.evaluate("document.getElementById('ar-rd').open=true")
     ids = await page.locator('#arc li[data-id]').evaluate_all('e=>e.map(x=>x.dataset.id)')
     for i in ids:
         await page.select_option('#rk-' + i, status)
@@ -105,7 +107,8 @@ async def main():
         # 세입자: 대항력 있음 + 배당 → 반영 → 조건 변경 시 stale
         await page.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#arf')))")
         rep('세입자 확인 전' in await text(page, '#arout') and '보류' in await text(page, '#arsum'), '세입자 미확인 → 보류')
-        await setv(page, {'ar-who': 'one', 'ar-base': '2025-05-01', 'ar-mv': '2025-04-01', 'ar-fix': '2025-04-01', 'ar-dep': 20000, 'ar-bid': 10000})
+        await setv(page, {'ar-who': 'one'})
+        await setv(page, {'ar-base': '2025-05-01', 'ar-mv': '2025-04-01', 'ar-fix-s': 'date', 'ar-fix': '2025-04-01', 'ar-dep': 20000, 'ar-bid': 10000})
         rep('미확정' in await text(page, '#arout') and not await page.locator('#ar-apply').count(), '인도·배당요구 미확인 → 떠안을 돈 미확정, 반영 버튼 없음')
         await setv(page, {'ar-occ': 'same', 'ar-ask': 'y'})
         t = await text(page, '#arout')
@@ -136,18 +139,90 @@ async def main():
             '모두 정해지면 대출 없이 기준 자금 비교 표시', await text(page, '#auout .mhave'))
         rep(not page.errs, 'JS 오류 없음', '; '.join(page.errs[:2]))
         await page.close()
+        # ---------- AUC-003 ----------
+        page = await open_auction(b)
+        await page.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#auf')))")
+        await setv(page, {'au-appr': 50000, 'au-mk': 60000})
+        await page.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#arf')))")
+        vis = lambda sel: page.evaluate(f"(()=>{{const e=document.querySelector({sel!r});return !!e&&e.offsetParent!==null}})()")
+        hidden_ids = ['ar-who-why', 'ar-base', 'ar-mv', 'ar-occ', 'ar-dep', 'ar-fix-s', 'ar-ask', 'ar-sen']
+        st = [await vis('#' + i) for i in hidden_ids]
+        rep(await vis('#ar-who') and not any(st), '처음(세입자 미확인): 세입자 질문만 보이고 다른 칸은 숨김', st)
+        order = await page.evaluate("[...document.querySelectorAll('#arf input,#arf select')].filter(e=>e.offsetParent!==null).map(e=>e.id)")
+        rep(order == ['ar-who'], '숨긴 칸은 탭 순서에서 빠짐', order)
+        await setv(page, {'ar-who': 'none'})
+        rep(await vis('#ar-who-why') and not await vis('#ar-base') and '다른 점유자' in await text(page, '#ar-g-none'), '없음 → 근거 칸 + 다른 점유자 안내만')
+        rep('근거' in await text(page, '#arout') or '보류' in await text(page, '#arout'), '없음 + 근거 비움 → 보류')
+        await setv(page, {'ar-who-why': '현황조사서 점유자 없음'})
+        rep('세입자 없음으로 기록' in await text(page, '#arout'), '없음 + 근거 → 기록')
+        await setv(page, {'ar-who': 'one'})
+        rep(await vis('#ar-base') and await vis('#ar-occ') and not await vis('#ar-occd'), '1명 → 기본 칸, 점유 시작일은 숨김')
+        inv = await page.locator('#arf [aria-invalid="true"]').count()
+        rep(inv == 0 and '입력을 기다리고' in await text(page, '#arout'), '1명을 고른 직후 빈칸은 오류 표시 없이 "입력 대기"', inv)
+        await setv(page, {'ar-occ': 'date'})
+        rep(await vis('#ar-occd'), '점유 "시작일 따로" → 시작일 칸 보임')
+        await setv(page, {'ar-occd': '2025-04-20', 'ar-occ': 'same', 'ar-base': '2025-05-01', 'ar-mv': '2025-04-01', 'ar-dep': 20000})
+        rep(not await vis('#ar-occd') and await page.locator('#ar-occd').input_value() == '2025-04-20', '분기를 바꾸면 숨기되 값은 보존')
+        # 확정일자 모름 vs 없음
+        await setv(page, {'ar-ask': 'y', 'ar-bid': 10000, 'ar-sen': 0})
+        t_unk = await text(page, '#arout')
+        await setv(page, {'ar-fix-s': 'none'})
+        t_none = await text(page, '#arout')
+        rep('미확정' in t_unk and '확정일자가 있는지 모르면' in t_unk and '확정일자가 없으면' in t_none, '확정일자 "모름"(보류)과 "없음 확인"이 다르게 판정', (t_unk[:80], t_none[:80]))
+        await setv(page, {'ar-fix-s': 'date', 'ar-fix': '2025-04-01', 'ar-tier': '서울'})
+        await page.click('#ar-apply'); await page.wait_for_timeout(300)
+        await page.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#arf')))")
+        # 1명 → 없음 → 1명: 값 보존, 반영값 stale → 되돌리면 fresh
+        await setv(page, {'ar-who': 'none'})
+        rep('예전 값' in await text(page, '#arout') and '예전 계산값' in await text(page, '#auout'), '1명→없음: 반영한 인수금액이 무효(stale)', ((await text(page, '#arout'))[:90], (await text(page, '#auout'))[:90], await page.locator('#au-extra').input_value()))
+        await setv(page, {'ar-who': 'one'})
+        rep(await page.locator('#ar-dep').input_value() == '20000' and '예전 값' not in await text(page, '#arout'), '없음→1명: 값 그대로, 조건이 같아지면 다시 유효')
+        await setv(page, {'ar-who': 'many'})
+        t = await text(page, '#arout')
+        rep('자동으로 합산하지 않' in t and not await page.locator('#ar-apply').count() and '예전 값' in t and '1명으로' not in t, '여러 명: 합산·반영 안 함, 1명으로 바꾸라는 안내 없음, 반영값 stale')
+        await setv(page, {'ar-who': 'one'})
+        rep(await page.locator('#ar-fix').input_value() == '2025-04-01', '여러 명→1명: 값 보존')
+        # 12항목 유지 + 모두 미확인이면 안전 판정 없음
+        rep(await page.locator('#arc li[data-id]').count() == 12 and '보류' in await text(page, '#arsum'), '그 밖의 권리 12개 유지, 미확인이면 보류')
+        rep('다음에 확인할 일' in await text(page, '#arsum'), '종합 판단 아래 "다음에 확인할 일"')
+        # 보기 방식 전환: 값 보존, 자세히 보기에서 2·3단계 펼침
+        await page.click('[data-aumode="pro"]'); await page.wait_for_timeout(150)
+        pro_open = await page.evaluate("document.getElementById('ar-pay').open&&document.getElementById('ar-rd').open")
+        await page.click('[data-aumode="easy"]'); await page.wait_for_timeout(150)
+        rep(pro_open and await page.locator('#ar-dep').input_value() == '20000' and await page.locator('#au-extra').input_value() != '', '쉽게/자세히 전환: 2·3단계 펼침, 입력값 보존')
+        # 오류 → aria-invalid + aria-describedby
+        await setv(page, {'ar-dep': -5})
+        d = await page.locator('#ar-dep').get_attribute('aria-describedby') or ''
+        rep(await page.locator('#ar-dep').get_attribute('aria-invalid') == 'true' and 'arout-err' in d, '세입자 입력 오류 → aria-invalid + 오류 문구 연결', d)
+        await setv(page, {'ar-dep': 20000})
+        await page.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#auf')))")
+        await setv(page, {'au-appr': -1})
+        rep(await page.locator('#au-appr').get_attribute('aria-describedby') == 'auout-err' and await page.locator('#auout-err').count() == 1, '계산기 입력 오류 → 오류 문구 연결(QA-002 P2)')
+        await setv(page, {'au-appr': 50000})
+        # 키보드: 세입자 질문에서 Tab으로 다음 칸 이동, 숨긴 칸 건너뜀
+        await page.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#arf')))")
+        await setv(page, {'ar-occ': 'same'})
+        await page.focus('#ar-occ'); await page.keyboard.press('Tab')
+        f1 = await page.evaluate('document.activeElement.id')
+        await page.keyboard.press('Shift+Tab')
+        f2 = await page.evaluate('document.activeElement.id')
+        rep(f1 == 'ar-dep' and f2 == 'ar-occ', '키보드 Tab: 점유 → (숨긴 시작일 건너뜀) → 보증금, Shift+Tab 되돌아감', (f1, f2))
+        op = await page.evaluate("[...document.querySelectorAll('#arsum .vc,#arout .vc,#auout .vc')].map(e=>+getComputedStyle(e).opacity)")
+        rep(op and min(op) > 0.9, '다시 그린 판정 카드가 실제로 보임(투명 아님)', op)
+        rep(not page.errs, 'AUC-003 동작 중 JS 오류 없음', page.errs[:2])
+        await page.close()
         # 라이트·다크 × 390·1280 가로 넘침, 스크린샷
         os.makedirs('/tmp/auc-shots', exist_ok=True)
         for th in ('light', 'dark'):
-            for w in (390, 1280):
+            for w in (360, 390, 1280):
                 pg = await open_auction(b, th, w)
                 bad = []
                 n = await pg.locator('#app section.blk').count()
                 for i in range(n):
-                    await pg.evaluate(f'showPage({i})'); await pg.wait_for_timeout(700)
+                    await pg.evaluate(f'showPage({i})'); await pg.wait_for_timeout(900)
                     if await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'): bad.append(f'{i+1}쪽 넘침')
                     if await pg.locator('#app section.blk:not([hidden]) #arf').count():
-                        await setv(pg, {'ar-who': 'one', 'ar-occ': 'date'})
+                        await setv(pg, {'ar-who': 'one'}); await setv(pg, {'ar-occ': 'date', 'ar-fix-s': 'date'})
                         await pg.screenshot(path=f'/tmp/auc-shots/right-{th}-{w}.png', full_page=True)
                     if await pg.locator('#app section.blk:not([hidden]) #auf').count():
                         await setv(pg, {'au-appr': 50000, 'au-mk': 60000})
