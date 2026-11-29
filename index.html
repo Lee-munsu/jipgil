@@ -285,7 +285,7 @@ details.vf>p{margin:6px 0 2px 24px}
 .vleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--mute);margin:0 0 4px}.vleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}.vleg .ok{background:var(--g1)}.vleg .mid{background:var(--g2)}.vleg .bad{background:var(--g3)}.vleg .t{margin-left:auto}
 .cmp{display:grid;gap:10px;margin:8px 0 6px}.cr .ch{display:flex;justify-content:space-between;gap:8px;font-size:13px}.cr .ch span{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cr .ch b{white-space:nowrap}.cr .ch b.pos{color:var(--okink)}.cr .ch b.neg{color:var(--badink)}.cr .stk{margin:4px 0 0;height:16px}
 .stk .s4{background:var(--g1)}.mleg .l5{background:var(--g1)}
-.jr{margin:8px 0 4px}.jt{position:relative;display:flex;height:14px;border-radius:7px}.jt i{display:block;height:100%}.jt .z1{width:70%;background:var(--okbg);border-radius:7px 0 0 7px}.jt .z2{width:10%;background:var(--butter)}.jt .z3{width:20%;background:var(--badbg);border-radius:0 7px 7px 0}
+.jr{margin:8px 0 4px}.jt{position:relative;display:flex;height:14px;border-radius:7px}.jt i{display:block;height:100%}.jt .z1{width:70%;background:var(--soft);border-radius:7px 0 0 7px}.jt .z2{width:10%;background:var(--butter)}.jt .z3{width:20%;background:var(--badbg);border-radius:0 7px 7px 0}
 .jt .jm{position:absolute;top:-3px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ink)}
 .jl{position:relative;height:16px;font-size:11px;color:var(--mute)}.jl span{position:absolute;top:2px;transform:translateX(-50%)}.jl span:first-child{left:0;transform:none}.jl span:last-child{transform:none}
 .lad{margin:10px 0 6px}.lt{position:relative;height:10px;border-radius:5px;background:var(--soft);margin:10px 6px}.lz{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--g1);opacity:.35}
@@ -314,6 +314,13 @@ body.m-easy .xp,body:not(.m-easy):not(.m-pro) .xp{display:none!important}body.m-
 .basis{margin-top:10px;font-size:13px}.basis summary{cursor:pointer;color:var(--mute);font-weight:700;min-height:32px;display:flex;align-items:center}
 .basis ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.basis li{display:flex;justify-content:space-between;gap:10px}.basis li span{color:var(--mute);flex:none}.basis li b{text-align:right;font-weight:600}
 .ferr{display:block;color:var(--badink);font-size:12.5px;margin-top:4px;line-height:1.4}input[aria-invalid=true]{border-color:var(--badink)!important}
+/* P0-2 status pills */
+.pst{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;line-height:1.2;padding:3px 8px;border-radius:999px;vertical-align:1px;white-space:nowrap}
+.pst.cond{background:var(--butter);color:var(--butterink)}.pst.unk{background:var(--soft);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}.pst.done{background:var(--okbg);color:var(--okink)}
+.rec .pst{position:absolute;top:14px;right:14px}
+.mhave.info{background:var(--soft)}
+.ckresume{margin:0 0 10px;padding:10px 12px;border-radius:14px;border:1.5px dashed var(--line);font-size:14px}.ckresume[hidden]{display:none}.ckre[hidden]{display:none}
+.ckleft{margin:10px 0 0;font-size:13px}.ckleft span{display:inline-block;margin:4px 6px 0 0;padding:3px 9px;border-radius:999px;background:var(--badbg);color:var(--badink);font-weight:700;font-size:12px}
 /* pages */
 [hidden]{display:none!important}
 .paged section.blk{padding-top:14px;min-height:calc(100vh - 220px)}
@@ -438,7 +445,7 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const HOUSE='<svg class="house" viewBox="0 0 240 220" aria-hidden="true"><ellipse cx="120" cy="204" rx="96" ry="10" fill="var(--line)"/><circle cx="190" cy="46" r="22" fill="#ffc861"/><rect x="48" y="96" width="144" height="104" rx="18" fill="var(--card)" stroke="var(--line)" stroke-width="3"/><path d="M30 104 120 30l90 74" fill="none" stroke="#ff7a59" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><rect x="146" y="40" width="20" height="36" rx="5" fill="#ff7a59"/><rect x="102" y="140" width="36" height="60" rx="12" fill="#ff7a59"/><circle cx="130" cy="172" r="3" fill="#fff"/><rect x="66" y="122" width="26" height="26" rx="7" fill="#ffc861"/><rect x="152" y="122" width="26" height="26" rx="7" fill="#ffc861"/><path d="M79 122v26M66 135h26M165 122v26M152 135h26" stroke="var(--card)" stroke-width="3"/><path d="M22 200c0-14 10-22 18-22s16 8 16 22" fill="#ffd9c9"/><path d="M190 200c0-18 12-26 20-26s16 9 16 26" fill="#ffd9c9"/></svg>';
 function home(){U=null;$('#restart').hidden=true;dockOn(false);
   const saved=store.get('jg-profile');
-  $('#app').innerHTML='<div class="hero rv"><div><h1 class="disp">내 상황에 맞는<br><em>집 지원</em>,<br>쉽게 찾아요</h1><p>몇 가지만 답하면 받을 수 있는 대출·지원금과 신청 방법을 알려드려요.</p></div>'+HOUSE+'</div>'+
+  $('#app').innerHTML='<div class="hero rv"><div><h1 class="disp">내 상황에 맞는<br><em>집 지원</em>,<br>쉽게 찾아요</h1><p>몇 가지만 답하면 내 조건에 맞을 수 있는 대출·지원금과 신청 방법을 알려드려요.</p></div>'+HOUSE+'</div>'+
   '<h2 class="q-title disp rv" style="--i:1">지금 어떤 상황이세요?</h2><div class="sits">'+
   [['buy','처음 집 사요','구입 대출 · 세금 감면'],['jeonse','전세·월세 구해요','전세대출 · 월세 지원'],['marry','결혼 예정이에요','신혼부부 우대'],['baby','아이가 생겼어요','신생아 특례']].map((s,i)=>'<button class="sit rv" style="--i:'+(i+2)+'" type="button" data-s="'+s[0]+'"><span class="ic">'+svg(s[0])+'</span><b>'+s[1]+'</b><span>'+s[2]+'</span></button>').join('')+
   '<button class="sit wide rv" style="--i:6" type="button" data-s="none"><b>잘 모르겠어요, 처음부터 물어봐 주세요</b>'+ARROW+'</button></div>'+
@@ -497,7 +504,7 @@ function recommend(list,u){return list.map(x=>{const p=x.p,b=p.benefit;let s=0;c
   s+=maxLim(b.limit)*2;
   if(p.id==='first-home-tax'){s+=8;why.unshift('집 살 때 내는 세금을 바로 깎아줘요')}
   if(p.category==='save'&&u.goal!=='save')s-=12;
-  return{...x,s,why:why[0]||'조건이 모두 맞아요'}}).sort((a,b)=>b.s-a.s)}
+  return{...x,s,why:why[0]||'입력한 조건에 맞아요'}}).sort((a,b)=>b.s-a.s)}
 const dec=n=>(String(n).split('.')[1]||'').length;
 function keyNums(p){const b=p.benefit,out=[];const r=minRate(b.rate),l=maxLim(b.limit);
   if(/이자/.test(b.rate||'')){const m=b.rate.match(/(\d+(?:\.\d+)?)%/);if(m)out.push(['이자 지원','최대 연 ',+m[1],'%',dec(+m[1])])}
@@ -522,8 +529,8 @@ function showResults(u0){if(isInv(u0))return showInvest(u0);buildDock(SECS);stor
   h+='<div class="prof rv"><div class="tags">'+tags(u).map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+(u0.homeless==null?'<p class="note">집 보유 여부를 답하지 않아 무주택으로 가정했어요.</p>':'')+'<button class="btn" type="button" id="redo">조건 다시 입력하기</button>'+homeTop(u,yes.length,may.length)+'</div>';
   if(mKind(u)==='buy')h+=ruleSec(u);
   const ry=recommend(yes,u),rm=recommend(may,u),top=ry.slice(0,3),rest=ry.slice(3);
-  h+='<section class="blk" id="s-rec"><h2 class="h2 disp rv">이 제도부터 알아보세요 <span class="up" data-n="'+yes.length+'">'+yes.length+'</span>개</h2><p class="sub rv"><b>추천 순서</b>대로 놓았어요. 누르면 신청 방법이 나와요.</p>';
-  h+=top.length?'<div class="recs">'+top.map((x,i)=>'<button class="rec rv" style="--i:'+i+'" type="button" data-p="'+x.p.id+'"><span class="rank">'+(i+1)+'</span><h3>'+esc(x.p.name)+'</h3><span class="why">'+esc(x.why)+'</span><div class="nums">'+keyNums(x.p).map(numHtml).join('')+'</div><span class="more">신청 방법 보기 →</span></button>').join('')+'</div>'
+  h+='<section class="blk" id="s-rec"><h2 class="h2 disp rv">이 제도부터 알아보세요 <span class="up" data-n="'+yes.length+'">'+yes.length+'</span>개</h2><p class="sub rv"><b>추천 순서</b>대로 놓았어요. 누르면 신청 방법이 나와요. <b>입력한 조건</b>으로만 본 결과라 실제 대상 여부와 금액은 기관 심사로 정해져요.</p>';
+  h+=top.length?'<div class="recs">'+top.map((x,i)=>'<button class="rec rv" style="--i:'+i+'" type="button" data-p="'+x.p.id+'"><span class="rank">'+(i+1)+'</span><em class="pst cond">'+HC.policyStatus(true).label+'</em><h3>'+esc(x.p.name)+'</h3><span class="why">'+esc(x.why)+'</span><div class="nums">'+keyNums(x.p).map(numHtml).join('')+'</div><span class="more">신청 방법 보기 →</span></button>').join('')+'</div>'
    :'<div class="card rv"><p style="margin:0">지금 조건으로 모두 맞는 제도는 아직 없어요. 아래 "확인이 필요한 제도"를 살펴보거나 조건을 다시 입력해 보세요.</p></div>';
   if(rest.length)h+='<h3 class="rv" style="margin:22px 0 8px">그다음 순위</h3><div class="list rv">'+rest.map((x,i)=>rowItem(x,'ok',i+4)).join('')+'</div>';
   if(rm.length)h+='<h3 class="rv" style="margin:22px 0 8px">확인이 필요한 제도 '+rm.length+'개</h3><p class="sub rv">답하지 않은 조건이 있거나 기관 공고 확인이 필요해요. 이것도 추천 순서예요.</p><div class="list rv">'+rm.map(x=>rowItem(x,'q')).join('')+'</div>';
@@ -540,7 +547,7 @@ function rowItem(x,k,rk){const p=x.p,nm=keyNums(p)[0];const fail=k==='no'?(x.j.r
 /* ---------- 상세 시트 ---------- */
 let lastFocus=null;
 function openSheet(id){const p=D.p.policies.find(x=>x.id===id);if(!p)return;const a=p.apply||{};const j=U?judge(p,derive(U)):null;
-  const st=j?(j.ok===true?'<span class="badge b-ok">받을 수 있어요</span>':j.ok===null?'<span class="badge b-q">확인이 필요해요</span>':'<span class="badge b-no">조건이 안 맞아요</span>'):'';
+  const st=j?(j.ok===true?'<span class="badge b-ok">'+HC.policyStatus(true).label+'</span>':j.ok===null?'<span class="badge b-q">'+HC.policyStatus(null).label+'</span>':'<span class="badge b-no">'+HC.policyStatus(false).label+'</span>'):'';
   const ben={limit:'한도',rate:'금리',amount:'지원 내용',how:'신청',extra:'추가 혜택'};
   const chs=D.c.entries.filter(e=>e.policy===id).sort((x,y)=>y.date.localeCompare(x.date));
   let h='<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">'+st+'<span class="badge b-cat">'+CAT[p.category]+'</span>'+(p.region?'<span class="badge b-cat">'+esc(p.region)+'</span>':'')+'</div><h2 class="disp" id="shTitle">'+esc(p.name)+'</h2><p style="margin:0">'+lt(p.summary)+'</p>';
@@ -566,7 +573,7 @@ const HC=window.JGHome;
 const getMode=()=>store.get('jg-mode')==='pro'?'pro':'easy';
 function setMode(m){document.body.classList.toggle('m-pro',m==='pro');document.body.classList.toggle('m-easy',m!=='pro');store.set('jg-mode',m);
   $$('[data-mode]').forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
-function homeTop(u,ny,nm){const k=mKind(u),ck=store.get('jg-ck')||{},done=CK.filter((c,i)=>ck[i]).length;
+function homeTop(u,ny,nm){const k=mKind(u),done=ckState().done;
   const st={hasPrice:!!(u.housePrice||hpGuess(u)),hasIncome:u.householdIncome!=null||u.myIncome!=null,hasDeposit:false,yes:ny,may:nm,ckDone:done,ckTotal:CK.length};
   const acts=HC.nextActions(k==='buy'?(u.goal==='save'?'save':'buy'):k,st);
   const L=D.lr,z=L.zones[u.zone||'local'];
@@ -591,7 +598,7 @@ function numIn(id){const el=document.getElementById(id);if(!el)return null;const
 function loanAsm(){const L=D.lr,r=numIn('lc-r'),y=numIn('lc-y');return{rate:r>0?r:L.assume.rate,years:y>0?y:L.assume.years,custom:r>0||y>0}}
 function ruleSec(u){const L=D.lr,z=L.zones[u.zone||'local'],buy=u.goal==='buy'||u.goal==='save';const rn=regionName(u)||'내 지역';
   let h='<section class="blk" id="s-rule"><h2 class="h2 disp rv">내 대출 기본 규칙</h2><p class="sub rv">'+esc(rn)+(u.zoneGuess?' · 구·시를 고르지 않아 수도권 비규제로 가정했어요':'')+'</p>';
-  h+='<div class="card rule rv"><span class="badge b-ok"'+(u.zone==='regulated'?' style="background:var(--badbg)"':'')+'>'+esc(z.name)+'</span><p class="vhead">집값이 10억원이면 <small>최대 '+(z.ltv/10).toFixed(z.ltv%10?1:0)+'억원까지 빌려요</small></p>'+stack([[z.ltv,'s1','대출',(z.ltv/10).toFixed(z.ltv%10?1:0)+'억','l1'],[100-z.ltv,'s2','내 돈',((100-z.ltv)/10).toFixed((100-z.ltv)%10?1:0)+'억','l3']])+'<p class="sub xe" style="margin:8px 0 0">쉽게 말해 은행은 집값의 <b>'+z.ltv+'%</b>까지만 빌려줘요. 소득에 비해 갚을 돈이 많으면 그보다 더 줄어요(DSR). 실제 한도는 은행 심사 뒤에 정해져요.</p><div class="rtiles xp">'+
+  h+='<div class="card rule rv"><span class="badge b-ok"'+(u.zone==='regulated'?' style="background:var(--badbg)"':'')+'>'+esc(z.name)+'</span><p class="vhead">집값이 10억원이면 <small>최대 '+(z.ltv/10).toFixed(z.ltv%10?1:0)+'억원까지예요 (규칙상 최대)</small></p>'+stack([[z.ltv,'s1','대출',(z.ltv/10).toFixed(z.ltv%10?1:0)+'억','l1'],[100-z.ltv,'s2','내 돈',((100-z.ltv)/10).toFixed((100-z.ltv)%10?1:0)+'억','l3']])+'<p class="sub xe" style="margin:8px 0 0">쉽게 말해 은행은 집값의 <b>'+z.ltv+'%</b>까지만 빌려줘요. 소득에 비해 갚을 돈이 많으면 그보다 더 줄어요(DSR). 실제 한도는 은행 심사 뒤에 정해져요.</p><div class="rtiles xp">'+
    [['LTV (집값 대비)',z.ltv+'%','집값의 '+z.ltv+'%까지'],['DSR (소득 대비)',L.dsr.bank+'%','은행권 기준 · 2금융 '+L.dsr.nonbank+'%'],['스트레스 금리','+'+z.stress+'%p','한도 계산 때 금리에 더해요'],['주담대 상한',z.cap?'최대 6억원':'상한 없음',z.cap?'15억 초과 4억, 25억 초과 2억':'LTV·DSR 안에서']].map(t=>'<div class="rt"><span>'+lt(t[0])+'</span><b>'+esc(t[1])+'</b><small>'+esc(t[2])+'</small></div>').join('')+'</div><p class="sub" style="margin:10px 0 0">'+esc(z.note)+'</p></div>';
   if(buy){const hp=u.housePrice||hpGuess(u)||'';const inc=u.householdIncome!=null?u.householdIncome:(u.myIncome!=null?u.myIncome:'');
     h+='<div class="card rv"><h3 style="margin:0 0 4px">나는 얼마까지 빌릴 수 있을까?</h3><p class="sub" style="margin:0 0 10px">'+esc(L.assume.text)+'</p><form id="lc" class="lcf"><div class="field"><label for="lc-p">집값 (만원)</label><input id="lc-p" type="number" inputmode="numeric" min="0" value="'+esc(hp)+'" placeholder="예: 70000"></div><div class="field"><label for="lc-i">연소득 (만원, 부부 합산)</label><input id="lc-i" type="number" inputmode="numeric" min="0" value="'+esc(inc)+'"></div><div class="field"><label for="lc-d">다른 대출 연 상환액 (만원)</label><input id="lc-d" type="number" inputmode="numeric" min="0" value="0"></div><div class="field xp"><label for="lc-r">가정 금리 (연 %, 비우면 '+L.assume.rate+')</label><input id="lc-r" type="number" inputmode="decimal" min="0.1" max="20" step="0.1" placeholder="'+L.assume.rate+'"></div><div class="field xp"><label for="lc-y">대출 기간 (년, 비우면 '+L.assume.years+')</label><input id="lc-y" type="number" inputmode="numeric" min="1" max="50" step="1" placeholder="'+L.assume.years+'"></div></form><div id="lcout"></div></div>'}
@@ -612,8 +619,8 @@ function calcLoan(){if(!$('#lc'))return;saveInputs();calcMoney();const L=D.lr,u=
   const parts=[['LTV 한도',ltv],['주담대 상한',cap],['DSR 한도',dsr]].filter(x=>isFinite(x[1]));
   const by=parts.reduce((a,b)=>b[1]<a[1]?b:a,parts[0]);const lim=Math.max(0,by[1]);const mx=Math.max(...parts.map(y=>y[1]),1);
   const need=Math.max(0,p-lim),have=u.netAssets;
-  $('#lcout').innerHTML='<div class="lres"><span>대략 빌릴 수 있는 금액</span><b>'+w(lim)+'</b><small>'+esc(by[0])+'가 가장 작아서 이 금액이 한도가 돼요</small></div>'+stack([[lim,'s1','대출',w(lim),'l1'],[need,'s2','내 돈',w(need),'l3']])+(A.custom?'<p class="sub" style="margin:4px 0 0">직접 넣은 가정: 금리 연 '+A.rate+'% · '+A.years+'년</p>':'')+'<div class="lbars xp">'+parts.map(x=>'<div class="lb'+(x===by?' on':'')+'"><span>'+esc(x[0])+'</span><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(0)+'%"></i><b>'+w(x[1])+'</b></div>').join('')+'</div>'+
-   '<div class="lneed"><span>필요한 내 돈 (취득세·중개비 별도)</span><b>'+w(need)+'</b>'+(have!=null?'<small>'+(have>=need?'순자산 '+w(have)+'으로 충분해요':'순자산 '+w(have)+' 기준 약 '+w(need-have)+' 부족해요')+'</small>':'')+'</div>'}
+  $('#lcout').innerHTML='<div class="lres"><span>추정 대출 한도 <em class="pst unk">심사 전 추정</em></span><b>'+w(lim)+'</b><small>'+esc(by[0])+'가 가장 작아서 이 금액으로 추정했어요. 실제 한도는 은행 심사 뒤 정해져요</small></div>'+stack([[lim,'s1','대출',w(lim),'l1'],[need,'s2','내 돈',w(need),'l3']])+(A.custom?'<p class="sub" style="margin:4px 0 0">직접 넣은 가정: 금리 연 '+A.rate+'% · '+A.years+'년</p>':'')+'<div class="lbars xp">'+parts.map(x=>'<div class="lb'+(x===by?' on':'')+'"><span>'+esc(x[0])+'</span><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(0)+'%"></i><b>'+w(x[1])+'</b></div>').join('')+'</div>'+
+   '<div class="lneed"><span>필요한 내 돈 (취득세·중개비 별도)</span><b>'+w(need)+'</b>'+(have!=null?'<small>'+(have>=need?'순자산 '+w(have)+'이면 추정상 부족하지 않아요':'순자산 '+w(have)+' 기준 약 '+w(need-have)+' 부족해요')+'</small>':'')+'</div>'}
 
 /* ---------- 필요한 돈 (대출 + 혜택 종합) ---------- */
 const rg=(a,b)=>wm(a)===wm(b)?wm(a):wm(a)+' ~ '+wm(b);
@@ -637,20 +644,20 @@ const BANK_J=4.0;
 function acqTax(p){const r=p<=60000?1:p<=90000?(p/10000*2/3-3):3;return p*r*1.1/100}
 function brokBuy(p){return p*(p<5000?.6:p<20000?.5:p<90000?.4:p<120000?.5:p<150000?.6:.7)/100}
 function brokLease(p){return p*(p<5000?.5:p<10000?.4:p<60000?.3:p<120000?.4:p<150000?.5:.6)/100}
-function jRatio(dep,hp){const r=dep/hp*100,k=r>=80?'bad':r>=70?'mid':'ok';
-  return '<p class="vhead">전세가율 <small>(보증금 ÷ 매매가)</small></p><div class="jr"><div class="jt"><i class="z1"></i><i class="z2"></i><i class="z3"></i><b class="jm" style="left:'+Math.min(100,r).toFixed(1)+'%"></b></div><div class="jl"><span>0%</span><span style="left:70%">70%</span><span style="left:80%">80%</span><span style="right:0">100%</span></div></div><p class="mhave '+k+'">전세가율 <b>'+Math.round(r)+'%</b> → '+(k==='ok'?'비교적 안전한 편이에요. 그래도 등기부등본은 꼭 확인하세요':k==='mid'?'조금 높아요. 집값이 떨어지면 보증금을 못 돌려받을 수 있어요. 보증보험 가입이 되는지 확인하세요':'깡통전세 위험이 커요. 보증보험 가입이 안 될 수 있어요. 사기 예방 페이지를 꼭 보세요')+'</p>'}
+function jRatio(dep,hp){const v=HC.jeonseRatioView(dep,hp);if(!v)return '';const r=v.ratio;
+  return '<p class="vhead">전세가율 <small>(보증금 ÷ 매매가, 참고용)</small></p><div class="jr"><div class="jt"><i class="z1"></i><i class="z2"></i><i class="z3"></i><b class="jm" style="left:'+Math.min(100,r).toFixed(1)+'%"></b></div><div class="jl"><span>0%</span><span style="left:70%">70%</span><span style="left:80%">80%</span><span style="right:0">100%</span></div></div><p class="mhave '+v.level+'">전세가율 <b>'+Math.round(r)+'%</b> → '+esc(v.text)+'</p>'}
 function mKind(u){return u.goal==='jeonse'?'jeonse':u.goal==='monthly'?'monthly':'buy'}
 function moneySec(u,yes){const k=mKind(u);
   let h='<section class="blk" id="s-money"><h2 class="h2 disp rv">필요한 돈은 얼마일까?</h2><p class="sub rv"><b>내 돈이 얼마나 있어야 하는지</b> 범위로 보여드려요.</p><div class="card rv">';
   if(k==='buy')h+='<p class="sub" style="margin:0 0 10px">위 <b>내 대출 기본 규칙</b> 계산기의 집값·소득으로 계산해요. 거기서 숫자를 바꾸면 여기도 바로 바뀌어요.'+(!u.housePrice&&hpGuess(u)?' 집값을 고르지 않아 '+esc(u.region)+' 84㎡ 평균(약 '+wm(hpGuess(u))+')으로 넣었어요.':'')+'</p>';
   else h+='<form id="mnf" class="lcf" onsubmit="return false"><div class="field"><label for="mn-d">보증금 (만원)</label><input id="mn-d" type="number" inputmode="numeric" min="0" placeholder="'+(k==='jeonse'?'예: 30000':'예: 1000')+'"></div>'+(k==='jeonse'?'<div class="field"><label for="mn-h">이 집 매매가 (만원, 알면)</label><input id="mn-h" type="number" inputmode="numeric" min="0" placeholder="전세가율 확인용"></div>':'')+(k==='monthly'?'<div class="field"><label for="mn-r">월세 (만원)</label><input id="mn-r" type="number" inputmode="numeric" min="0" placeholder="예: 60"></div>':'')+'</form>';
   h+='<div id="mnout"></div></div></section>';return h}
-function optRow(o,best){return '<div class="mopt'+(o.loan==null?' off':'')+'"><div class="mo-h"><b>'+esc(o.name)+'</b>'+(o.tag?'<span class="badge b-ok">'+esc(o.tag)+'</span>':'')+'</div>'+
+function optRow(o,best){return '<div class="mopt'+(o.loan==null?' off':'')+'"><div class="mo-h"><b>'+esc(o.name)+'</b>'+(o.loan==null?'':'<em class="pst '+(o.pol?'cond">조건부 · 심사 전':'unk">추정')+'</em>')+(o.tag?'<span class="badge b-ok">'+esc(o.tag)+'</span>':'')+'</div>'+
   (o.loan==null?'<small>'+esc(o.why)+'</small>':'<div class="mo-n"><span>대출 <b>'+wm(o.loan)+'</b></span><span>내 돈 <b>'+rg(o.lo,o.hi)+'</b></span><span>'+(o.io?'월 이자':'월 상환')+' <b>약 '+wm(o.pay)+'</b></span></div><small>'+esc(o.note||'')+'</small>')+'</div>'}
 function rangeHtml(lo,hi,have,sub){const mx=Math.max(hi,have||0)*1.12||1;
   let h='<div class="mrange"><span>필요한 내 돈</span><b>약 '+rg(lo,hi)+'</b><small>'+esc(sub)+'</small></div>';
   h+='<div class="mbar" aria-hidden="true"><i class="band" style="left:'+(lo/mx*100).toFixed(1)+'%;width:'+Math.max(1.5,(hi-lo)/mx*100).toFixed(1)+'%"></i>'+(have!=null?'<i class="me" style="left:'+(Math.min(have,mx)/mx*100).toFixed(1)+'%"></i>':'')+'</div>'+(have!=null?'<div class="mleg"><span><i class="l1"></i>필요한 돈 범위</span><span><i class="l2"></i>내 순자산</span></div>':'');
-  if(have!=null)h+='<p class="mhave '+(have>=hi?'ok':have>=lo?'mid':'bad')+'">내 순자산 <b>'+wm(have)+'</b> → '+(have>=hi?'어떤 방법이든 충분해요':have>=lo?'대출을 많이 받는 방법이면 가능해요 (최대 '+wm(hi-have)+' 부족할 수 있어요)':'약 '+rg(lo-have,hi-have)+' 부족해요')+'</p>';
+  if(have!=null)h+='<p class="mhave '+(have>=hi?'ok':have>=lo?'mid':'bad')+'">내 순자산 <b>'+wm(have)+'</b> → '+(have>=hi?'추정 범위로는 어느 방법이든 부족하지 않아요':have>=lo?'대출을 많이 받는 방법이면 맞출 수 있을 것으로 추정돼요 (최대 '+wm(hi-have)+' 부족할 수 있어요)':'약 '+rg(lo-have,hi-have)+' 부족해요')+'</p>';
   return h}
 function calcMoney(){const box=$('#mnout');if(!box||!R||!R.u)return;const u=R.u,yes=R.yes||[],k=mKind(u),has=id=>yes.some(x=>x.p.id===id),L=D.lr;let h='';
   if(k==='buy'){const p0=numIn('lc-p'),i0=numIn('lc-i'),d0=numIn('lc-d');
@@ -672,8 +679,8 @@ function calcMoney(){const box=$('#mnout');if(!box||!R||!R.u)return;const u=R.u,
     const lo=Math.min(...ok.map(o=>o.lo)),hi=Math.max(...ok.map(o=>o.hi));
     h+=rangeHtml(lo,hi,u.netAssets,ok.length>1?'어떤 대출을 고르는지와 부대비용에 따라 달라져요':'부대비용에 따라 달라져요');
     h+='<p class="vhead">돈이 이렇게 나뉘어요 <small>('+esc(mxL.name)+' 기준)</small></p>'+stack([[mxL.loan,'s1','대출',wm(mxL.loan),'l1'],[p-mxL.loan,'s2','내 돈(집값 몫)',wm(p-mxL.loan),'l3'],[(cLo+cHi)/2,'s3','세금·수수료',wm((cLo+cHi)/2),'l4']]);
-    h+='<h4 class="mh">대출 방법별로 보면</h4>'+opts.map(o=>optRow(o)).join('');
-    const bens=[];if(cut)bens.push('생애최초 취득세 감면 −200만원');ok.filter(o=>o.pol).forEach(o=>bens.push(o.name+' 저금리'));
+    h+='<h4 class="mh">대출 방법별로 보면</h4><p class="sub" style="margin:0 0 8px">모두 <b>심사 전 추정치</b>예요. 정책대출은 소득·자산·주택 요건 심사를 통과해야 하고, 은행 대출은 신용·감정가에 따라 줄 수 있어요.</p>'+opts.map(o=>optRow(o)).join('');
+    const bens=[];if(cut)bens.push('생애최초 취득세 감면 −200만원(요건 충족 시)');ok.filter(o=>o.pol).forEach(o=>bens.push(o.name+' 저금리'));
     if(bens.length)h+='<p class="mben">반영한 혜택: '+bens.map(esc).join(' · ')+'</p>';
     h+='<details class="fold mfold xp"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>집값</span><b>'+wm(p)+'</b></li><li><span>− 대출 (방법에 따라)</span><b>'+wm(Math.min(...ok.map(o=>o.loan)))+' ~ '+wm(mxL.loan)+'</b></li><li><span>+ 취득세·지방교육세</span><b>'+wm(tax)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 등기·이사 등</span><b>'+wm(eLo)+' ~ '+wm(eHi)+'</b></li>'+(cut?'<li><span>− 생애최초 취득세 감면</span><b>200만원</b></li>':'')+'</ul><p class="sub" style="margin:6px 0 0">취득세는 1주택·전용 85㎡ 이하 기준이에요. 정책대출과 은행 주담대는 보통 함께 받을 수 없어서 하나를 고르는 것으로 계산했어요. 실제 한도는 감정가·신용·심사에 따라 달라져요.</p></details>'}
   else{saveInputs();const d0=numIn('mn-d'),r0=numIn('mn-r'),h0=numIn('mn-h');
@@ -690,14 +697,14 @@ function calcMoney(){const box=$('#mnout');if(!box||!R||!R.u)return;const u=R.u,
       const hp=h0||0;if(hp)h+=jRatio(dep,hp);
       h+='<p class="vhead">보증금이 이렇게 나뉘어요 <small>('+esc(mxL.name)+' 기준)</small></p>'+stack([[mxL.loan,'s1','대출',wm(mxL.loan),'l1'],[dep-mxL.loan,'s2','내 돈(보증금 몫)',wm(dep-mxL.loan),'l3'],[(cLo+cHi)/2,'s3','수수료·이사',wm((cLo+cHi)/2),'l4']]);
       if(ok.length>1)h+='<p class="vhead">대출별 월 이자 비교</p>'+cmpBars(ok.slice().sort((a,b)=>a.pay-b.pay).map(o=>({label:esc(o.name),val:'월 '+wm(o.pay),parts:[[o.pay,'s1']]})));
-      h+='<h4 class="mh">대출 방법별로 보면</h4>'+opts.map(o=>optRow(o)).join('');
-      if(has('gyeonggi-local')||has('busan-newlywed'))h+='<p class="mben">지자체 이자 지원도 받을 수 있어요. 시·군 공고에서 금액을 확인하면 월 이자가 더 줄어요.</p>';
+      h+='<h4 class="mh">대출 방법별로 보면</h4><p class="sub" style="margin:0 0 8px">모두 <b>심사 전 추정치</b>예요. 정책대출은 소득·자산·주택 요건 심사를 통과해야 하고, 은행 대출은 신용·감정가에 따라 줄 수 있어요.</p>'+opts.map(o=>optRow(o)).join('');
+      if(has('gyeonggi-local')||has('busan-newlywed'))h+='<p class="mben">지자체 이자 지원 대상일 수도 있어요. 시·군 공고에서 대상·금액을 확인하세요(선정되면 월 이자가 더 줄어요).</p>';
       h+='<details class="fold mfold xp"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>보증금</span><b>'+wm(dep)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 전세보증보험 (2년, 많게 잡으면)</span><b>0 ~ '+wm(dep*.003)+'</b></li><li><span>+ 이사 등</span><b>100만원 ~ 300만원</b></li></ul><p class="sub" style="margin:6px 0 0">전세대출은 보통 이자만 내다가 계약이 끝날 때 원금을 갚아요. 은행 한도는 보증기관과 소득 심사에 따라 줄 수 있어요.</p></details>'}
     else{const base=dep+rent*100,br=brokLease(base<5000?dep+rent*70:base),cLo=dep+br*.7+50,cHi=dep+br+200;
       const mayHas=id=>(R.may||[]).some(x=>x.p.id===id),q=id=>has(id)?'':' (확인 필요)';
       const sup=(has('youth-rent')||mayHas('youth-rent'))?{m:20,n:24,name:'청년월세 지원'+q('youth-rent')}:(has('seoul-youth-rent')||mayHas('seoul-youth-rent'))?{m:20,n:12,name:'서울 청년월세'+q('seoul-youth-rent')}:null;
       h+=rangeHtml(cLo,cHi,u.netAssets,'중개보수와 이사비에 따라 달라져요');
-      if(rent){const s=sup?Math.min(rent,sup.m):0;if(sup)h+='<p class="vhead">매달 내는 월세 '+wm(rent)+'</p>'+stack([[rent-s,'s1','내가 내는 돈',wm(rent-s),'l1'],[s,'s2','지원받는 돈',wm(s),'l3']]);h+='<div class="mopt"><div class="mo-h"><b>매달 내는 월세</b>'+(sup?'<span class="badge b-ok">'+esc(sup.name)+'</span>':'')+'</div><div class="mo-n"><span>월세 <b>'+wm(rent)+'</b></span>'+(sup?'<span>지원 후 <b>'+wm(rent-s)+'</b></span><span>총 지원 <b>'+wm(s*sup.n)+'</b></span>':'')+'</div><small>'+(sup?sup.n+'개월 동안 매달 '+wm(s)+'을 돌려받아요. 두 지원은 함께 받을 수 없어요.':'지금 조건으로 받을 수 있는 월세 지원은 없어요.')+'</small></div>'}
+      if(rent){const s=sup?Math.min(rent,sup.m):0;if(sup)h+='<p class="vhead">매달 내는 월세 '+wm(rent)+'</p>'+stack([[rent-s,'s1','내가 내는 돈',wm(rent-s),'l1'],[s,'s2','선정 시 지원(최대)',wm(s),'l3']]);h+='<div class="mopt"><div class="mo-h"><b>매달 내는 월세</b>'+(sup?'<em class="pst '+(/확인 필요/.test(sup.name)?'unk':'cond')+'">'+(/확인 필요/.test(sup.name)?'확인 필요':'조건부 · 심사 전')+'</em><span class="badge b-ok">'+esc(sup.name.replace(' (확인 필요)',''))+'</span>':'')+'</div><div class="mo-n"><span>월세 <b>'+wm(rent)+'</b></span>'+(sup?'<span>선정 시 <b>'+wm(rent-s)+'</b></span><span>총 지원(최대) <b>'+wm(s*sup.n)+'</b></span>':'')+'</div><small>'+(sup?'선정되면 '+sup.n+'개월 동안 매달 최대 '+wm(s)+'을 받을 수 있어요(예산·심사에 따라 달라요). 두 지원은 함께 받을 수 없어요.':'지금 입력한 조건으로는 맞는 월세 지원을 찾지 못했어요.')+'</small></div>'}
       h+='<details class="fold mfold xp"><summary>계산 내역 보기</summary><ul class="mlist"><li><span>보증금</span><b>'+wm(dep)+'</b></li><li><span>+ 중개보수 (상한의 70~100%)</span><b>'+wm(br*.7)+' ~ '+wm(br)+'</b></li><li><span>+ 이사 등</span><b>50만원 ~ 200만원</b></li></ul></details>'}}
   box.innerHTML=h}
 
@@ -990,7 +997,7 @@ function fraudPick(u){const rent=u.goal==='jeonse'||u.goal==='monthly',cap=['서
   if(!out.length){add('empty','가장 흔한 전세 피해 유형이에요');add('trust','최근 늘어난 수법이에요');add('double','대리인 계약에서 자주 생겨요')}
   return out.slice(0,3)}
 function fraudCard(t,why,i){return '<details class="type rv'+(why?' hot':'')+'" style="--i:'+(i%3)+'"'+(why&&i===0?' open':'')+'><summary><b>'+esc(t.name)+'</b><span>'+esc(why||t.how.split('.')[0])+'</span></summary><p><b>어떻게 속이나요?</b> '+lt(t.how)+'</p><p class="pv"><b>이렇게 막아요</b> '+lt(t.prevent)+'</p>'+(t.src?srcHtml(t.src):'<p class="sub" style="margin:0 0 8px">일반 안전 수칙</p>')+'</details>'}
-function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';const ck=store.get('jg-ck')||{};const all=[...F.types,...F.buyerTypes];
+function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';const CV=ckState();const all=[...F.types,...F.buyerTypes];
   const picks=fraudPick(u);const who=[u.age!=null?u.age+'세':'',u.newlywed?'신혼':'',u.region&&u.region!=='기타'?u.region:'',CAT[u.goal]||''].filter(Boolean).join(' · ');
   let h='<section class="blk" id="s-safe"><h2 class="h2 disp rv">사기 예방, 나에게 맞게</h2><p class="sub rv">'+esc(who)+' 상황에서 특히 조심할 수법부터 보여드려요.</p>';
   h+='<div class="types">'+picks.map((p,i)=>{const t=all.find(x=>x.id===p.id);return t?fraudCard(t,p.why,i):''}).join('')+'</div>';
@@ -998,7 +1005,7 @@ function safeSec(u){const F=D.fr,rent=u.goal==='jeonse'||u.goal==='monthly';cons
   h+='<details class="fold rv"><summary>다른 수법 '+rest.length+'가지 더 보기</summary><div class="types">'+rest.map((t,i)=>fraudCard(t,'',i)).join('')+'</div></details>';
   h+='<div class="card rv" style="margin-top:12px"><h3 style="margin:0 0 10px">'+esc(F.rule333.name)+'</h3><div class="r333">'+F.rule333.stages.map((st,i)=>'<details class="stg"'+(i===0?' open':'')+'><summary><b>'+esc(st.stage)+'</b><span>'+st.items.length+'가지 확인</span></summary><span class="sn">'+(i+1)+'</span><ul>'+st.items.map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul>'+(st.note?'<p class="sub" style="margin:4px 0 0">'+esc(st.note)+'</p>':'')+'</details>').join('')+'</div>'+srcHtml([...new Set(F.rule333.stages.flatMap(x=>x.src))])+'</div>';
   if(u.goal==='buy')h+='<div class="card rv"><h3 style="margin:0 0 8px">'+esc(F.buyer.title)+'</h3><ul class="chk">'+F.buyer.items.map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul></div>';
-  const ckHtml='<div class="ckbar"><i id="ckbar" style="width:0"></i></div><p class="sub" id="ckres" style="margin:0 0 4px"></p><div class="ck" id="ck">'+CK.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(ck[i]?' checked':'')+'><span><b>'+lt(c[0])+'</b><br><span class="sub">'+lt(c[1])+'</span></span></label>').join('')+'</div>';
+  const ckHtml='<div class="ckbar"><i id="ckbar" style="width:0"></i></div><p class="sub" id="ckres" style="margin:0 0 4px"></p><div class="ckresume" id="ckresume"'+(CV.resumable.length?'':' hidden')+'><p style="margin:0 0 6px">이 기기에 예전 체크 기록이 있어요. <b>'+CV.resumable.length+'개</b> 항목은 내용이 바뀌지 않았어요. <b>같은 집(같은 계약)</b>을 확인하던 거라면 이어서 쓸 수 있어요. 내용이 바뀐 항목은 다시 확인해야 해요.</p><button class="btn" type="button" id="ck-resume">같은 집이에요 · 이어서 쓰기</button> <button class="ghost" type="button" id="ck-dismiss">다른 집이에요</button></div><p class="sub" id="cksave" style="color:var(--badink)" hidden>이 기기에 저장하지 못했어요. 새로고침하면 지금 체크가 사라질 수 있어요.</p><div class="ck" id="ck">'+CK.map((c,i)=>{const r=CV.rows[i];return '<label><input type="checkbox" data-id="'+c[3]+'"'+(r.checked?' checked':'')+'><span><b>'+lt(c[0])+'</b> <em class="pst ckst" data-ck="'+c[3]+'"></em> <em class="pst unk ckre" data-id="'+c[3]+'"'+(r.recheck?'':' hidden')+'>내용이 바뀌어 다시 확인</em><br><span class="sub">'+lt(c[1])+'</span></span></label>'}).join('')+'</div><div class="ckleft" id="ckleft" aria-live="polite"></div>'+srcHtml(CK_SRC);
   h+=rent?'<div class="card rv"><h3 style="margin:0 0 2px">계약 전 체크리스트</h3>'+ckHtml+'</div>':'<details class="fold rv"><summary>전·월세 계약 체크리스트 보기</summary><div class="card">'+ckHtml+'</div></details>';
   h+='<details class="fold rv"><summary>계약 전에 직접 확인하는 사이트</summary><div class="card">'+F.tools.map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div></details>';
   h+='<div class="card help rv"><h3 style="margin:0 0 8px">피해가 의심되면 바로 연락하세요</h3><div class="tels">'+F.help.map(x=>'<div class="tel"><b>'+esc(x.tel)+'</b><span>'+esc(x.name)+'<br>'+esc(x.what)+'</span></div>').join('')+'</div><p class="sub" style="margin:10px 0 0">'+esc(F.helpNote)+'</p>'+srcHtml(['help-centers','report-channels'])+'</div>';
@@ -1040,7 +1047,19 @@ const ROADS={
   ['꾸준히 납입하기','가입기간과 납입 횟수가 점수와 자격에 영향을 줘요.',['2년 이상 유지해야 우대금리']],
   ['내 가점 확인','아래 계산기로 내 점수를 확인해요.',['무주택기간·부양가족·통장기간 84점 만점']],
   ['공고 확인·신청','청약홈에서 분양 공고를 보고 신청해요.',['특별공급(신혼·생애최초 등) 자격도 확인']]]]};
-const CK=[['등기부등본의 소유자와 집주인이 같은 사람인가요?','신분증으로 본인 확인. 대리인이면 위임장·인감증명서 확인'],['등기부등본 을구에 근저당이 얼마나 있나요?','근저당 + 내 보증금이 집값의 70~80%를 넘으면 위험'],['전세가율이 80% 아래인가요?','주변 실거래가로 확인. 높을수록 깡통전세 위험'],['압류·가압류·신탁 등기가 없나요?','신탁 등기가 있으면 계약이 무효가 될 수 있어요'],['건축물대장에 불법건축물 표시가 없나요?','전세대출·보증보험이 거절될 수 있어요'],['집주인의 세금 체납 여부를 확인했나요?','임대인 동의를 받아 미납 국세·지방세 열람 가능'],['등록된 공인중개사인가요?','중개사무소 등록 여부 확인'],['전세보증금 반환보증에 가입할 수 있는 집인가요?','계약 전에 HUG·HF·SGI 가입 가능 여부 확인'],['잔금일에 등기부등본을 다시 떼어 봤나요?','계약 후 새 대출이 생겼는지 확인'],['입주 당일 전입신고와 확정일자를 받았나요?','둘 다 있어야 보증금 우선변제권이 생겨요']];
+// [질문, 설명, 짧은 이름, 고유 id, rev]. 문구·법적 의미를 바꾸면 rev를 올려요(예전 체크는 "다시 확인"). 순서를 바꾸거나 넣고 빼도 id로 저장돼 체크가 옮겨가지 않아요.
+// rev 2: HOME-002에서 질문·안내가 바뀐 항목(선순위 채권, 전세가율, 압류·신탁, 세금 체납, 반환보증, 전입·확정일자).
+const CK=[['등기부등본의 소유자와 집주인이 같은 사람인가요?','신분증으로 본인 확인. 대리인이면 위임장·인감증명서 확인','소유자 본인 확인','owner',1],
+ ['등기부등본 을구의 근저당(선순위 채권)을 확인했나요?','근저당 같은 선순위 채권과 내 보증금을 더한 금액이 집값에서 얼마인지 따져 보세요. HUG 반환보증은 이 합계가 주택가격의 90% 이내여야 해요','선순위 채권','senior-debt',2],
+ ['전세가율을 선순위 채권과 함께 따져 봤나요?','전세가율(보증금 ÷ 매매가)만 낮다고 안전한 건 아니에요. 근저당·앞선 세입자 보증금·미납 세금을 더해서 봐야 해요','전세가율·선순위 함께','ratio-senior',2],
+ ['압류·가압류·신탁 등기가 없나요?','신탁 등기가 있으면 신탁원부를 떼어 신탁회사의 동의가 있는지 확인하세요. 동의 없이 계약하면 집이 팔릴 때 새 주인에게 대항할 수 없어요','압류·신탁','seizure-trust',2],
+ ['건축물대장에 불법건축물 표시가 없나요?','전세대출·보증보험이 거절될 수 있어요','불법건축물','illegal-building',1],
+ ['집주인의 국세·지방세 체납을 확인했나요?','계약 전에는 집주인 동의가 필요해요. 보증금 1천만원이 넘는 계약을 맺은 뒤에는 입주(임대차 시작)일까지 집주인 동의 없이 세무서에서 미납 국세를 열람할 수 있어요','세금 체납','tax-arrears',2],
+ ['등록된 공인중개사인가요?','중개사무소 등록 여부 확인','중개사 등록','broker',1],
+ ['전세보증금 반환보증에 가입할 수 있는 집인가요?','계약 전에 HUG·HF·SGI에 가입 가능 여부를 확인하세요. HUG는 빌라 등에서 보증금이 공시가격의 126%를 넘으면 가입이 어려워요','반환보증 가입 가능','return-guarantee',2],
+ ['잔금일에 등기부등본을 다시 떼어 봤나요?','계약 후 새 대출이 생겼는지 확인','잔금일 등기부 재확인','balance-day-registry',1],
+ ['입주 당일 전입신고와 확정일자를 받았나요?','입주와 전입신고를 마치면 다음 날 0시부터 대항력이 생기고, 확정일자까지 받아야 우선변제권이 생겨요','전입신고·확정일자','movein-fixdate',2]];
+const CK_SRC=['law-lease-3','moj-0717','ytn-tax-0118','korea-trust','khan-hug126','khug-jeonse'];
 function roadSec(u){const k=ROADS[u.goal]?u.goal:'buy',r=ROADS[k];
   let h='<section class="blk" id="s-road"><h2 class="h2 disp rv">'+r[0]+'</h2><p class="sub rv">단계를 누르면 할 일이 열려요.</p><div class="card rv"><div class="hstep" role="group" aria-label="단계 한눈에 보기">'+r[1].map((s,i)=>'<button type="button" data-rs="'+i+'"><i>'+(i+1)+'</i><span>'+esc(s[0])+'</span></button>').join('')+'</div><ol class="steps">'+r[1].map((s,i)=>'<li><details'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary><p style="margin:2px 0 4px">'+lt(s[1])+'</p><ul>'+s[2].map(x=>'<li>'+lt(x)+'</li>').join('')+'</ul></details></li>').join('')+'</ol></div>';
   if(k==='buy'||k==='save'){const sv=store.get('jg-score')||{};const v=(id,d)=>sv[id]!=null?sv[id]:d;
@@ -1050,7 +1069,21 @@ function calcScore(){if(!$('#sc'))return;const g=k=>+($('#'+k).value||0);const u
   const zero=!u.homeless||(u.age<30&&u.married===false);
   const hy=zero?0:g('s-hy')<1?2:Math.min(32,2+2*Math.floor(g('s-hy')));const dp=Math.min(35,5+5*Math.max(0,Math.floor(g('s-dep'))));const m=g('s-acc'),ac=m<6?1:m<12?2:Math.min(17,2+Math.floor(m/12));
   $('#scout').innerHTML='<p class="sub" style="margin:0">내 청약 가점</p><div class="big">'+(hy+dp+ac)+'<span style="font-size:22px;color:var(--mute)"> / 84</span></div>'+[['무주택 기간',hy,32],['부양가족',dp,35],['청약통장',ac,17]].map(x=>'<p style="margin:10px 0 0;display:flex;justify-content:space-between;font-size:14px"><span>'+x[0]+'</span><b>'+x[1]+' / '+x[2]+'</b></p><div class="meter"><i style="width:'+Math.round(x[1]/x[2]*100)+'%"></i></div>').join('')}
-function ckRes(){const n=$$('#ck input:checked').length,t=CK.length;$('#ckbar').style.width=Math.round(n/t*100)+'%';$('#ckres').textContent=n+' / '+t+' 확인했어요'+(n===t?' · 모두 확인! 그래도 불안하면 전세피해지원센터에 상담하세요.':'')}
+const CK_KEY='jg-ck2',CK_OLD='jg-ck';let CKS=null,CKSAVE=true;
+const ckToday=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
+function ckRaw(k){try{return localStorage.getItem(k)}catch(e){return null}}
+// 저장된 체크 상태(v2). 예전 jg-ck는 지우지 않고 이력으로만 읽어요.
+function ckLoad(){CKS=HC.ckMigrate(ckRaw(CK_KEY),ckRaw(CK_OLD));return CKS}
+function ckState(){return HC.ckView(CKS||ckLoad(),CK)}
+// 저장: 실패(저장 공간·사생활 보호 모드)하면 false. 화면의 체크는 메모리에 남기되, 예전 기록을 되살리지 않아요.
+function ckSave(next){CKS=next;try{const s=JSON.stringify(next);localStorage.setItem(CK_KEY,s);CKSAVE=localStorage.getItem(CK_KEY)===s}catch(e){CKSAVE=false}return CKSAVE}
+function ckRender(){const box=$('#ck');if(!box)return;const V=ckState();
+  V.rows.forEach(r=>{const x=box.querySelector('input[data-id="'+r.id+'"]');if(x)x.checked=r.checked;const lb=box.querySelector('.ckre[data-id="'+r.id+'"]');if(lb)lb.hidden=!r.recheck});
+  const rs=$('#ckresume');if(rs){rs.hidden=!V.resumable.length;const n=rs.querySelector('b');if(n)n.textContent=V.resumable.length+'개'}
+  const sv=$('#cksave');if(sv)sv.hidden=CKSAVE;ckRes()}
+function ckRes(){const V=ckState(),r=HC.ckSummary(Object.fromEntries(V.rows.map(x=>[x.id,x.checked])),CK);$('#ckbar').style.width=Math.round(r.done/r.total*100)+'%';$('#ckres').textContent=r.msg;
+  $$('#ck .ckst').forEach(e=>{const row=V.rows.find(x=>x.id===e.dataset.ck),on=!!(row&&row.checked);e.textContent=on?'확인함':row&&row.recheck?'다시 확인':'미확인';e.className='pst ckst '+(on?'done':'unk')});
+  const L=$('#ckleft');if(L)L.innerHTML=(r.left.length?'<b>미확인 '+r.left.length+'개</b> '+r.left.map(x=>'<span>'+esc(x)+'</span>').join(''):'')+'<p class="sub" style="margin:6px 0 0">'+esc(r.note)+'</p>'}
 
 
 /* ---------- 섹션 접기 ---------- */
@@ -1141,7 +1174,10 @@ $('#ov').addEventListener('click',closeSheet);
 document.addEventListener('toggle',e=>{if(e.target.open)e.target.querySelectorAll('.rv:not(.in)').forEach((x,i)=>setTimeout(()=>x.classList.add('in'),RM?0:i*60))},true);
 document.addEventListener('submit',e=>{if(e.target.id==='wnum'){e.preventDefault();answer($('#wv').value)}if(e.target.id==='sc'||e.target.id==='lc')e.preventDefault()});
 document.addEventListener('input',e=>{const f=e.target.closest('form');if(f){if(f.id==='rdf')rdJudge();if(f.id==='rdc'){if(e.target.id==='rc-years')e.target.dataset.touched=1;rdCalcRun()}if(f.id==='auf'){auBidRun();auRightRun()}if(f.id==='arf')auRightRun()}if(e.target.closest('#mnf'))calcMoney();if(e.target.closest('#lc'))calcLoan();if(e.target.closest('#sc'))calcScore()});
-document.addEventListener('change',e=>{if(e.target.closest('#ck')){store.set('jg-ck',Object.fromEntries($$('#ck input').map(x=>[x.dataset.i,x.checked])));ckRes()}});
+document.addEventListener('change',e=>{const x=e.target.closest('#ck input[data-id]');if(x){ckSave(HC.ckToggle(CKS||ckLoad(),CK,x.dataset.id,x.checked,ckToday()));ckRender()}});
+// 체크리스트 전용 클릭(이어 쓰기·다른 집) · 다른 탭에서 바뀐 체크 반영(예전 기록은 되살리지 않음)
+document.addEventListener('click',e=>{const t=e.target.closest('#ck-resume,#ck-dismiss');if(!t)return;const s=CKS||ckLoad();ckSave(t.id==='ck-resume'?HC.ckResume(s,CK,ckToday()):HC.ckDismissLegacy(s));ckRender()});
+window.addEventListener('storage',e=>{if(e.key===CK_KEY||e.key===null){ckLoad();ckRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#sheet').classList.contains('on'))closeSheet();$('#tip').classList.remove('on')}});
 
 /* ---------- 시작 ---------- */
