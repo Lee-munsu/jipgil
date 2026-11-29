@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "id": "molit-national",
+      "url": "https://www.data.go.kr/data/15160169/fileData.do",
+      "api": "https://api.odcloud.kr/api/15160169/v1/uddi:4d7f16a9-b0fd-4d07-b266-d0ad82aeaf34",
+      "refresh": "annual",
+      "next_release": "2027-07-01",
+      "provides_addresses": false
+    },
+    {
+      "id": "seoul-redevelopment",
+      "url": "https://www.data.go.kr/data/15097425/fileData.do",
+      "refresh": "as_available",
+      "provides_addresses": true
+    }
+  ],
+  "policy": "Do not overwrite verified addresses or publish unreviewed coordinates."
+}
