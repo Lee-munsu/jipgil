@@ -10,12 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ba521a5762603e86bf212e77383967813b899a7c
+          ref: 1ecaba8f941d783b40274490d97d2dd4835e4b7d
       - name: Geocode 27 candidates
         env:
           KAKAO_REST_API_KEY: ${{ secrets.KAKAO_REST_API_KEY }}
         run: |
-          python3 scripts/jipgil_geocode.py data/jipgil-address-review.csv review.csv --limit 27
+          python3 scripts/jipgil_geocode.py data/jipgil-address-review.csv review.csv --limit 54
           python3 - <<'PY'
           import csv, collections
           with open("review.csv", encoding="utf-8-sig") as f:
@@ -25,9 +25,9 @@ jobs:
           for row in rows:
               if row["review_status"] != "candidate_manual_review":
                   print(row["project_id"], row["address"], row["review_status"])
-          if len(rows) != 27 or any(s not in {"candidate_manual_review", "ambiguous_or_missing"} for s in counts) or not counts["candidate_manual_review"]:
+          if len(rows) != 27 or any(s not in {"candidate_manual_review", "ambiguous_or_missing", "similar_candidate_review", "similar_multiple_review", "address_source_recheck"} for s in counts) or not counts["candidate_manual_review"]:
               raise SystemExit("Unexpected geocoding failure")
-          if counts["ambiguous_or_missing"]:
+          if counts["candidate_manual_review"] != len(rows):
               print("::warning::Some addresses need manual review")
           PY
       - name: Remove temporary coordinate results
