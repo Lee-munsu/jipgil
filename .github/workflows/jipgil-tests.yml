@@ -68,7 +68,10 @@ jobs:
         run: |
           : > dom.txt
           shopt -s nullglob
-          for f in tests/e2e/*_dom.py; do echo "## $f" | tee -a dom.txt; python "$f" 2>&1 | tee -a dom.txt; done
+          # 앞쪽 파일이 실패해도 놓치지 않게 결과를 모아서 마지막에 실패 처리(QA-002 P1)
+          rc=0
+          for f in tests/e2e/*_dom.py; do echo "## $f" | tee -a dom.txt; python "$f" 2>&1 | tee -a dom.txt || rc=1; done
+          exit $rc
       - name: Summary
         if: always()
         run: |
