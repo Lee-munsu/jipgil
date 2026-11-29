@@ -1,0 +1,81 @@
+# 집길 공통 금융 데이터 규격 v0.1 (HOME-003, 초안)
+
+- 근거: Issue #3 HOME-003 설계 제안(7255065019), 컨트롤타워 승인(7255227984)
+- 범위: **규격 · 순수 계산 함수(`lib/finance-core.js`) · 시험용 자료(fixture)**까지. 실제 API 연동·자료 수집·화면 변경·배포는 별도 승인 뒤에 해요.
+- 기존 `data/loanrules.json`(규제: LTV·DSR·상한·스트레스)은 바꾸지 않아요. 이 규격은 **참고 금리**를 규제와 분리해서 담아요.
+
+## 1. 단위 (모든 공통 금융 코드·자료에 적용)
+| 대상 | 단위 | 이름 끝 |
+|---|---|---|
+| 금액 | 원(정수) | `…Won` |
+| 기간 | 개월(정수) | `months` |
+| 금리 | 연 % | `…Pct` |
+| 금리 차이 | %p | `…Pp` |
+
+기존 화면은 만원 단위라, 연결할 때 어댑터에서 ×10,000 해요(이번 범위 밖).
+
+서로 다른 세 금리 값을 섞지 않아요.
+- `paymentRatePct`: 실제 상환액을 계산하는 금리(자동·보수·직접 입력 중 하나)
+- `scenarioBumpPp`: "금리가 1%p 오르면?" 같은 **가상 시나리오** 가산(초기 후보 +1pp, 예측 아님)
+- `dsrStressAddOnPp`: 규제상 스트레스 DSR 가산(loanrules의 zones.stress)
+
+## 2. 참고 금리 자료 `finance-rates` (schemaVersion 1)
+```json
+{ "schemaVersion": 1, "datasetVersion": "2026-11-27-ecos",
+  "rates": [ { "id": "mortgage-new-avg", "productType": "mortgage", "label": "…", "unit": "annual_pct",
+               "ratePct": 4.1, "baseMonth": "2026-10", "publishedAt": "2026-11-26", "retrievedAt": "2026-11-27",
+               "validUntil": "2026-12-31", "verification_status": "verified", "sourceId": "ecos",
+               "substitute": false, "substituteNote": null } ],
+  "sources": { "ecos": { "publisher": "한국은행 ECOS", "url": "https://…", "license_status": "allowed", "tier": 1 } } }
+```
+| 필드 | 필수 | 규칙 |
+|---|---|---|
+| `id` | ✅ | 고유. 이름이 바뀌어도 유지 |
+| `productType` | ✅ | `mortgage`, `jeonse_loan`, `auction_balance`, `relocation`(이주비), `policy_*` 등 |
+| `unit` | ✅ | `annual_pct`만 |
+| `ratePct` | ✅ | 0~30, 모르면 `null`(0 금지) |
+| `baseMonth` | ✅ | 통계 기준월 `YYYY-MM` |
+| `publishedAt` · `retrievedAt` | 권장 | 공표일·수집일 `YYYY-MM-DD` |
+| `validUntil` | 권장 | 이 값을 써도 되는 마지막 날(한국 날짜). 지나면 자동값 사용 중지 |
+| `verification_status` | ✅ | `verified` / `unverified` / `stale` |
+| `sourceId` | ✅ | `sources`에 있어야 함 |
+| `substitute` · `substituteNote` | 대체 시 ✅ | 다른 유형의 금리로 대신할 때(예: 경락잔금 → 일반 주담대) 사유 필수, 화면에 "유형 불일치" 표시 |
+| `sources.*.license_status` | ✅ | `allowed` / `unverified` / `restricted`. `allowed` 전에는 배포 금지 |
+
+정책 상품 금리(`finance-policy-rates`)도 같은 형식에 `productType: policy_*`, 조건(소득·자산·대상)을 별도 필드로 둬요(P2에서 확정).
+
+시험용 예시: `tests/fixtures/finance-rates.sample.json` (`"sample": true`, 가상 값 — 실제 금리 아님).
+
+## 3. 금리 고르기 (`resolveRate`)
+- `manual`(사용자 직접 입력)이 있으면 **그대로 사용, 자동값으로 덮어쓰지 않음**
+- `auto`: 자료 값. `validUntil`이 지났으면 `expired` → 금리 `null`. 화면은 "직접 입력하거나 가정임을 밝히고 선택" 안내
+- `conservative`: 자동 + `scenarioBumpPp`(기본 1) → `hypothetical: true`
+- 미검증·대체 금리는 경고를 함께 돌려줌
+
+## 4. 규제 기한 (P0)
+- 규제 규칙에 `validUntil`(한국 날짜)을 둬요. `regulationStatus`가 `expired`이면 `estimateLoanLimit`은 **한도를 내지 않고 `hold`**. 형식이 잘못된 기한도 `hold`. 자동 연장하지 않아요.
+- 우선 대상: 지방 스트레스 DSR 유예(2026-12-31), 토지거래허가구역(2026-12-31). loanrules.json에 필드를 넣는 일은 공통 데이터 변경이라 별도 승인 후.
+
+## 5. 함수 목록 (`lib/finance-core.js`)
+| 함수 | 하는 일 |
+|---|---|
+| `calculateSchedule` | 월별 상환표(원리금균등·원금균등·만기일시), 원 단위 정수, 마지막 달 정리 |
+| `calculateRepayment` | 첫 달·최대·마지막 상환액, 총이자, 첫해 원리금 |
+| `calculateInterestCost` | N개월 동안 낸 이자·원금·남은 원금(2·5·10년 비교용) |
+| `calculateRateScenarios` | 가상 금리 가산(+0, +1pp …) 비교 |
+| `resolveRate` | 자동·보수·직접 입력 금리 결정 |
+| `regulationStatus` | 규제 기한 상태(active / expired / no-expiry / unknown) |
+| `calculateStressDSR` | 스트레스 금리로 연 원리금·DSR(원리금균등만) |
+| `estimateLoanLimit` | min(LTV, 상한, DSR) 추정, 규제 만료·불명이면 hold |
+| `validateFinanceData` | 자료 형식 검사(오류 = 사용 금지, 경고 = 표시) |
+
+## 6. 갱신 원칙 (실제 연동 때)
+- 키는 서버(Worker Secret) 또는 Actions Secret에만. 수집 → `validateFinanceData` 통과 → 한 번에 교체(원자적 갱신)
+- 실패하면 마지막 검증본을 기준일과 함께 표시, `validUntil` 지나면 자동값 중지
+- 우선 출처: 한국은행 ECOS(신규취급액 월별 평균), HF 공개 API. 금감원 Finlife·은행연합회는 이용 조건 미확인 → 보류
+
+## 7. 남은 결정 (컨트롤타워)
+1. `validUntil`을 공통 규격 v0.2(MAP-001)의 `source`에 넣을지, 금융 자료에만 둘지
+2. 경락잔금·이주비 대표금리: 대체(유형 불일치 표시) vs 직접 입력만
+3. 원금균등·만기일시 상품의 DSR 계산 방식(지금은 원리금균등만 지원, 나머지는 계산 거부)
+4. 기존 화면의 `bankLim`(만원 단위)을 이 함수로 바꾸는 시점 — 공통 UI 변경이라 별도 승인
