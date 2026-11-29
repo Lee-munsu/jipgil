@@ -1,4 +1,4 @@
-# JIPGIL shared map and data contract (draft v0.1)
+# JIPGIL shared map and data contract (draft v0.2)
 
 ## Ownership
 - Shared infrastructure: ingestion, provenance, address normalization, geocoding, spatial queries, publication and refresh.
@@ -29,3 +29,15 @@ Validate schema, IDs, duplicate candidates, coordinate ranges, provenance, licen
 
 ## Initial status and next steps
 Existing redevelopment CSVs and address candidates are review inputs; geocoding smoke tests do not establish verified publishable coordinates. First reconcile Seoul candidates and normalize Busan source rows, then verify source permissions and boundaries. Next build shared adapter and a small verified regional pilot; expand transactions, auctions, supply and planning layers independently. Review this contract with Claude before integration. No requirement to wait for nationwide completeness.
+
+## PR #7 answers
+1. ID: JPG- plus first 16 lowercase hex digits of SHA256 of UTF-8 NFC namespace + ":" + immutable key. Prefer permanent authority ID, then original designation authority + notice number + zone identifier, otherwise persistent registry UUID. Encode composite keys as canonical JSON arrays. Freeze issued IDs; check collisions against full digest. Existing IDs are aliases until reconciled; never recompute from names, row order or coordinates. Split/merge creates lineage.
+2. accuracy: official_polygon, official_point, geocoded_parcel, geocoded_road, admin_area_centroid, approximate_point, unknown. verification_status: verified_source, candidate, approximate, review_only, conflict, unverified, rejected. Separate match_method (name/date/area/point/official_id/manual). Official geometry alone does not verify association.
+3. region: code_system, region_code (string), level, name, parent_code, valid_from, valid_to, source_id. Sido 2, sigungu 5, legal_dong_code 10 or null; administrative dong uses explicit code system. Crosswalk many-to-many with validity and provenance; no name-only inference. Historical boundaries retain vintage.
+4. area_stat: stat_id, region_code, region_level, code_system, metric, period_start, period_end, property_type, value, unit, sample_size, methodology, source_id, reference_date. Unknown null; no incompatible aggregation. admin_boundary uses spatial_feature and region vintage. stage_code: pre, zone, comm, union, plan, mgmt, move, build, done or null; stage_source_id, stage_reference_date, stale, separate project_status. Keep source tier.
+5. data/shared/manifest.json points to immutable data/shared/releases/<dataset_version>/<layer>/<sido>.json; sources.json at release root. Manifest per layer/region coverage (complete, partial, unavailable, unknown), checksum, count, dates, schema version. Zero meaningful only with complete relevant coverage. lib/shared-data.js proposed methods getEntity, resolveLegacyId, getCoverage, nearby, getAreaStats, checkZoneIntersection, getSource. Return status, provenance, version, coverage. Legacy SVG fallback display only; never use as WGS84 or legal intersection. index integration requires control tower approval.
+6. Map team owns license audit; Claude supplies exact source IDs. Unknown license blocks new publication including simplified derivatives; audit existing public assets separately. Kakao coordinates review only.
+7. Woncheon-dong 47 unresolved: exact geocode failed in prior smoke test; official notice and parcel cross-check pending. No new point or merge until verified.
+
+## MAP-002 regression gates
+Compare pinned main against candidate: unchanged index.html and legacy data; all main workflow blobs retained. Check Python syntax, YAML, JSON and CSV schema without API calls. After adapter implementation run PR #8 smoke matrix (7 scenarios, light/dark, 360/1280), node tests in UTC and Asia/Seoul, compare map counts/stages/geometry, test missing/corrupt manifest, partial coverage, legacy fallback, point-versus-polygon and rollback. Require no JS errors, overflow or NaN. Browser/device and API tests pending. No direct main merge.
