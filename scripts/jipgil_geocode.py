@@ -41,6 +41,14 @@ def run(source, output, limit):
             docs = result.get("documents", [])
             if len(docs) != 1 or result.get("meta", {}).get("total_count") != 1:
                 row["review_status"] = "ambiguous_or_missing"
+                if calls < limit:
+                    fallback = "https://dapi.kakao.com/v2/local/search/address.json?" + urllib.parse.urlencode({"query": row["address"], "analyze_type": "similar"})
+                    calls += 1
+                    time.sleep(0.2)
+                    with urllib.request.urlopen(urllib.request.Request(fallback, headers={"Authorization": "KakaoAK " + key}), timeout=20) as response:
+                        alternative = json.load(response)
+                    total = alternative.get("meta", {}).get("total_count", 0)
+                    row["review_status"] = "similar_candidate_review" if total == 1 else ("similar_multiple_review" if total > 1 else "address_source_recheck")
                 continue
             lat, lon = float(docs[0]["y"]), float(docs[0]["x"])
             if not (32 <= lat <= 39 and 124 <= lon <= 132):
