@@ -5,6 +5,7 @@
 | Node 단위 (UTC·Asia/Seoul) | `tests/*.test.mjs` | 없음 | ✅ `jipgil-tests.yml` unit | ✅ |
 | 화면 스모크 | `tests/e2e/smoke.py` | 없음(차단) | ✅ e2e | ✅ |
 | 기능 회귀 | `tests/e2e/features.py` | 없음(가짜 응답) | ✅ e2e | ✅ |
+| 영역별 화면 | `tests/e2e/*_dom.py` (경매 `auction_dom`·체크리스트 `checklist_dom` 등, 각 PR이 추가) | 없음 | ✅ e2e | ✅ |
 | 실제 API 연결 | `tests/live/worker_live.py` | 실거래가 서버 | ❌ 수동 `jipgil-live-api.yml` | ❌ |
 | 공공데이터·카카오 키 시험(기존) | `jipgil-public-data-smoke.yml`, `jipgil-kakao-smoke.yml` | 있음(비밀키) | ❌ 수동 | ❌ |
 

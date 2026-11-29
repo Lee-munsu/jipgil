@@ -366,7 +366,7 @@ async def t_restore(b):
 
 
 CORRUPT = ['{bad json', '123', '[]', 'null', '"text"', '{"x":{"y":[1,{"z":null}]}}', '{"서울":{"v":"abc"}}']
-KEYS = ['jg-profile', 'jg-fold', 'jg-ck', 'jg-score', 'jg-aurate', 'jg-mode', 'jg-inputs', 'jg-theme']
+KEYS = ['jg-profile', 'jg-fold', 'jg-ck', 'jg-ck2', 'jg-score', 'jg-aurate', 'jg-mode', 'jg-inputs', 'jg-theme']
 
 
 async def t_corrupt_storage(b):

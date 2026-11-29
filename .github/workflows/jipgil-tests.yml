@@ -62,10 +62,17 @@ jobs:
         if: always()
         run: python tests/e2e/features.py 2>&1 | tee features.txt
         shell: bash -o pipefail {0}
+      - name: Area DOM tests (tests/e2e/*_dom.py — 경매·체크리스트 등 영역별)
+        if: always()
+        shell: bash -o pipefail {0}
+        run: |
+          : > dom.txt
+          shopt -s nullglob
+          for f in tests/e2e/*_dom.py; do echo "## $f" | tee -a dom.txt; python "$f" 2>&1 | tee -a dom.txt; done
       - name: Summary
         if: always()
         run: |
-          { echo '### e2e 결과'; echo '```'; tail -n 60 smoke.txt features.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '### e2e 결과'; echo '```'; tail -n 60 smoke.txt features.txt dom.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -73,6 +80,7 @@ jobs:
           path: |
             smoke.txt
             features.txt
+            dom.txt
           retention-days: 7
 
   all:
