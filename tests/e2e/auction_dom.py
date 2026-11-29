@@ -212,6 +212,47 @@ async def main():
         rep(not page.errs, 'AUC-003 동작 중 JS 오류 없음', page.errs[:2])
         await page.close()
         # 라이트·다크 × 390·1280 가로 넘침, 스크린샷
+        # ===== AUC-DEV-002: 입력 안전성 · 접근성 · 법리 보완 =====
+        pg = await open_auction(b)
+        await pg.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#auf')))")
+        await setv(pg, base_in)
+        await pg.locator('#au-appr').fill('')
+        await pg.locator('#au-appr').press_sequentially('--5')                      # 브라우저가 못 읽는 숫자 → value 빈칸 + badInput
+        await pg.locator('#au-appr').dispatch_event('input'); await pg.wait_for_timeout(150)
+        bi = await pg.evaluate("document.getElementById('au-appr').validity.badInput")
+        t = await text(pg, '#auout')
+        rep(bi and '숫자가 아닌' in t and await pg.get_attribute('#au-appr', 'aria-invalid') == 'true', '숫자칸 badInput(--5) → 빈칸이 아니라 오류 + aria-invalid', t[:100])
+        rep(await pg.evaluate("(()=>{const e=document.getElementById('au-appr'),d=(e.getAttribute('aria-describedby')||'').split(' ');return d.length>0&&d.every(i=>document.getElementById(i))})()"), '계산기 오류 칸 aria-describedby → 실제 오류 문구')
+        await setv(pg, {'au-appr': 50000, 'au-extra': 8000, 'au-extra-s': 'verified'})
+        t = await text(pg, '#auout')
+        rep('과세표준 = 입찰가+인수금액' in t and '시세 기준' not in t, '취득세 = 입찰가+인수금액 과세표준 기준(시세 기준 문구 없음)', t[:200])
+        await pg.evaluate("showPage([...document.querySelectorAll('#app section.blk')].findIndex(s=>s.querySelector('#arf')))")
+        await setv(pg, {'ar-who': 'one'})
+        dang = await pg.evaluate("[...document.querySelectorAll('#arf [aria-describedby]')].flatMap(e=>e.getAttribute('aria-describedby').split(' ').filter(i=>!document.getElementById(i)).map(i=>e.id+'→'+i))")
+        rep(not dang, '권리분석 모든 칸 aria-describedby 대상이 존재', ', '.join(dang[:5]))
+        opts = await pg.locator('#ar-ask option').evaluate_all('e=>e.map(x=>x.value)')
+        rep(opts == ['unk', 'y', 'n', 'auto'] and await pg.locator('#ar-reg').count() == 1, '배당요구 예외(auto) 선택지 + 경매개시결정 등기일 칸', str(opts))
+        # 후순위 소액임차인: 등기일 모름 → 최우선변제 빼고(보수) · 판단 보류 / 등기일 넣으면 반영
+        await setv(pg, {'ar-base': '2024-01-10', 'ar-mv': '2024-03-01', 'ar-occ': 'same', 'ar-dep': '5000', 'ar-fix-s': 'date', 'ar-fix': '2024-03-01', 'ar-ask': 'y', 'ar-tier': '서울', 'ar-bid': '30000', 'ar-sen': '20000'})
+        t = await text(pg, '#arout')
+        rep('경매개시결정 등기 전에' in t, '등기일 모름 → 최우선변제 요건 안내(보수 계산)', t[:160])
+        await setv(pg, {'ar-reg': '2025-06-01'})
+        t2 = await pg.evaluate("document.getElementById('arout').textContent")   # 쉽게 보기는 근거 2개만 보여 주고 나머지는 자세히 보기에 있어요
+        rep('최우선변제로 약' in t2 and '배당요구 종기까지' in t2, '등기일 넣으면 최우선변제 추정 + 유지 요건 안내(자세히 보기)', t2[:160])
+        await setv(pg, {'ar-reg': '2099-01-01'})
+        rep(await pg.get_attribute('#ar-reg', 'aria-invalid') == 'true' and 'arout-err' in (await pg.get_attribute('#ar-reg', 'aria-describedby') or ''), '미래 등기일 → aria-invalid + 오류 문구 연결')
+        await setv(pg, {'ar-reg': '', 'ar-ask': 'auto', 'ar-occ': 'no'})
+        t = await text(pg, '#arout')
+        rep('판단 보류' in t or '미확정' in t, '임차권등기 + 점유 안 함 → 자동 판단 안 함', t[:120])
+        # 말소기준권리가 2023.2.21 전 → 예전 기준은 참고값만, 계산은 보수
+        await setv(pg, {'ar-occ': 'same', 'ar-ask': 'y', 'ar-base': '2015-03-01', 'ar-mv': '2015-01-01', 'ar-fix-s': 'none', 'ar-dep': '9000'})
+        t = await text(pg, '#arout')
+        rep('참고: 2014-01-01 기준' in t and '확정하지 않아요' in t and '9,000' in t.replace('9000', '9,000'), '2015 서울: 예전 기준 참고값만 표시, 인수 9,000(보수)', t[:260])
+        await setv(pg, {'ar-who': 'none'}); await setv(pg, {'ar-who': 'one'})
+        rep(await pg.input_value('#ar-dep') == '9000' and await pg.input_value('#ar-base') == '2015-03-01', '분기 바꿨다 돌아와도 숨긴 칸 값 보존')
+        rep(await pg.locator('#arc li[data-id]').count() == 12, '그 밖의 권리 12개 유지')
+        rep(not pg.errs, 'AUC-DEV-002 시나리오 JS 오류 없음', '; '.join(pg.errs[:2]))
+        await pg.close()
         os.makedirs('/tmp/auc-shots', exist_ok=True)
         for th in ('light', 'dark'):
             for w in (360, 390, 1280):

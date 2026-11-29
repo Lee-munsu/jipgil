@@ -325,7 +325,9 @@ test('세입자: 낙찰가가 보증금보다 작으면 일부 인수', () => {
 test('세입자: 소액임차인 경계 (보증금 = 기준액은 포함, +1은 제외)', () => {
   assert.equal(ten({ dep: '5500' }).small, true);
   assert.equal(ten({ dep: '5501' }).small, false);
-  assert.equal(Math.round(ten({ dep: '5000', bid: '2000' }).sp), Math.round(2000 * 0.99 / 2));
+  // AUC-DEV-002: 1/2 한도는 배당 재원(낙찰가×0.99)이 아니라 주택가액(낙찰가로 추정)의 절반 (시행령 제10조②, AUC-004)
+  assert.equal(Math.round(ten({ dep: '5000', bid: '2000' }).sp), 1000);
+  assert.ok(ten({ dep: '5000', bid: '2000' }).notes.includes('half'));
 });
 
 test('세입자: 말소기준권리가 현행 소액 기준(2023.2.21)보다 앞서면 최우선변제를 빼고 보수 계산 (QA-001 P0-1)', () => {
@@ -488,4 +490,114 @@ test('권리 종합: 알 수 없는 상태값은 미확인으로', () => {
 test('체크리스트 항목 12개, id 중복 없음', () => {
   assert.equal(AUC.RIGHTS.length, 12);
   assert.equal(new Set(AUC.RIGHTS.map(r => r[0])).size, 12);
+});
+
+// ===== AUC-DEV-002: 법리 보완(AUC-004 공식 근거) · 입력 안전성 =====
+test('숫자 읽기: 16·8·2진수, Infinity, +부호, 쉼표, 공백 섞인 값은 오류 (10진수·지수만 허용)', () => {
+  for (const s of ['0x10', '0X1F', '0b101', '0o17', 'Infinity', '-Infinity', '+5', '1,000', '1 000', '5.', '..5', '1e', '#bad', '١٢']) assert.equal(AUC.num(s).st, 'bad', s);
+  assert.deepEqual(AUC.num('0.5'), { v: 0.5, st: 'ok' });
+  assert.deepEqual(AUC.num('.5'), { v: 0.5, st: 'ok' });
+  assert.deepEqual(AUC.num('1e3'), { v: 1000, st: 'ok' });
+  assert.deepEqual(AUC.num(' 20000 '), { v: 20000, st: 'ok' });
+  assert.equal(chk({ appr: '0x10' }).bad.appr, 1);                                   // 계산기: 16진수 감정가 → 오류
+  assert.ok(chk({ appr: '0x10' }).err.some(t => t.includes('숫자가 아닌')));
+  assert.deepEqual(ten({ dep: '0x4E20' }).err, ['dep']);                               // 0x4E20 = 20000이지만 받지 않아요
+});
+
+const HIST = [
+  { from: '2023-02-21', to: null, status: 'verified', tiers: { 서울: { cap: 16500, pay: 5500 } } },
+  { from: '2014-01-01', to: '2016-03-30', status: 'provisional', tiers: { 서울: { cap: 9500, pay: 3200 } } },
+  { from: '2010-07-26', to: '2013-12-31', status: 'provisional', tiers: { 서울: { cap: 7500, pay: 2500 } } },
+];
+test('소액임차인 시기별 표: 경계일(2010-07-25/26) · 표 없는 날 · 참고값만, 계산에는 안 씀', () => {
+  assert.equal(AUC.smallAt(HIST, '서울', '2010-07-25').none, true);                 // 7.26 시행(7.21 공포) — AUC-004 정정
+  assert.equal(AUC.smallAt(HIST, '서울', '2010-07-26').cap, 7500);
+  assert.equal(AUC.smallAt(HIST, '서울', '2013-12-31').pay, 2500);
+  assert.equal(AUC.smallAt(HIST, '서울', '2015-03-01').pay, 3200);
+  assert.equal(AUC.smallAt(HIST, '서울', 'x'), null);
+  assert.equal(AUC.smallAt(null, '서울', '2015-03-01'), null);
+  // QA-001 재현 사례: 2015 서울, 보증금 9000 → 그때 기준(9500)이면 해당 가능하지만 확정하지 않고 보수 계산
+  const r = ten({ base: '2015-03-01', mv: '2015-01-01', fixS: 'none', fix: '', dep: '9000', bid: '30000', cap: 16500, pay: 5500, tier: '서울', hist: HIST });
+  assert.equal(r.smallRef.pay, 3200);
+  assert.equal(r.smallRef.hit, true);
+  assert.equal(r.sp, null);
+  assert.equal(r.take, 9000);
+  assert.ok(r.hold.includes('small-basis'));
+  assert.equal(r.conservative, true);
+});
+
+test('우선변제 효력 시점: 확정일자 ≤ 대항요건일 → 다음 날 0시, 더 늦으면 확정일자 날 낮 (97다22393)', () => {
+  const a = ten({ mv: '2025-04-10', fix: '2025-04-01' });
+  assert.equal(a.oppDate, '2025-04-11'); assert.equal(a.prioDate, '2025-04-11'); assert.equal(a.prioAt, '0h');
+  const b = ten({ mv: '2025-04-10', fix: '2025-04-20' });
+  assert.equal(b.prioDate, '2025-04-20'); assert.equal(b.prioAt, 'day');
+  const c = ten({ mv: '2025-04-01', occ: 'date', occd: '2025-04-15', fix: '2025-04-10' });   // 점유가 늦으면 점유일 기준
+  assert.equal(c.kday, '2025-04-15'); assert.equal(c.prioDate, '2025-04-16');
+});
+
+test('같은 날 권리 순위: 전입 다음 날 0시 = 근저당 접수일 → 선순위 / 확정일자 = 근저당일 → 보류', () => {
+  const a = ten({ base: '2025-05-01', mv: '2025-04-30', fix: '2025-04-30' });
+  assert.equal(a.dk, true); assert.equal(a.rank, 'first');
+  const s = ten({ base: '2025-05-01', mv: '2025-04-01', fix: '2025-05-01', ask: 'y', sen: '10000' });
+  assert.equal(s.rank, 'same');
+  assert.ok(s.hold.includes('rank-same'));                                             // 직접 판례 미확보 → 보류
+  assert.equal(s.dk, true);
+  const late = ten({ base: '2025-05-01', mv: '2025-05-01' });
+  assert.equal(late.dk, false);                                                         // 같은 날 전입 → 다음 날 0시라 근저당이 앞서요
+});
+
+// 후순위(말소기준 뒤 전입) 소액임차인 기본값
+const L = { base: '2024-01-10', mv: '2024-03-01', occ: 'same', fixS: 'date', fix: '2024-03-01', dep: '5000', ask: 'y', cap: 16500, pay: 5500, smallFrom: '2023-02-21', bid: '30000', sen: '20000' };
+test('경매개시결정 등기 전 대항요건: 후순위 소액임차인은 등기일 필요, 같은 날은 보류, 늦으면 최우선변제 없음', () => {
+  const u = ten({ ...L });                                   // 등기일 모름
+  assert.equal(u.small, true); assert.equal(u.regOk, null); assert.equal(u.sp, null);
+  assert.ok(u.hold.includes('reg')); assert.ok(u.notes.includes('reg-unk'));
+  assert.equal(u.dk, false); assert.equal(u.take, 0);        // 대항력이 없으면 인수 0은 그대로
+  const ok = ten({ ...L, reg: '2025-06-01' });
+  assert.equal(ok.regOk, true); assert.equal(ok.sp, 5000);   // min(5500, 5000, 15000, 29700)
+  assert.ok(ok.notes.includes('keep'));                      // 배당요구 종기까지 유지 안내
+  const same = ten({ ...L, reg: '2024-03-01' });
+  assert.equal(same.regOk, null); assert.ok(same.hold.includes('reg-same')); assert.equal(same.sp, null);
+  const lt = ten({ ...L, mv: '2025-07-01', fix: '2025-07-01', reg: '2025-06-01' });
+  assert.equal(lt.regOk, false); assert.equal(lt.sp, 0); assert.ok(lt.notes.includes('reg-late'));
+  // 선순위(말소기준 전 대항요건)는 등기 전이 당연 → 등기일 없어도 됨
+  const first = ten({ base: '2025-05-01', mv: '2025-04-01', dep: '5000', cap: 16500, pay: 5500 });
+  assert.equal(first.regOk, true); assert.ok(!first.hold.includes('reg'));
+  assert.deepEqual(ten({ ...L, reg: '2025-13-01' }).err, ['reg']);
+  assert.deepEqual(ten({ ...L, reg: '2099-01-01' }).err, ['future-reg']);
+});
+
+test('배당요구 예외: 경매개시결정 전 임차권등기는 배당요구 없이 배당(auto) · 안 함은 0 · 모름은 보류', () => {
+  const a = ten({ ask: 'auto' });
+  assert.ok(a.notes.includes('ask-auto'));
+  assert.equal(a.got, ten({ ask: 'y' }).got);
+  const n = ten({ ask: 'n' });
+  assert.equal(n.got, 0); assert.equal(n.take, 20000);
+  assert.ok(ten({ ask: 'unk' }).hold.includes('ask'));
+  const moved = ten({ ask: 'auto', occ: 'no' });             // 임차권등기 뒤 이사 → 자동 판단 안 함
+  assert.equal(moved.dk, null); assert.equal(moved.take, null); assert.ok(moved.hold.includes('regist'));
+  assert.equal(ten({ ask: 'y', occ: 'no' }).dk, false);      // 임차권등기 없이 점유 안 함 → 대항력 없음(기존 유지)
+});
+
+test('주택가액 1/2 한도: 배당 재원과 분리, 재원보다 크게 주지 않음, 여러 명은 자동 합산 안 함', () => {
+  const r = ten({ ...L, reg: '2025-06-01', bid: '8000' });   // half 4000 < min(5500,5000)
+  assert.equal(r.sp, 4000); assert.ok(r.notes.includes('half'));
+  const big = ten({ ...L, reg: '2025-06-01', bid: '30000' });
+  assert.ok(!big.notes.includes('half'));
+  assert.equal(AUC.tenant({ who: 'many', dep: '5000' }).take, null);
+});
+
+test('경매 취득세: 과세표준 = 낙찰가 + 인수금액, 세율 구간도 과세표준으로 (시세 기준 아님)', () => {
+  const rate = p => (p <= 60000 ? 1 : p <= 90000 ? (p / 10000 * 2 / 3 - 3) : 3) * 1.1 / 100;   // 1주택 표준 + 지방교육세 근사
+  const t = AUC.acqTax(55000, 8000, rate);
+  assert.equal(t.base, 63000);
+  assert.ok(Math.abs(t.rate - rate(63000)) < 1e-12);         // 6억 초과 구간
+  assert.ok(Math.abs(AUC.acqTax(55000, 0, rate).rate - 0.011) < 1e-12);
+  // 최대 입찰가: b + (b+ex)·t(b+ex) + mv + fix + ex = mk(1−m)
+  const mk = 100000, r = AUC.maxBidT(mk, 10, 300, 500, 2000, rate), b = r.maxB;
+  assert.ok(Math.abs(b + (b + 2000) * rate(b + 2000) + 300 + 500 + 2000 - mk * 0.9) < 0.01);
+  assert.equal(AUC.maxBidT(mk, 10, 300, 500, 0, () => 0.011).maxB.toFixed(4), AUC.maxBid(mk, 10, 300, 500, 0, 0.011).toFixed(4)); // 세율 고정이면 기존 공식과 같음
+  assert.ok(AUC.maxBidT(1000, 10, 2000, 0, 0, rate).maxB < 0);   // 비용이 시세보다 크면 음수(계산 불가)
+  // 시세 8억·입찰 5.9억: 예전(시세 기준)이면 6억 초과 구간, 과세표준(5.9억) 기준이면 1% 구간
+  assert.ok(rate(80000) > 0.011 && Math.abs(AUC.acqTax(59000, 0, rate).rate - 0.011) < 1e-12);
 });
