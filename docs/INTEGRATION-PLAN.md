@@ -62,7 +62,7 @@
 | 단계 | 내용 | 위험 | 시점 |
 |---|---|---|---|
 | M0 | 이 문서 + `tests/e2e/smoke.py` (코드 변경 없음) | 없음 | 지금 (이 PR) |
-| M1 | PR마다 `node --test`·스모크를 돌리는 Actions 워크플로 | 없음(화면 무관) | #4·#5 병합 후 |
+| M1 | PR마다 `node --test`(UTC·KST)·스모크·기능 회귀를 돌리는 Actions 워크플로 → **DEV-002, `jipgil-tests.yml`** | 없음(화면 무관) | 지금 (DEV-002 PR) |
 | M2 | 경매 `AUC` 구간 → `lib/auction-core.js` 이동. 테스트를 require 방식으로 교체. index.html엔 `<script src>` 한 줄 | 낮음 | #5 병합 후 |
 | M3 | 영역 경계 표시 통일: `/* ==AREA:home START== */` … `END` (home·redev·auction·pricemap·zonemap·common). 코드 위치는 그대로, 주석만 | 매우 낮음 | M2와 같이 또는 다음 |
 | M4 | 전역 이벤트 처리기 나누기: 영역마다 자기 `document.addEventListener`를 가진 작은 처리기로 분리(동작 동일). 공용 처리기엔 공통 동작만 남김 | 중간 — 이벤트 순서 확인 필요 | M3 후, 영역 PR이 없는 때 |
@@ -95,7 +95,27 @@ git checkout -b scratch/check origin/main
 git merge --no-ff origin/<가지>            # 순서대로 하나씩
 node --test tests/*.test.mjs               # Node 22: tests/ 대신 tests/*.test.mjs
 TZ=Asia/Seoul node --test tests/*.test.mjs
-python -m http.server 8765 & python tests/e2e/smoke.py
+python -m http.server 8765 & python tests/e2e/smoke.py && python tests/e2e/features.py
 ```
 
+테스트 종류와 검증 범위는 `tests/README.md`에 있어요.
+
 스모크 테스트가 대신하지 못하는 것: 실제 휴대폰·Safari·Firefox, 스크린리더, 배포 사이트(외부 글꼴·Worker 포함), 출처 링크 열람. 이것들은 PR에 "미실행"으로 적어요.
+
+## 8. 자동 테스트와 병합 차단 (DEV-002)
+
+- `.github/workflows/jipgil-tests.yml`: 모든 PR·main push에서 실행. 비밀키 없음, `permissions: contents: read`, 경로 필터 없음.
+  - `unit (UTC)`, `unit (Asia/Seoul)`: `node --test tests/*.test.mjs`
+  - `e2e (offline)`: 스모크 44화면 + 기능 회귀(외부 주소 차단, 실거래가 서버는 가짜 응답)
+  - **`jipgil-tests (all)`**: 위 셋이 모두 성공해야 성공 → **이것 하나만 필수 검사로 지정**
+- `.github/workflows/jipgil-live-api.yml`: 실제 실거래가 서버 확인, 수동 실행만, 필수 검사 아님.
+- 기존 워크플로(`geocode-review`, `kakao-smoke`, `public-data-smoke`, data-pipeline의 `source-check`)는 모두 수동 또는 다른 경로 조건이라 이름·실행 조건이 겹치지 않아요.
+
+### 병합을 막는 방법 (운영자 설정, 최선 → 차선)
+1. **최선 — Ruleset**: Settings → Rules → Rulesets → New branch ruleset, 대상 `main`.
+   "Require a pull request before merging", "Require status checks to pass" → `jipgil-tests (all)` 추가,
+   "Block force pushes", "Restrict deletions". 우회 목록(Bypass)은 비워 둠. → main 직접 push도 막혀요.
+2. **차선 — Branch protection rule**(옛 방식): Settings → Branches → Add rule `main`, 같은 항목.
+3. 설정 전까지: PR 화면의 검사 결과가 초록일 때만 병합한다는 규칙을 `AI-COLLABORATION.md`에 적고 통합개발실이 병합 전에 확인.
+
+주의: 쌓인 PR(#6 → #4 가지)도 `pull_request`라 테스트가 돌아요. 필수 검사는 main 대상 PR에만 적용돼요.
