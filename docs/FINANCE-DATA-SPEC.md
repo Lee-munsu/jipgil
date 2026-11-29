@@ -1,4 +1,4 @@
-# 집길 공통 금융 데이터 규격 v0.1.1 (HOME-003, 초안)
+# 집길 공통 금융 데이터 규격 v0.2 (HOME-003 · DEV-004, 초안)
 
 - 근거: Issue #3 HOME-003 설계 제안(7255065019), 컨트롤타워 승인(7255227984)
 - 범위: **규격 · 순수 계산 함수(`lib/finance-core.js`) · 시험용 자료(fixture)**까지. 실제 API 연동·자료 수집·화면 변경·배포는 별도 승인 뒤에 해요.
@@ -59,8 +59,29 @@
 - 규제 **항목마다** `validUntil`(한국 날짜)과 `verification_status`, `sourceId`를 둬요. 기한이 정말 없는 규제만 `validUntil: null`로 **명시**해요.
 - `regulationStatus`: `active` · `no-expiry` · `expired` · `not-yet` · `invalid`(형식 오류) · `unknown`(**키 없음**) · `unverified`. `active`·`no-expiry`이면서 `verified`일 때만 사용 가능.
 - `estimateLoanLimit`은 그 밖의 상태에서 **한도를 내지 않고 `hold`**. 기존 부채(`existingAnnualDebtServiceWon`)를 넣지 않아도 `hold`(명시적 0원과 구분). 자동 연장·자동 해제하지 않아요. 월 상환액 계산은 규제와 무관하게 계속 돼요.
-- 지금 `loanrules.json`에는 이 필드가 없어서, 그대로 연결하면 모든 한도 판정이 `hold`가 돼요(의도된 안전장치). 필드 추가는 CT 승인 후 별도 PR.
+- `loanrules.json`에 `regulations[]`를 넣었어요(DEV-004, 4-1절). DSR 한도 항목이 아직 미검증이라 지금 연결하면 모든 한도 판정이 `hold`가 돼요(의도된 안전장치).
 - 우선 대상: 지방 스트레스 DSR 유예(2026-12-31), 토지거래허가구역(2026-12-31). loanrules.json에 필드를 넣는 일은 공통 데이터 변경이라 별도 승인 후.
+
+### 4-1. `loanrules.json` → `regulations[]` (DEV-004)
+기존 칸(`zones` `dsr` `caps` `assume`)은 그대로 두고, 규제 **항목마다** 기한·출처·검증 상태를 따로 적어요. 기존 화면은 이 목록을 아직 읽지 않아요(화면 영향 0).
+
+| 필드 | 필수 | 규칙 |
+|---|---|---|
+| `id` · `title` | ✅ | 고유 id |
+| `appliesTo` | ✅ | 이 규제가 걸린 판정 영역: `zones.regulated` `zones.capital` `zones.local` `dsr` `caps` `landPermit` `landPermitResidencyDeferral` … |
+| `affects` | 권장 | 영향받는 판정: `loanLimit` `landPermit` `residencyDeferral` |
+| `temporary` | ✅ | 한시 규제 여부(boolean). **한시면 `validUntil` 날짜 필수(null 불가)** |
+| `effectiveFrom` | 권장 | 시행일(한국 날짜) |
+| `validUntil` | ✅ 키 | 종료일. `null`은 **검증된 비한시 규제만**. 키 누락·형식 오류·지남 → 해당 판정 보류 |
+| `validUntilKind` | 선택 | `"review"` = 실제 만료일이 아니라 **점검 기한**(검증 전 비한시 규제에 씀) |
+| `verification_status` · `verifiedAt` · `verifiedBy` | ✅ | `verified`면 `verifiedAt` 필수. 1차 출처 확인 전에는 `unverified` |
+| `evidence` | 권장 | `primary` · `primary-copy` · `secondary-multiple` · `secondary` |
+| `sourceId` · `alsoSources` | ✅ | `sources`에 있어야 함 |
+| `productScope` · `scopeNote` | 선택 | 적용 상품 유형(예: `["variable"]`). 범위 밖 상품은 판정 보류(일괄 적용 금지) |
+| `scope` · `regions` · `conditions` · `overlaps` · `afterExpiry` · `note` | 선택 | 대상 범위, 지역, 조건, 중첩 지정, 만료 뒤 처리, 메모 |
+
+함수: `regulationCheck`(항목 상태) · `regulationsFor(lr, 영역)` · `loanLimitRegulation(lr, 구역, 오늘, {product})`(한도 판정용, `estimateLoanLimit`의 `regulation`으로 넘김) · `regulationNotices`(만료=보류, 45일 안 종료=갱신 확인, 미검증=보류) · `validateRegulations`(형식 검사).
+**보류는 해당 판정만**이에요. 월 상환액·이자 계산(`calculateRepayment` 등)은 규제 상태와 무관하게 계속 돼요.
 
 ## 5. 함수 목록 (`lib/finance-core.js`)
 | 함수 | 하는 일 |
