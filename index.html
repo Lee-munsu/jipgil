@@ -1019,6 +1019,8 @@ function auRightRun(){const o=$('#arout');if(!o)return;const v=id=>(($('#'+id)||
       :L==='checked'?vcard('mid','모든 항목을 확인했어요 · 확인 완료가 "위험 없음"은 아니에요',(c.done.length?'확인 완료 '+c.done.length+'개('+nm(c.done).map(esc).join(', ')+')는 그 내용이 입찰가 계산에 반영됐는지 다시 보세요. ':'')+(ten&&ten.dk?'세입자에게 대항력이 있는 것으로 보여요.':''))
       :vcard('mid','체크리스트 '+N+'개 항목을 근거와 함께 "해당 없음"으로 기록했어요','이 기록이 "안전하다"는 뜻은 아니에요. 이 목록 밖의 위험(당해세·임금채권, 현장 점유 상황 등)은 따로 확인하세요.')}
   auBidRun()}
+// 경매 전용 클릭 처리(공용 click 처리기보다 먼저 등록돼요): 반영값과 그때의 세입자 조건을 기억 → 조건이 바뀌면 stale
+document.addEventListener('click',e=>{const t=e.target.closest('#ar-apply');if(!t||!R)return;const s=$('#au-extra-s');if(s)s.value='assumed';R.auApply={v:t.dataset.v,sig:R.auSig}});
 function myRate(u){const m=(store.get('jg-aurate')||{})[u.region];return m&&m.v?{v:m.v,when:'내가 확인한 값 ('+m.when+')',src:null,mine:1}:null}
 function auRate(u){const A=D.inv.auction;return myRate(u)||A.rates[u.region]||A.rates['전국']}
 function myCourt(u,C){if(!u.district)return null;const d=u.district;return C.find(c=>c.a.some(x=>d===x||d.indexOf(x+' ')===0))||null}
@@ -1276,7 +1278,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
     if(tl){tl.querySelector('b').textContent=rt?rt.v+'%':'직접 확인';tl.querySelector('small').textContent=rt?rt.when:'아래 3분 확인법을 보세요'}
     $('#aus-msg').innerHTML=m?'저장했어요. <b>'+m.v+'%</b>를 입찰가 계산기에 쓰고 있어요. <button type="button" class="tlink" id="aus-clear">지우기</button>':'지웠어요. 다시 기사 수치(없으면 전국 평균)로 계산해요.';
     if(t.id==='aus-clear')$('#aus-v').value='';auBidRun();return}
-  if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;const s=$('#au-extra-s');if(s)s.value='assumed';R.auApply={v:t.dataset.v,sig:R.auSig};auRightRun();jump('s-au-bid')}return}
+  if(t.id==='ar-apply'){const x=$('#au-extra');if(x){x.value=t.dataset.v;auBidRun();jump('s-au-bid')}return}
   if(t.id==='home'){wz=null;home();return}
   if(t.id==='restart'){startWiz('none');return}
   if(t.dataset.p){openSheet(t.dataset.p);return}
