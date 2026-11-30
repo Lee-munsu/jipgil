@@ -1,0 +1,468 @@
+{
+ "schema": "jipgil-ux-baseline/0.1",
+ "measured": {
+  "commit": "05bbdf6 (main)",
+  "date": "2026-11-30",
+  "tool": "docs/ux/reference/ux_metrics_draft.py (CI 미연결)",
+  "env": "headless Chromium, 390×844·360×844, 라이트, 움직임 기본값, 외부 요청 차단, 지역=서울(첫 구=종로구)",
+  "note": "strongHits의 \"확정\"은 \"확정일자\" 오탐이라 제외(스크립트 정규식 수정함)"
+ },
+ "flows": {
+  "buy": {
+   "w390": {
+    "questions": 9,
+    "pages": 7,
+    "maxScreens": 3.48,
+    "sumScreens": 17.63,
+    "firstTextGapPx": 224,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 27,
+    "touchLt24": 62,
+    "touchLt44": 151,
+    "touchTotal": 237,
+    "occlusionNeverClear": 4,
+    "occlusionPassing": 70,
+    "dockItems": 8,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 2,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": [
+     "가능해요"
+    ]
+   },
+   "w360": {
+    "questions": 9,
+    "pages": 7,
+    "maxScreens": 3.48,
+    "sumScreens": 18.08,
+    "firstTextGapPx": 224,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 27,
+    "touchLt24": 62,
+    "touchLt44": 151,
+    "touchTotal": 237,
+    "occlusionNeverClear": 10,
+    "occlusionPassing": 69,
+    "dockItems": 8,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 2,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": [
+     "가능해요"
+    ]
+   }
+  },
+  "jeonse": {
+   "w390": {
+    "questions": 9,
+    "pages": 6,
+    "maxScreens": 4.27,
+    "sumScreens": 14.57,
+    "firstTextGapPx": 221,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 25,
+    "touchLt24": 52,
+    "touchLt44": 131,
+    "touchTotal": 205,
+    "occlusionNeverClear": 2,
+    "occlusionPassing": 45,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 2,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": []
+   },
+   "w360": {
+    "questions": 9,
+    "pages": 6,
+    "maxScreens": 4.45,
+    "sumScreens": 15.19,
+    "firstTextGapPx": 221,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 25,
+    "touchLt24": 52,
+    "touchLt44": 131,
+    "touchTotal": 205,
+    "occlusionNeverClear": 2,
+    "occlusionPassing": 42,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 2,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": []
+   }
+  },
+  "monthly": {
+   "w390": {
+    "questions": 9,
+    "pages": 6,
+    "maxScreens": 4.2,
+    "sumScreens": 14.06,
+    "firstTextGapPx": 221,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 25,
+    "touchLt24": 51,
+    "touchLt44": 117,
+    "touchTotal": 189,
+    "occlusionNeverClear": 2,
+    "occlusionPassing": 41,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 1,
+    "pagesNumNoDate": 0,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": []
+   },
+   "w360": {
+    "questions": 9,
+    "pages": 6,
+    "maxScreens": 4.45,
+    "sumScreens": 14.69,
+    "firstTextGapPx": 221,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 25,
+    "touchLt24": 51,
+    "touchLt44": 117,
+    "touchTotal": 189,
+    "occlusionNeverClear": 2,
+    "occlusionPassing": 40,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 1,
+    "pagesNumNoDate": 0,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": []
+   }
+  },
+  "marry": {
+   "w390": {
+    "questions": 10,
+    "pages": 7,
+    "maxScreens": 3.48,
+    "sumScreens": 18.33,
+    "firstTextGapPx": 261,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 27,
+    "touchLt24": 64,
+    "touchLt44": 155,
+    "touchTotal": 241,
+    "occlusionNeverClear": 3,
+    "occlusionPassing": 77,
+    "dockItems": 8,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 2,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": [
+     "가능해요"
+    ]
+   },
+   "w360": {
+    "questions": 10,
+    "pages": 7,
+    "maxScreens": 3.48,
+    "sumScreens": 18.97,
+    "firstTextGapPx": 261,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 27,
+    "touchLt24": 64,
+    "touchLt44": 155,
+    "touchTotal": 241,
+    "occlusionNeverClear": 9,
+    "occlusionPassing": 73,
+    "dockItems": 8,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 2,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": [
+     "가능해요"
+    ]
+   }
+  },
+  "redev": {
+   "w390": {
+    "questions": 5,
+    "pages": 6,
+    "maxScreens": 3.04,
+    "sumScreens": 12.61,
+    "firstTextGapPx": 261,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 28,
+    "touchLt24": 16,
+    "touchLt44": 53,
+    "touchTotal": 131,
+    "occlusionNeverClear": 0,
+    "occlusionPassing": 37,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 0,
+    "pagesNumNoDate": 0,
+    "status": {
+     "미확인": 0,
+     "추정": 6,
+     "보류": 0
+    },
+    "strongHits": [
+     "받을 수 있어요"
+    ]
+   },
+   "w360": {
+    "questions": 5,
+    "pages": 6,
+    "maxScreens": 3.22,
+    "sumScreens": 13.01,
+    "firstTextGapPx": 320,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 28,
+    "touchLt24": 16,
+    "touchLt44": 53,
+    "touchTotal": 131,
+    "occlusionNeverClear": 0,
+    "occlusionPassing": 39,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 0,
+    "pagesNumNoDate": 0,
+    "status": {
+     "미확인": 0,
+     "추정": 6,
+     "보류": 0
+    },
+    "strongHits": [
+     "받을 수 있어요"
+    ]
+   }
+  },
+  "auction": {
+   "w390": {
+    "questions": 5,
+    "pages": 6,
+    "maxScreens": 4.26,
+    "sumScreens": 15.28,
+    "firstTextGapPx": 261,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 27,
+    "touchLt24": 22,
+    "touchLt44": 47,
+    "touchTotal": 107,
+    "occlusionNeverClear": 0,
+    "occlusionPassing": 48,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 1,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": []
+   },
+   "w360": {
+    "questions": 5,
+    "pages": 6,
+    "maxScreens": 4.48,
+    "sumScreens": 16.04,
+    "firstTextGapPx": 261,
+    "rvHidden": 1,
+    "fontMinPx": 9,
+    "fontLt12": 27,
+    "touchLt24": 22,
+    "touchLt44": 47,
+    "touchTotal": 107,
+    "occlusionNeverClear": 0,
+    "occlusionPassing": 47,
+    "dockItems": 7,
+    "dockFontPx": 10.5,
+    "resumeRestoresResult": true,
+    "calcInputKeptAfterReload": false,
+    "midWizardReload": "home",
+    "inAppWizardBack": true,
+    "browserBackFromResult": "left-site",
+    "pagesNumNoSource": 1,
+    "pagesNumNoDate": 1,
+    "status": {
+     "미확인": 0,
+     "추정": 0,
+     "보류": 0
+    },
+    "strongHits": []
+   }
+  }
+ },
+ "rules": {
+  "questions": {
+   "mode": "report",
+   "dir": "lower_or_equal",
+   "note": "질문 추가는 사유 기록"
+  },
+  "maxScreens": {
+   "mode": "report→ratchet(U6 수정 후)",
+   "dir": "lower",
+   "target": 2.0
+  },
+  "firstTextGapPx": {
+   "mode": "report→gate(U2 수정 후)",
+   "dir": "lower",
+   "target": 24
+  },
+  "rvHidden": {
+   "mode": "report→gate(U2 수정 후)",
+   "dir": "equal",
+   "target": 0
+  },
+  "fontLt12": {
+   "mode": "report→ratchet(U9 수정 후)",
+   "dir": "lower",
+   "target": 0,
+   "except": "법적 고지·출처 줄 11px"
+  },
+  "touchLt24": {
+   "mode": "report→ratchet",
+   "dir": "lower",
+   "target": 0,
+   "except": "문장 속 링크"
+  },
+  "occlusionNeverClear": {
+   "mode": "report→gate(U1 수정 후)",
+   "dir": "equal",
+   "target": 0
+  },
+  "dockItems": {
+   "mode": "report→gate(메뉴 B안 반영 후)",
+   "dir": "lower_or_equal",
+   "target": 5
+  },
+  "calcInputKeptAfterReload": {
+   "mode": "report→gate(PR #4 병합 후)",
+   "dir": "equal",
+   "target": true
+  },
+  "midWizardReload": {
+   "mode": "report",
+   "target": "wizard 또는 home+resume"
+  },
+  "browserBackFromResult": {
+   "mode": "report",
+   "target": "in-app (설계 결정 필요)"
+  },
+  "pagesNumNoSource": {
+   "mode": "report→ratchet",
+   "dir": "lower",
+   "target": 0,
+   "note": "계산 결과 페이지는 가정 표시로 대체 가능"
+  },
+  "status": {
+   "mode": "report",
+   "note": "PR #4·#5·#6 병합 후 증가 예상, 값이 줄면 확인"
+  },
+  "strongHits": {
+   "mode": "report→ratchet",
+   "target": "[]",
+   "note": "금지 표현 목록 확정 후"
+  }
+ }
+}
