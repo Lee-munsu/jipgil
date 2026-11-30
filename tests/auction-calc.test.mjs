@@ -48,8 +48,12 @@ test('입력 검증: 정상 값은 오류 없음', () => {
 test('입력 검증: 필수값 누락', () => {
   assert.ok(chk({ appr: '' }).err.includes('감정가를 넣어 주세요'));
   assert.ok(chk({ mk: '' }).err.includes('지금 시세를 넣어 주세요'));
-  assert.ok(chk({ appr: '0' }).err.includes('감정가를 넣어 주세요'));
+  // CT-022: 빈칸과 0을 다르게 안내해요(빈칸 = 아직 안 넣음, 0 = 잘못된 값)
+  assert.ok(chk({ appr: '0' }).err.includes('감정가는 0보다 커야 해요'));
+  assert.ok(!chk({ appr: '0' }).err.includes('감정가를 넣어 주세요'));
   assert.equal(chk({ appr: '0' }).bad.appr, 1);
+  assert.equal(chk({ appr: '' }).bad.appr, undefined);
+  assert.ok(chk({ mk: '0' }).err.includes('지금 시세는 0보다 커야 해요'));
 });
 
 test('입력 검증: 음수·비유한 값은 계산을 막아요', () => {
@@ -162,8 +166,10 @@ test('입력 검증: 예전 계산값(stale)인 떠안을 돈은 미확정으로
 
 test('입력 검증: 아주 큰 유한값은 넘침 전에 막아요', () => {
   for (const k of ['appr', 'mk', 'mv', 'fix', 'extra', 'bid']) {
-    assert.ok(chk({ [k]: '1e300' }).err.some(t => t.includes('너무 커요')), k);
-    assert.equal(chk({ [k]: '1e300' }).bad[k], 1, k);
+    const huge = '9'.repeat(301);                                   // CT-022: 지수 표기는 막으므로 큰 수는 자릿수로 시험
+    assert.ok(chk({ [k]: huge }).err.some(t => t.includes('너무 커요')), k);
+    assert.equal(chk({ [k]: huge }).bad[k], 1, k);
+    assert.ok(chk({ [k]: '1e300' }).err.some(t => t.includes('숫자가 아닌')), k);
   }
   assert.deepEqual(chk({ appr: String(AUC.MAXW), mk: String(AUC.MAXW) }).err, []);   // 경계: 1,000억원은 허용
   assert.ok(chk({ appr: String(AUC.MAXW + 1) }).err.length);
@@ -184,10 +190,13 @@ test('비용이 늘면 최대 입찰가는 줄고, 같은 입찰가에서 필요
 });
 
 test('대출 상태: 보유 주택이면 불가, 연소득 없으면 미확정, 있으면 추정', () => {
-  assert.equal(AUC.loanState(6000, true), 'blocked');
-  assert.equal(AUC.loanState(0, false), 'unknown');
-  assert.equal(AUC.loanState(null, false), 'unknown');
-  assert.equal(AUC.loanState(6000, false), 'est');
+  // CT-022: 금융기관 담보 인정가액을 모르면 대출 가능액을 계산하지 않아요(needval). 연소득 0을 넣으면 zero(빈칸 unknown과 구분)
+  assert.equal(AUC.loanState(6000, true, 50000), 'blocked');
+  assert.equal(AUC.loanState(null, false, 50000), 'unknown');
+  assert.equal(AUC.loanState(0, false, 50000), 'zero');
+  assert.equal(AUC.loanState(6000, false, null), 'needval');
+  assert.equal(AUC.loanState(6000, false, 0), 'needval');
+  assert.equal(AUC.loanState(6000, false, 50000), 'est');
 });
 
 test('자금 판단: 권리·비용이 정해졌을 때만, 대출 없이 기준으로', () => {
@@ -232,7 +241,8 @@ test('한국 날짜: 기기 시간대와 무관', () => {
 });
 
 const NONE = { state: 'none', err: null, hold: [] };
-const T = { who: 'one', base: '2025-05-01', mv: '2025-04-01', occ: 'same', fix: '2025-04-01', dep: '20000', ask: 'y', cap: 5500, pay: 1900, smallFrom: '2023-02-21', bid: '30000', sen: '0', today: '2026-11-29' };
+// AUC-DEV-003: 소액 판단에 필요한 답(최초 담보물권일 = 말소기준과 같은 날, 경매개시결정 등기일, 이전 임차권등기 없음)을 기본값으로 넣어요
+const T = { who: 'one', base: '2025-05-01', mv: '2025-04-01', occ: 'same', fix: '2025-04-01', dep: '20000', ask: 'y', cap: 5500, pay: 1900, smallFrom: '2023-02-21', bid: '30000', sen: '0', today: '2026-11-29', secS: 'same', reg: '2025-06-01', prev: 'none' };
 const ten = o => AUC.tenant({ ...T, ...o });
 
 test('세입자 상태: 미확인·근거 없는 없음·여러 명은 판단 보류', () => {
@@ -325,8 +335,8 @@ test('세입자: 낙찰가가 보증금보다 작으면 일부 인수', () => {
 test('세입자: 소액임차인 경계 (보증금 = 기준액은 포함, +1은 제외)', () => {
   assert.equal(ten({ dep: '5500' }).small, true);
   assert.equal(ten({ dep: '5501' }).small, false);
-  // AUC-DEV-002: 1/2 한도는 배당 재원(낙찰가×0.99)이 아니라 주택가액(낙찰가로 추정)의 절반 (시행령 제10조②, AUC-004)
-  assert.equal(Math.round(ten({ dep: '5000', bid: '2000' }).sp), 1000);
+  // AUC-005: 주택가액 = 실제 배당할 금액(2001다8974). 배당 재원 추정(낙찰가×0.99)의 절반 = 990 — 추정값이지 법리 확정이 아니에요
+  assert.equal(Math.round(ten({ dep: '5000', bid: '2000' }).sp), 990);
   assert.ok(ten({ dep: '5000', bid: '2000' }).notes.includes('half'));
 });
 
@@ -493,17 +503,20 @@ test('체크리스트 항목 12개, id 중복 없음', () => {
 });
 
 // ===== AUC-DEV-002: 법리 보완(AUC-004 공식 근거) · 입력 안전성 =====
-test('숫자 읽기: 16·8·2진수, Infinity, +부호, 쉼표, 공백 섞인 값은 오류 (10진수·지수만 허용)', () => {
-  for (const s of ['0x10', '0X1F', '0b101', '0o17', 'Infinity', '-Infinity', '+5', '1,000', '1 000', '5.', '..5', '1e', '#bad', '١٢']) assert.equal(AUC.num(s).st, 'bad', s);
+test('숫자 읽기: 16·8·2진수, 지수 표기, Infinity, +부호, 쉼표, 공백 섞인 값은 오류 (10진수만, CT-022)', () => {
+  for (const s of ['0x10', '0X1F', '0b101', '0o17', '1e3', '1E3', '2e-1', 'Infinity', '-Infinity', 'NaN', '+5', '1,000', '1 000', '5.', '..5', '1e', '#bad', '١٢', '--5', '5-']) assert.equal(AUC.num(s).st, 'bad', s);
   assert.deepEqual(AUC.num('0.5'), { v: 0.5, st: 'ok' });
   assert.deepEqual(AUC.num('.5'), { v: 0.5, st: 'ok' });
-  assert.deepEqual(AUC.num('1e3'), { v: 1000, st: 'ok' });
+  assert.deepEqual(AUC.num('-3'), { v: -3, st: 'ok' });       // 음수는 형식상 숫자 → 칸별 범위 검사에서 막아요
+  assert.deepEqual(AUC.num('0'), { v: 0, st: 'ok' });         // 0은 '입력함' (빈칸과 다름)
+  assert.deepEqual(AUC.num(''), { v: null, st: 'empty' });
+  assert.deepEqual(AUC.num('   '), { v: null, st: 'empty' });
   assert.deepEqual(AUC.num(' 20000 '), { v: 20000, st: 'ok' });
-  assert.equal(chk({ appr: '0x10' }).bad.appr, 1);                                   // 계산기: 16진수 감정가 → 오류
-  assert.ok(chk({ appr: '0x10' }).err.some(t => t.includes('숫자가 아닌')));
-  assert.deepEqual(ten({ dep: '0x4E20' }).err, ['dep']);                               // 0x4E20 = 20000이지만 받지 않아요
+  assert.equal(chk({ appr: '0x10' }).bad.appr, 1);
+  assert.ok(chk({ appr: '1e5' }).err.some(t => t.includes('지수 표기')));
+  assert.deepEqual(ten({ dep: '0x4E20' }).err, ['dep']);
+  assert.deepEqual(ten({ dep: '2e4' }).err, ['dep']);
 });
-
 const HIST = [
   { from: '2023-02-21', to: null, status: 'verified', tiers: { 서울: { cap: 16500, pay: 5500 } } },
   { from: '2014-01-01', to: '2016-03-30', status: 'provisional', tiers: { 서울: { cap: 9500, pay: 3200 } } },
@@ -547,26 +560,24 @@ test('같은 날 권리 순위: 전입 다음 날 0시 = 근저당 접수일 →
 });
 
 // 후순위(말소기준 뒤 전입) 소액임차인 기본값
-const L = { base: '2024-01-10', mv: '2024-03-01', occ: 'same', fixS: 'date', fix: '2024-03-01', dep: '5000', ask: 'y', cap: 16500, pay: 5500, smallFrom: '2023-02-21', bid: '30000', sen: '20000' };
-test('경매개시결정 등기 전 대항요건: 후순위 소액임차인은 등기일 필요, 같은 날은 보류, 늦으면 최우선변제 없음', () => {
-  const u = ten({ ...L });                                   // 등기일 모름
+const L = { base: '2024-01-10', mv: '2024-03-01', occ: 'same', fixS: 'date', fix: '2024-03-01', dep: '5000', ask: 'y', cap: 16500, pay: 5500, smallFrom: '2023-02-21', bid: '30000', sen: '20000', secS: 'same', reg: '2025-06-01', prev: 'none' };
+test('경매개시결정 등기 전 대항요건: 선순위여도 자동 충족 안 함(AUC-005), 같은 날 보류, 늦으면 최우선변제 없음', () => {
+  const u = ten({ ...L, reg: '' });                          // 등기일 모름
   assert.equal(u.small, true); assert.equal(u.regOk, null); assert.equal(u.sp, null);
   assert.ok(u.hold.includes('reg')); assert.ok(u.notes.includes('reg-unk'));
   assert.equal(u.dk, false); assert.equal(u.take, 0);        // 대항력이 없으면 인수 0은 그대로
-  const ok = ten({ ...L, reg: '2025-06-01' });
-  assert.equal(ok.regOk, true); assert.equal(ok.sp, 5000);   // min(5500, 5000, 15000, 29700)
-  assert.ok(ok.notes.includes('keep'));                      // 배당요구 종기까지 유지 안내
+  const ok = ten({ ...L });
+  assert.equal(ok.regOk, true); assert.equal(ok.sp, 5000);   // min(5500, 5000, 재원 29700의 절반 14850)
+  assert.ok(ok.notes.includes('keep'));
   const same = ten({ ...L, reg: '2024-03-01' });
   assert.equal(same.regOk, null); assert.ok(same.hold.includes('reg-same')); assert.equal(same.sp, null);
   const lt = ten({ ...L, mv: '2025-07-01', fix: '2025-07-01', reg: '2025-06-01' });
   assert.equal(lt.regOk, false); assert.equal(lt.sp, 0); assert.ok(lt.notes.includes('reg-late'));
-  // 선순위(말소기준 전 대항요건)는 등기 전이 당연 → 등기일 없어도 됨
-  const first = ten({ base: '2025-05-01', mv: '2025-04-01', dep: '5000', cap: 16500, pay: 5500 });
-  assert.equal(first.regOk, true); assert.ok(!first.hold.includes('reg'));
+  const first = ten({ base: '2025-05-01', mv: '2025-04-01', dep: '5000', reg: '' });   // 선순위라도 등기일이 없으면 보류
+  assert.equal(first.regOk, null); assert.ok(first.hold.includes('reg')); assert.equal(first.sp, null);
   assert.deepEqual(ten({ ...L, reg: '2025-13-01' }).err, ['reg']);
   assert.deepEqual(ten({ ...L, reg: '2099-01-01' }).err, ['future-reg']);
 });
-
 test('배당요구 예외: 경매개시결정 전 임차권등기는 배당요구 없이 배당(auto) · 안 함은 0 · 모름은 보류', () => {
   const a = ten({ ask: 'auto' });
   assert.ok(a.notes.includes('ask-auto'));
@@ -579,14 +590,14 @@ test('배당요구 예외: 경매개시결정 전 임차권등기는 배당요�
   assert.equal(ten({ ask: 'y', occ: 'no' }).dk, false);      // 임차권등기 없이 점유 안 함 → 대항력 없음(기존 유지)
 });
 
-test('주택가액 1/2 한도: 배당 재원과 분리, 재원보다 크게 주지 않음, 여러 명은 자동 합산 안 함', () => {
-  const r = ten({ ...L, reg: '2025-06-01', bid: '8000' });   // half 4000 < min(5500,5000)
-  assert.equal(r.sp, 4000); assert.ok(r.notes.includes('half'));
-  const big = ten({ ...L, reg: '2025-06-01', bid: '30000' });
+test('주택가액 1/2 한도: 실제 배당할 금액(재원 추정)의 절반, 추정 표시, 여러 명은 자동 계산 안 함 (2001다8974)', () => {
+  const r = ten({ ...L, bid: '8000' });                      // 재원 7920 → 절반 3960 < min(5500,5000)
+  assert.equal(r.sp, 3960); assert.ok(r.notes.includes('half'));
+  const big = ten({ ...L, bid: '30000' });
   assert.ok(!big.notes.includes('half'));
   assert.equal(AUC.tenant({ who: 'many', dep: '5000' }).take, null);
+  assert.ok(AUC.tenant({ who: 'many', dep: '5000' }).hold.includes('many'));
 });
-
 test('경매 취득세: 과세표준 = 낙찰가 + 인수금액, 세율 구간도 과세표준으로 (시세 기준 아님)', () => {
   const rate = p => (p <= 60000 ? 1 : p <= 90000 ? (p / 10000 * 2 / 3 - 3) : 3) * 1.1 / 100;   // 1주택 표준 + 지방교육세 근사
   const t = AUC.acqTax(55000, 8000, rate);
@@ -600,4 +611,80 @@ test('경매 취득세: 과세표준 = 낙찰가 + 인수금액, 세율 구간�
   assert.ok(AUC.maxBidT(1000, 10, 2000, 0, 0, rate).maxB < 0);   // 비용이 시세보다 크면 음수(계산 불가)
   // 시세 8억·입찰 5.9억: 예전(시세 기준)이면 6억 초과 구간, 과세표준(5.9억) 기준이면 1% 구간
   assert.ok(rate(80000) > 0.011 && Math.abs(AUC.acqTax(59000, 0, rate).rate - 0.011) < 1e-12);
+});
+
+// ===== AUC-DEV-003 (CT-022 · AUC-005) =====
+test('최초 담보물권 취득일: 말소기준권리와 별도 판정, 모르면 소액 기준 자동 확정 안 함', () => {
+  const unk = ten({ ...L, secS: 'unk' });
+  assert.equal(unk.small, null); assert.equal(unk.sp, null);
+  assert.ok(unk.hold.includes('sec')); assert.ok(unk.notes.includes('sec-unk'));
+  assert.equal(ten({ ...L, secS: undefined }).small, null);                  // 값이 없으면 모름(말소기준으로 대신하지 않음)
+  // 말소기준(가압류 등)은 2024년이지만 최초 담보물권은 2015년 → 2015년 기준(참고값), 계산은 보수
+  const old = ten({ ...L, secS: 'date', sec: '2015-03-01', hist: [{ from: '2014-01-01', to: '2016-03-30', tiers: { 서울: { cap: 9500, pay: 3200 } } }], tier: '서울' });
+  assert.equal(old.secDay, '2015-03-01'); assert.equal(old.smallKnown, false); assert.equal(old.sp, null);
+  assert.equal(old.smallRef.pay, 3200); assert.ok(old.hold.includes('small-basis'));
+  // 반대: 말소기준은 2015년(가압류)인데 최초 담보물권은 2024년 → 현행 기준
+  const nw = ten({ ...L, base: '2015-03-01', mv: '2016-01-01', fix: '2016-01-01', secS: 'date', sec: '2024-01-10' });
+  assert.equal(nw.smallKnown, true); assert.equal(nw.small, true);
+  // 경계: 2023-02-21 당일은 현행, 전날은 예전 기준
+  assert.equal(ten({ ...L, secS: 'date', sec: '2023-02-21' }).smallKnown, true);
+  assert.equal(ten({ ...L, secS: 'date', sec: '2023-02-20' }).smallKnown, false);
+  // 담보물권 없음 · 복잡한 경우 → 보류
+  for (const k of ['none', 'complex']) { const r = ten({ ...L, secS: k }); assert.equal(r.sp, null); assert.ok(r.hold.includes('sec-' + k), k); }
+  // 날짜 칸: 빈칸 = 모름(보류), 형식 오류·미래 = 오류
+  assert.ok(ten({ ...L, secS: 'date', sec: '' }).hold.includes('sec'));
+  assert.deepEqual(ten({ ...L, secS: 'date', sec: '2024-02-30' }).err, ['sec']);
+  assert.deepEqual(ten({ ...L, secS: 'date', sec: '2099-01-01' }).err, ['future-sec']);
+  // 숨긴 칸: '같은 날'을 고르면 날짜 칸에 남은 값은 무시
+  assert.equal(ten({ ...L, secS: 'same', sec: '2015-03-01' }).secDay, L.base);
+  assert.equal(ten({ ...L, secS: 'unk', sec: '2015-03-01' }).secDay, null);
+});
+
+test('임차권등기 뒤 임차(법 제3조의3⑥): 있으면 최우선변제 없음, 모르면 미확정', () => {
+  const y = ten({ ...L, prev: 'yes' });
+  assert.equal(y.prevOk, false); assert.equal(y.sp, 0); assert.ok(y.notes.includes('prev-yes'));
+  const u = ten({ ...L, prev: 'unk' });
+  assert.equal(u.sp, null); assert.ok(u.hold.includes('prev'));
+  assert.equal(ten({ ...L, prev: 'none' }).sp, 5000);
+});
+
+test('같은 날 권리: 등기일 = 점유·전입일 보류, 확정일자 = 말소기준 보류, 전입 = 말소기준이면 대항력 없음', () => {
+  assert.ok(ten({ ...L, reg: '2024-03-01' }).hold.includes('reg-same'));
+  assert.ok(ten({ base: '2025-05-01', mv: '2025-04-01', fix: '2025-05-01', ask: 'y', sen: '10000' }).hold.includes('rank-same'));
+  assert.equal(ten({ base: '2025-05-01', mv: '2025-05-01' }).dk, false);
+});
+
+test('세입자 칸: 빈칸(보류) · 0(입력) · 오류 구분', () => {
+  assert.ok(ten({ ...L, sen: '' }).hold.includes('sen'));                    // 빈칸 = 모름
+  assert.equal(ten({ ...L, sen: '0' }).got != null, true);                    // 0 = 먼저 받을 돈 없음(입력)
+  assert.deepEqual(ten({ ...L, sen: 'abc' }).err, ['sen']);                   // 오류
+  assert.ok(ten({ ...L, dep: '' }).hold.includes('need-dep'));                // 보증금 빈칸 = 입력 대기
+  assert.deepEqual(ten({ ...L, dep: '0' }).err, ['dep']);                     // 보증금 0 = 오류
+  assert.deepEqual(ten({ ...L, bid: '0' }).err, ['bid']);
+  assert.ok(ten({ ...L, bid: '' }).hold.includes('bid'));
+});
+
+test('비용 구조: 인수금액은 현금 비용 1번 + 과세표준 1번, 명도·수리비는 과세표준에서 제외', () => {
+  const rate = p => (p <= 60000 ? 0.011 : 0.022);
+  const c = AUC.costBreak({ bid: 50000, extra: 8000, mv: 300, fix: 500, rateFn: rate, costsKnown: true });
+  assert.equal(c.taxBase, 58000);
+  assert.equal(c.tax, 58000 * 0.011);
+  assert.equal(c.total, 50000 + 58000 * 0.011 + 300 + 500 + 8000);
+  assert.equal(c.parts.filter(p => p[0] === 'extra').length, 1);              // 인수금액은 비용 목록에 한 번만
+  assert.equal(c.conditional, false);
+  assert.equal(AUC.costBreak({ bid: 50000, rateFn: rate }).conditional, true); // 비용 미확정이면 조건부
+  // 최대 입찰가에서 총비용 = 시세×(1−마진)
+  const r = AUC.maxBidT(100000, 10, 300, 500, 8000, rate);
+  assert.ok(Math.abs(AUC.costBreak({ bid: r.maxB, extra: 8000, mv: 300, fix: 500, rateFn: rate }).total - 90000) < 0.01);
+});
+
+test('경계값: 1,000억원·연소득 상한·입찰보증금 비율', () => {
+  assert.deepEqual(chk({ appr: String(AUC.MAXW), mk: String(AUC.MAXW) }).err, []);      // 단위 만원: 1,000억원 = 10,000,000
+  assert.ok(chk({ appr: String(AUC.MAXW + 1) }).err.some(t => t.includes('너무 커요')));
+  assert.ok(chk({ appr: String(AUC.MAXW) + '.5' }).err.some(t => t.includes('너무 커요')));
+  assert.deepEqual(chk({ bankv: '' }).bad.bankv, undefined);                  // 인정가액 빈칸 = 모름
+  assert.equal(chk({ bankv: '0' }).bad.bankv, 1);                            // 0 = 오류
+  assert.equal(chk({ bankv: '0x10' }).bad.bankv, 1);
+  assert.deepEqual(chk({ depr: '1' }).err, []);
+  assert.deepEqual(chk({ depr: '99' }).err, []);
 });
