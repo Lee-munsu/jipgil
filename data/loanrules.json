@@ -182,7 +182,18 @@
    "productScope": [
     "variable"
    ],
-   "scopeNote": "스트레스 금리 × 기본 적용비율 × 상품 유형별 비율. 집길 계산은 변동형(유형 비율 100%) 기준 값이에요. 혼합·주기·고정형은 더 낮게 적용돼 이 값으로 일괄 계산하지 않아요"
+   "scopeNote": "스트레스 금리 × 기본 적용비율 × 상품 유형별 비율. 집길 계산은 변동형(유형 비율 100%) 기준 값이에요. 혼합·주기·고정형은 더 낮게 적용돼 이 값으로 일괄 계산하지 않아요",
+   "rule": {
+    "verification_status": "verified",
+    "basis": "official-press",
+    "sourceId": "fsc-1015-2025",
+    "note": "금융위 10·15 대책 보도자료 기준 수치(LTV 40%). 은행업감독규정 등 시행 원문은 미대조.",
+    "verifiedBy": "통합개발실 DEV-004 (출처 대조)",
+    "verifiedAt": "2026-11-29",
+    "productScope": [
+     "variable"
+    ]
+   }
   },
   {
    "id": "capital-stress-1015",
@@ -203,7 +214,18 @@
    "productScope": [
     "variable"
    ],
-   "scopeNote": "스트레스 금리 × 기본 적용비율 × 상품 유형별 비율. 집길 계산은 변동형(유형 비율 100%) 기준 값이에요. 혼합·주기·고정형은 더 낮게 적용돼 이 값으로 일괄 계산하지 않아요"
+   "scopeNote": "스트레스 금리 × 기본 적용비율 × 상품 유형별 비율. 집길 계산은 변동형(유형 비율 100%) 기준 값이에요. 혼합·주기·고정형은 더 낮게 적용돼 이 값으로 일괄 계산하지 않아요",
+   "rule": {
+    "verification_status": "verified",
+    "basis": "official-press",
+    "sourceId": "fsc-1015-2025",
+    "note": "금융위 10·15 대책 보도자료 기준. 시행 원문 미대조.",
+    "verifiedBy": "통합개발실 DEV-004 (출처 대조)",
+    "verifiedAt": "2026-11-29",
+    "productScope": [
+     "variable"
+    ]
+   }
   },
   {
    "id": "mortgage-cap-1015",
@@ -222,7 +244,15 @@
    "verification_status": "verified",
    "verifiedAt": "2026-11-29",
    "evidence": "primary",
-   "sourceId": "fsc-1015-2025"
+   "sourceId": "fsc-1015-2025",
+   "rule": {
+    "verification_status": "verified",
+    "basis": "official-press",
+    "sourceId": "fsc-1015-2025",
+    "note": "금융위 10·15 대책 보도자료 기준 상한(시가 구간별). 시행 원문 미대조.",
+    "verifiedBy": "통합개발실 DEV-004 (출처 대조)",
+    "verifiedAt": "2026-11-29"
+   }
   },
   {
    "id": "local-stress-stage2",
@@ -252,7 +282,18 @@
    "productScope": [
     "variable"
    ],
-   "scopeNote": "지방 비규제 주담대: 스트레스 금리 1.5%p × 기본 적용비율 50% × 변동형 100% = 0.75%p. 스트레스 금리 × 기본 적용비율 × 상품 유형별 비율. 집길 계산은 변동형(유형 비율 100%) 기준 값이에요. 혼합·주기·고정형은 더 낮게 적용돼 이 값으로 일괄 계산하지 않아요"
+   "scopeNote": "지방 비규제 주담대: 스트레스 금리 1.5%p × 기본 적용비율 50% × 변동형 100% = 0.75%p. 스트레스 금리 × 기본 적용비율 × 상품 유형별 비율. 집길 계산은 변동형(유형 비율 100%) 기준 값이에요. 혼합·주기·고정형은 더 낮게 적용돼 이 값으로 일괄 계산하지 않아요",
+   "rule": {
+    "verification_status": "partial",
+    "basis": "official-draft",
+    "sourceId": "fsc-better-5349",
+    "note": "기간(2026-07-01~12-31)은 FSC 시행 포털로 확인. 적용 조건은 6/18 예고 기준(지방 비규제 주담대 50%, 상품별 차등, 신용잔액 1억 초과)만 확인 — 하반기 고시 수치 미확인, 0.75%p 일괄 적용 금지(HOME-004 1항).",
+    "verifiedBy": "HOME-004 (Issue #3 7257320886)",
+    "verifiedAt": "2026-11-29",
+    "productScope": [
+     "variable"
+    ]
+   }
   },
   {
    "id": "dsr-limit",
@@ -269,7 +310,13 @@
    "evidence": "secondary",
    "sourceId": "xn-dsr",
    "note": "실제 만료일이 아니라 점검 기한이에요. 감독규정 등 1차 출처로 확인하면 validUntil null(기한 없음) + verified로 바꿔요",
-   "validUntilKind": "review"
+   "validUntilKind": "review",
+   "rule": {
+    "verification_status": "unverified",
+    "basis": "secondary",
+    "sourceId": "xn-dsr",
+    "note": "DSR 40% 공식 1차 출처 미확보(CT-019 HOME 조사 중)."
+   }
   },
   {
    "id": "land-permit-1015",
@@ -313,7 +360,15 @@
    "scope": "아파트 및 지정 지번의 연립·다세대",
    "verifiedAt": "2026-11-29",
    "verifiedBy": "HOME-004 (Issue #3 7257320886)",
-   "overlaps": "서울시 자체 지정(강남3구·용산 아파트, 재건축·재개발 구역 등)은 기간이 따로라 별도 항목으로 관리해야 해요"
+   "overlaps": "서울시 자체 지정(강남3구·용산 아파트, 재건축·재개발 구역 등)은 기간이 따로라 별도 항목으로 관리해야 해요",
+   "rule": {
+    "verification_status": "partial",
+    "basis": "official-notice",
+    "sourceId": "eum-landpermit-gm",
+    "note": "공고 2025-1219 사본(대상: 아파트 및 지정 지번 연립·다세대)과 토지이음 필지 1건 확인. 전체 최신 개별 고시·연장 미확인(HOME-004 3항).",
+    "verifiedBy": "HOME-004 (Issue #3 7257320886)",
+    "verifiedAt": "2026-11-29"
+   }
   },
   {
    "id": "land-permit-0705",
@@ -339,7 +394,13 @@
    "sourceId": "bizwatch-0917-landpermit",
    "alsoSources": [
     "wiki-reg-0701"
-   ]
+   ],
+   "rule": {
+    "verification_status": "unverified",
+    "basis": "secondary",
+    "sourceId": "bizwatch-0917-landpermit",
+    "note": "보도 기사 기준. 공식 고시 미대조."
+   }
   },
   {
    "id": "land-permit-residency-deferral",
@@ -363,8 +424,16 @@
     "molit-0917-deferral",
     "seoul-468136"
    ],
-   "verifiedBy": "HOME-004 (Issue #3 7257320886)"
+   "verifiedBy": "HOME-004 (Issue #3 7257320886)",
+   "rule": {
+    "verification_status": "partial",
+    "basis": "regulation-text",
+    "sourceId": "law-36740",
+    "note": "대통령령 36740호 제14조의2 신청기한 확인. 정비사업 등 별도 분기·무주택 계속 유지 세부 조건 확인 필요(HOME-004 2항).",
+    "verifiedBy": "HOME-004 (Issue #3 7257320886)",
+    "verifiedAt": "2026-11-29"
+   }
   }
  ],
- "regulationsNote": "규제 항목별 기한. validUntil이 지나거나 검증 전이면 해당 판정만 보류해요(월 상환액·이자 계산은 그대로). 자동 연장·자동 해제하지 않아요. 형식: docs/FINANCE-DATA-SPEC.md 4절"
+ "regulationsNote": "규제 항목별 기한. validUntil이 지나거나 검증 전이면 해당 판정만 보류해요(월 상환액·이자 계산은 그대로). 자동 연장·자동 해제하지 않아요. 형식: docs/FINANCE-DATA-SPEC.md 4절 [CT-021] 검증을 둘로 나눠요: 최상위 verification_status = 기간(시행일·종료일) 검증, rule.verification_status = 실질 적용 규칙(수치·대상·조건) 검증(verified/partial/unverified). 둘 다 verified이고 상품이 rule.productScope 안일 때만 판정에 써요."
 }

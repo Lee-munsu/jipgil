@@ -13,7 +13,10 @@ const byId = (lr, id) => lr.regulations.find((g) => g.id === id);
 const T = '2026-11-29';
 const T2 = '2026-11-30';
 // 미검증 항목을 '검증됨'으로 바꾼 시험용 자료(판정 경로 확인용)
-const VER = (() => { const x = clone(LR); x.regulations.forEach((g) => { if (g.verification_status !== 'verified') { g.verification_status = 'verified'; g.verifiedAt = T; } }); return x; })();
+// [CT-021] 기간 검증과 실질 규칙 검증을 모두 '검증됨'으로 바꿔요.
+const VER = (() => { const x = clone(LR); x.regulations.forEach((g) => { if (g.verification_status !== 'verified') { g.verification_status = 'verified'; g.verifiedAt = T; }
+  g.rule = { ...g.rule, verification_status: 'verified', basis: 'regulation-text', verifiedAt: T }; }); return x; })();
+const RULE_OK = { verification_status: 'verified', basis: 'regulation-text', sourceId: 'fsc-1015-2025', verifiedAt: T };
 
 test('실제 loanrules.json 규제 목록은 형식 검사 통과, 기존 칸은 그대로', () => {
   assert.deepEqual(F.validateRegulations(LR), { ok: true, errors: [] });
@@ -51,7 +54,7 @@ test('항목 검사: KST 날짜 경계, 시작 전, 미검증', () => {
 });
 
 test('항목 검사: 키 누락·형식 오류·한시 규제의 null은 보류', () => {
-  const base = { id: 'x', title: 'x', temporary: true, validUntil: '2026-12-31', verification_status: 'verified', verifiedAt: T, sourceId: 'fsc-1015-2025', appliesTo: ['zones.local'] };
+  const base = { id: 'x', title: 'x', temporary: true, validUntil: '2026-12-31', verification_status: 'verified', verifiedAt: T, sourceId: 'fsc-1015-2025', appliesTo: ['zones.local'], rule: RULE_OK };
   const noKey = { ...base }; delete noKey.validUntil;
   assert.equal(F.regulationCheck(noKey, T).status, 'unknown');
   assert.equal(F.regulationCheck({ ...base, validUntil: '2026/12/31' }, T).status, 'invalid');
@@ -80,11 +83,13 @@ test('형식 검사: 규칙 위반을 모두 찾아요', () => {
 });
 
 test('대출 한도 판정: 걸린 규제가 모두 사용 가능할 때만 계산, 아니면 해당 판정만 보류', () => {
-  // 실제 자료: DSR 한도가 미검증(점검 기한) → 모든 구역 보류. 지방 유예 항목은 HOME-004로 검증됨
-  for (const z of ['regulated', 'capital', 'local']) {
+  // 실제 자료: DSR 한도가 미검증(점검 기한) → 모든 구역 보류. 지방은 기간은 확인됐지만 적용 규칙이 일부만 확인(HOME-004 1항) → 함께 보류
+  for (const z of ['regulated', 'capital']) {
     assert.equal(F.loanLimitRegulation(LR, z, T).usable, false, z);
     assert.deepEqual(F.loanLimitRegulation(LR, z, T).blocking, ['dsr-limit'], z);
   }
+  assert.deepEqual(F.loanLimitRegulation(LR, 'local', T).blocking, ['local-stress-stage2', 'dsr-limit']);
+  assert.deepEqual(F.loanLimitRegulation(LR, 'local', T).blockingDetail.map((d) => d.part + ':' + d.status), ['rule:rule-partial', 'period:unverified']);
   // 검증됐다고 가정하면 계산되고, 지방은 유예 기한 다음 날부터 보류
   for (const z of ['regulated', 'capital', 'local']) assert.equal(F.loanLimitRegulation(VER, z, T).usable, true, z);
   assert.equal(F.loanLimitRegulation(VER, 'local', '2027-01-01').usable, false);
@@ -154,4 +159,62 @@ test('스트레스 금리는 변동형 기준 — 다른 상품 유형은 일괄
   assert.ok(F.loanLimitRegulation(VER, 'local', T2, { product: 'mixed' }).blocking.includes('local-stress-stage2'));
   assert.equal(LR.zones.local.stress, 0.75);
   assert.match(byId(LR, 'local-stress-stage2').scopeNote, /1\.5%p × 기본 적용비율 50% × 변동형 100% = 0\.75%p/);
+});
+
+// ---------- CT-021: 기간 검증과 실질 적용 규칙 검증 분리 ----------
+test('CT-021: 기간 검증과 규칙 검증은 따로 판정해요', () => {
+  const g = byId(LR, 'local-stress-stage2');
+  const c = F.regulationCheck(g, T, { product: 'variable' });
+  assert.equal(c.period.usable, true);                // 기간(2026-07-01~12-31)은 HOME-004로 확인
+  assert.equal(c.rule.status, 'partial');             // 적용 조건은 예고안 기준만 → 0.75%p 일괄 적용 금지
+  assert.equal(c.usable, false);
+  assert.equal(c.status, 'rule-partial');
+  // 기간이 먼저: 만료되면 규칙 상태와 상관없이 expired
+  assert.equal(F.regulationCheck(byId(VER, 'local-stress-stage2'), '2027-01-01').status, 'expired');
+  // 규칙만 확인되고 기간 미확인 → 기간 쪽 보류
+  const p = { ...byId(VER, 'land-permit-0705'), verification_status: 'unverified' };
+  assert.equal(F.regulationCheck(p, T).status, 'unverified');
+  assert.equal(F.regulationCheck(p, T).rule.usable, true);
+  // 규칙 칸이 없으면 missing → 보류
+  const m = { ...byId(VER, 'regulated-area-ltv-1015') }; delete m.rule;
+  assert.equal(F.regulationCheck(m, T).status, 'rule-missing');
+  assert.equal(F.regulationRuleCheck(m).usable, false);
+});
+
+test('CT-021: 실제 자료의 규칙 검증 상태(근거 수준)', () => {
+  const st = Object.fromEntries(LR.regulations.map((g) => [g.id, g.rule.verification_status + '/' + g.rule.basis]));
+  assert.deepEqual(st, {
+    'regulated-area-ltv-1015': 'verified/official-press', 'capital-stress-1015': 'verified/official-press', 'mortgage-cap-1015': 'verified/official-press',
+    'local-stress-stage2': 'partial/official-draft', 'dsr-limit': 'unverified/secondary', 'land-permit-1015': 'partial/official-notice',
+    'land-permit-0705': 'unverified/secondary', 'land-permit-residency-deferral': 'partial/regulation-text' });
+  for (const g of LR.regulations) if (g.rule.verification_status !== 'verified') assert.ok(g.rule.note.length > 10, g.id + ' 미확인 내용 기록');
+  // 토허구역: 지정기간은 확인, 대상 범위는 일부 확인 → 토허 판정 보류. 실거주 유예도 세부 조건 미확인 → 보류
+  const lp = F.regulationsFor(LR, 'landPermit', T);
+  assert.equal(lp.status, 'unverified');                                   // 0705(동탄·기흥·구리) 기간 미확인이 가장 앞
+  assert.deepEqual(lp.blockingDetail.map((d) => d.id + ':' + d.part + ':' + d.status), ['land-permit-1015:rule:rule-partial', 'land-permit-0705:period:unverified']);
+  assert.equal(F.regulationsFor(LR, 'landPermitResidencyDeferral', T).status, 'rule-partial');
+});
+
+test('CT-021: 형식 검사 — 규칙 칸 필수, 기사·예고안만으로 verified 금지, 미확인은 메모 필수', () => {
+  const mk = (rule) => { const x = clone(LR); x.regulations[0] = { ...x.regulations[0], rule }; return F.validateRegulations(x).errors.join(' | '); };
+  assert.match(mk(undefined), /\(regulated-area-ltv-1015\) rule$/);
+  assert.match(mk({ ...RULE_OK, verification_status: 'ok' }), /rule\.verification_status/);
+  assert.match(mk({ ...RULE_OK, basis: 'blog' }), /rule\.basis/);
+  assert.match(mk({ ...RULE_OK, sourceId: 'none' }), /rule\.sourceId/);
+  assert.match(mk({ ...RULE_OK, verifiedAt: undefined }), /rule\.verifiedAt/);
+  assert.match(mk({ ...RULE_OK, basis: 'secondary' }), /rule\.verified-needs-official-final/);
+  assert.match(mk({ ...RULE_OK, basis: 'official-draft' }), /rule\.verified-needs-official-final/);
+  assert.match(mk({ ...RULE_OK, verification_status: 'partial' }), /rule\.note/);
+  assert.match(mk({ ...RULE_OK, productScope: ['all'] }), /rule\.productScope/);
+  assert.equal(mk(RULE_OK), '');
+});
+
+test('CT-021: 안내 — 기간은 맞는데 규칙이 미확인이면 규칙 보류 안내, 갱신 안내는 그대로', () => {
+  const n = F.regulationNotices(LR, T);
+  const code = (id) => n.filter((x) => x.id === id).map((x) => x.code).sort();
+  assert.deepEqual(code('local-stress-stage2'), ['expiring', 'rule-partial']);
+  assert.deepEqual(code('regulated-area-ltv-1015'), []);
+  assert.deepEqual(code('land-permit-0705'), ['unverified']);           // 기간 미확인이 먼저(규칙 안내는 중복으로 안 띄움)
+  assert.ok(n.find((x) => x.code === 'rule-partial').text.includes('적용 조건'));
+  assert.equal(n.filter((x) => x.level === 'hold' && x.code.startsWith('rule-')).length, 3);   // local-stress, land-permit-1015, residency-deferral
 });
