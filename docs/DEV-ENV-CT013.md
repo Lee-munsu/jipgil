@@ -55,7 +55,7 @@ sessionStorage·쿠키·IndexedDB는 지금 쓰지 않아요(점검: `index.html
 - `clearKeys(store, kinds)`: 등록된 키만 지워요. `localStorage.clear()`는 쓰지 않아요(같은 주소의 다른 값까지 지워질 수 있어서). 지운 뒤 다시 읽어 확인하고 실패 목록을 돌려줘요.
 - `unregistered(store)`: 목록에 없는 `jg-` 키를 찾아요(새 기능이 목록에 안 올린 경우 테스트에서 잡기).
 - `registerReset` · `resetAll`(삭제 → 훅 → 재생성 확인) · `onStorageEvent`(다른 탭) · `ownerOf` · `REGISTRY_VERSION`(CT-021)
-- 시험 11개(`tests/storage-core.test.mjs`): 기본 삭제 범위, 설정 포함 삭제, 모르는 종류 거부, 다른 키 보존, 삭제 실패·오류, 읽기 막힘(사생활 보호 모드), 문서 표 일치.
+- 시험 17개(`tests/storage-core.test.mjs`, 읽기·삭제·재확인 실패 사례 포함): 기본 삭제 범위, 설정 포함 삭제, 모르는 종류 거부, 다른 키 보존, 삭제 실패·오류, 읽기 막힘(사생활 보호 모드), 문서 표 일치.
 
 ### 3-2-1. 삭제 범위 확정 (CT-017·CT-021)
 - **전체 삭제 ≠ HOME 계약 초기화.** HOME의 '새 계약 시작'(#21)은 지금 기록을 `jg-ck2` 안 `archive`로 옮기는 HOME 기능이고 `JGStorage`를 쓰지 않아요. 공통 삭제는 `jg-ck2` 전체(보관분 포함)와 `jg-ck`·`jg-ck2.bak`을 함께 지워요(같은 기기의 다른 사람이 지난 계약 기록을 볼 수 없게).
@@ -87,6 +87,19 @@ JGStorage.registerReset('HOME', function (ctx) {
 | HOME | `jg-inputs` `jg-score` `jg-ck` `jg-ck2` `jg-ck2.bak` | 계산기 입력칸, 청약 가점, 체크리스트 상태 `CKS` |
 | AUC | `jg-aurate` | 저장한 낙찰가율, 경매 계산 입력 |
 | REDEV · MAP | 없음(지금 저장 키 없음) | 키를 만들면 등록 + 훅 |
+
+### 3-2-2-1. 공통 인터페이스 확정 (CT-045-R1)
+**확정**: `JGStorage.registerReset(area, fn)` 하나. 분야별 이름은 자유지만 아래 계약을 지켜요.
+| 항목 | 확정 내용 |
+|---|---|
+| 등록 | `registerReset('HOME', ctx => …)` — 분야당 1개, 다시 등록하면 교체. 반환 `{ok}` / `{ok:false,error}` |
+| 훅이 하는 일 | **메모리 상태·화면만** 비움. **저장소 키는 지우지도 쓰지도 않음**(키 삭제는 공통 `resetAll`이 함, 훅이 쓰면 `regenerated`로 실패) |
+| 인자 | `ctx = {removed:[이 분야 키], kinds, source:'this-tab'\|'other-tab'}` |
+| HOME(#25) 연결 | `registerReset('HOME', ctx => homeResetState('all'))` — **`HC.homeClear`는 공통 삭제에서 부르지 않음**(HOME 단독 '계약 초기화' 전용). HOME_KEYS 5개(`jg-ck2` `jg-ck2.bak` `jg-ck` `jg-inputs` `jg-score`)는 `KEYS`의 HOME 항목과 같아야 해요(대조 시험은 병합 뒤 HOME·INT 공동) |
+| 성공 판정 | `resetAll().ok` = 키 삭제 실패 0 **그리고 읽기 불가 0** **그리고** 훅 오류 0 **그리고** 재생성·재확인 불가 0. 하나라도 있으면 화면은 "지웠어요"가 아니라 "일부를 지우지 못했어요(목록)"로 안내 |
+| 반환 모양 | `{ok, removed[], failed[], unreadable[], hooks{called,missing,errors}, regenerated[]}`, 인자 오류는 `error`(`no-store` `empty-kinds` `unknown-kind:…`) |
+
+읽기 실패(QA-004 P1): 저장소 읽기가 예외를 던지면 '원래 없음'이 아니라 `unreadable`이에요. 이때 지워졌는지 확인할 수 없으므로 `removed`에 넣지 않고 `ok:false`예요. `inventory`는 `readable:false`, `recheck`는 `unreadable`로 알려요.
 
 ### 3-2-3. DESIGN_SYSTEM(#10) 요구 반영
 - **구버전 탭 재생성**: 훅이 없는 예전 코드가 열린 탭은 메모리 값을 다시 저장할 수 있어요. 화면은 지운 직후·3초 뒤·다른 탭 `storage` 이벤트 때 `recheck(store, removed)`를 불러, 다시 생긴 키가 있으면 "다른 탭에 열린 집길을 닫고 한 번 더 지워 주세요"를 띄워요. `recheck`는 키 이름과 분야만 돌려줘요(값·개인정보를 로그에 남기지 않음).

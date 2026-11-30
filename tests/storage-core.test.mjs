@@ -56,10 +56,66 @@ test('등록 안 된 jg- 키 찾기(새 저장 키는 목록에 먼저 올려야
   assert.deepEqual(S.unregistered(mem({ a: 1 })), []);
 });
 
-test('키 목록이 CODE-OWNERSHIP 문서 표와 같아요', () => {
-  let doc = '';
-  try { doc = readFileSync(new URL('../docs/CODE-OWNERSHIP.md', import.meta.url), 'utf8'); } catch (e) { return; }   // 문서가 없는 가지에서는 건너뜀
-  for (const d of S.KEYS) assert.ok(doc.includes('`' + d.key + '`'), d.key + ' 문서에 없음');
+// 키 목록 ↔ 이 PR의 문서(docs/DEV-ENV-CT013.md 3-1 표) 양방향 대조. 문서는 이 PR에 있으므로 건너뛰지 않아요(QA-004 P2: 예전 시험은 문서가 없어 아무것도 확인 못 하고 통과).
+test('키 목록과 DEV-ENV 문서 표가 양방향으로 같아요(종류까지)', () => {
+  const doc = readFileSync(new URL('../docs/DEV-ENV-CT013.md', import.meta.url), 'utf8');
+  const sec = doc.slice(doc.indexOf('### 3-1.'), doc.indexOf('### 3-2.'));
+  const kindOf = { '개인(personal)': 'personal', '기록(record)': 'record', '설정(setting)': 'setting' };
+  const fromDoc = {};
+  for (const line of sec.split('\n')) {
+    const m = line.match(/^\|\s*(개인\(personal\)|기록\(record\)|설정\(setting\))\s*\|(.*?)\|/);
+    if (m) for (const k of m[2].match(/`jg-[a-z0-9.]+`/g) || []) fromDoc[k.slice(1, -1)] = kindOf[m[1]];
+  }
+  assert.ok(Object.keys(fromDoc).length >= 10, '문서 표를 읽지 못함: ' + Object.keys(fromDoc).length);
+  const fromCode = Object.fromEntries(S.KEYS.map((d) => [d.key, d.kind]));
+  assert.deepEqual(fromDoc, fromCode);
+});
+
+// ---------- CT-045-R1 (QA-004 P1·P3): 읽기/삭제/재확인 실패는 성공이 아니에요 ----------
+test('읽기 예외: 값이 남아 있어도 ok:true가 되지 않아요(unreadable)', () => {
+  const st = mem(FULL, { readFail: true });
+  const r = S.clearKeys(st);
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.removed, []);
+  // 읽기가 막히면 어떤 키도 '지웠다'고 하지 않고, 처음부터 없는 키로 보고 건너뛰지도 않아요(기록 7개 전부 unreadable)
+  assert.equal(r.unreadable.length, 7);
+  // 지우기까지 막힌 저장소(값이 그대로 남음)에서도 같은 결과
+  const stuck = mem(FULL, { readFail: true, sticky: S.KEYS.map((d) => d.key) });
+  const r2 = S.clearKeys(stuck);
+  assert.equal(r2.ok, false); assert.equal(r2.unreadable.length, 7);
+  assert.ok(stuck._m.has('jg-profile') && stuck._m.has('jg-ck2'));
+});
+
+test('읽기는 되는데 지운 뒤 확인만 실패/지우기 예외: failed·unreadable 구분', () => {
+  let n = 0;
+  const flaky = mem(FULL); const orig = flaky.getItem;
+  flaky.getItem = (k) => { if (k === 'jg-profile' && ++n >= 2) throw new Error('denied'); return orig(k); };   // 첫 읽기 성공, 확인 읽기 실패
+  const r = S.clearKeys(flaky);
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.unreadable, ['jg-profile']);
+  assert.ok(!r.removed.includes('jg-profile'));
+  assert.equal(S.clearKeys(mem(FULL, { removeThrows: true })).failed.length, 7);
+});
+
+test('저장소 없음·이상한 인자는 ok:false, 빈 종류 목록은 거부(P3)', () => {
+  for (const bad of [null, undefined, {}, { getItem() {} }, 'x']) assert.deepEqual(S.clearKeys(bad), { ok: false, removed: [], failed: [], unreadable: [], error: 'no-store' });
+  const st = mem(FULL);
+  assert.equal(S.clearKeys(st, []).error, 'empty-kinds');
+  assert.equal(S.clearKeys(st, 'personal').error, 'empty-kinds');   // 배열이 아님
+  assert.equal(st.getItem('jg-profile'), '{"inc":6000}');           // 아무것도 안 지움
+  assert.equal(S.clearKeys(st, undefined).ok, true);                // 인자 없음 = 기본(개인+기록)
+});
+
+test('resetAll·recheck·inventory도 읽기 실패를 성공으로 보지 않아요', () => {
+  const st = mem(FULL, { readFail: true });
+  const r = S.resetAll(st, null, { hooks: {} });
+  assert.equal(r.ok, false); assert.equal(r.unreadable.length >= 7, true);
+  assert.deepEqual(S.recheck(st, ['jg-ck2']), { ok: false, regenerated: [], unreadable: ['jg-ck2'], owners: [] });
+  assert.equal(S.recheck(null, ['jg-ck2']).ok, false);
+  const inv = S.inventory(st);
+  assert.ok(inv.every((x) => x.readable === false && x.present === false));
+  assert.ok(S.inventory(mem(FULL)).every((x) => x.readable === true));
+  assert.equal(S.resetAll(mem(FULL), []).ok, false);                 // 빈 목록은 resetAll도 거부
 });
 
 // ---------- CT-021: 분야별 초기화 훅 ----------
@@ -117,7 +173,7 @@ test('구버전 탭 재생성 재확인(recheck): 값은 돌려주지 않고 키
   assert.equal(S.recheck(st, r.removed).ok, true);
   st.setItem('jg-ck2', '{"secret":"집주인 이름"}');                 // 예전 코드 탭이 다시 저장
   const c = S.recheck(st, r.removed);
-  assert.deepEqual(c, { ok: false, regenerated: ['jg-ck2'], owners: ['HOME'] });
+  assert.deepEqual(c, { ok: false, regenerated: ['jg-ck2'], unreadable: [], owners: ['HOME'] });
   assert.ok(!JSON.stringify(c).includes('집주인'));
 });
 
