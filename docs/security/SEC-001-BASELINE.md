@@ -1,0 +1,6 @@
+# SEC-001 partial static audit — 2026-11-30
+Status: incomplete; no release approval. Main 05bbdf62a25d1d62955a8b208470173725831bca; PR11 d340f5655084eb5cde7a80c2c15e8d5296daa150; PR17 109e34d33bfc0f03a8fb725f944035db11f53f9d; PR22 f17595eef372a274a163f8dece672b1ea00814b6. All three PRs unmerged. CT-017/023/024/025 read. Static review of index.html, worker/src/index.js, worker/wrangler.toml, PR17 worker, PR22 storage-core, PR11 test workflow. No execution or production inspection.
+## General requirements
+Prioritize API abuse prevention, sanitized errors, context-aware DOM output and URL validation, reliable deletion and storage minimization, immutable CI dependencies. Preserve PR17/22 and CT024 findings. Verify deployment SHA separately; repository code is not proof of deployment. Main storage categories observed: profile, auction rate, checklist, score, theme, fold. PR22 registry includes nine keys; UI integration and deletion verification pending. No claim of complete data-flow or secret audit.
+## Pending
+Full tree/history, dependency advisories and licenses, external transmission, headers, actual Cloudflare secrets/bindings and GitHub settings, independent QA. Sensitive details withheld from repository. CT to approve remediation and restricted reporting. No code/config changes or scans.
