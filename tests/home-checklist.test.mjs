@@ -226,6 +226,8 @@ test('새·변경·갱신 계약: 종류를 기록하고 모든 항목을 비워
     assert.deepEqual(v.contract, { kind, startedAt: '2026-12-03' });
     assert.deepEqual(H.ckParse(H.ckSerialize(n)).contract, n.contract);
   }
+  assert.equal(H.ckContractLabel({ kind: 'renewal', startedAt: '2026-12-03' }), '지금 기록: 갱신(재계약) · 2026-12-03 시작');
+  assert.equal(H.ckContractLabel(null), '');
   const x = H.ckNewContract(H.ckMigrate(null, null), T, 'bogus');
   assert.equal(x.contract.kind, 'new', '모르는 종류는 새 계약으로');
   const y = H.ckNewContract(H.ckToggle(x, CK, 'owner', true, T), T, 'renewal');
