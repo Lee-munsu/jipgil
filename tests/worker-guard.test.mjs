@@ -4,7 +4,7 @@ import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { handle, LAWD_CODES, clampMonths, scrub, allowedOrigin, secondsToKstMidnight, SUBREQ_LIMIT, RATE, _resetMemoryLimiter } from '../worker/src/index.js';
+import { handle, apiLabel, recentMonths, parseRentItems, summarizeRent, LAWD_CODES, clampMonths, scrub, allowedOrigin, secondsToKstMidnight, SUBREQ_LIMIT, RATE, _resetMemoryLimiter } from '../worker/src/index.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const KEY = 'TEST+KEY/abc==';
@@ -193,4 +193,59 @@ test('Rate Limiting 바인딩이 있으면 그걸 써요', async () => {
   const env = { ...ENV, RATE_LIMITER: { limit: async () => ({ success: false }) } };
   const r = await handle(req('/stats?lawd=11680&months=1'), env, ctx, { cache: fakeCache(), fetch: fakeFetch(() => [200, okXml(SALE)]), now: NOW });
   assert.equal(r.status, 429);
+});
+
+test('응답 api 칸으로 어느 공공 API를 썼는지 알 수 있어요 (MAP-DEV-003)', async () => {
+  const c = fakeCache();
+  const ok = fakeFetch(() => [200, okXml(SALE)]);
+  const a = await (await handle(req('/stats?lawd=11680&months=1'), ENV, ctx, { cache: c, fetch: ok, now: NOW })).json();
+  assert.equal(a.api, 'basic');
+  const r = await (await handle(req('/rent?lawd=11680&months=1'), ENV, ctx, { cache: c, fetch: ok, now: NOW })).json();
+  assert.equal(r.api, 'rent');
+  await settle();
+  const c2 = fakeCache();
+  const dn = fakeFetch((url) => [200, url.includes('TradeDev') ? okXml(SALE) : DENIED_XML]);
+  const d = await (await handle(req('/stats?lawd=11110&months=1'), ENV, ctx, { cache: c2, fetch: dn, now: NOW })).json();
+  assert.equal(d.api, 'detail');
+  assert.equal(apiLabel([{ api: 'basic' }, { api: 'detail' }]), 'mixed');
+  // 저장된 달을 다시 써도 api가 남아요
+  const h = await (await handle(req('/stats?lawd=11680&months=1&x'), ENV, ctx, { cache: c, fetch: ok, now: NOW })).json();
+  assert.equal(h.api, 'basic');
+});
+
+test('계약월은 한국 시간 기준이에요 (CT-028, QA-001 P2-7)', () => {
+  assert.deepEqual(recentMonths(1, new Date('2026-11-30T23:00:00Z')), ['202612']); // 12-01 08:00 KST
+  assert.deepEqual(recentMonths(1, new Date('2026-11-30T14:59:00Z')), ['202611']); // 11-30 23:59 KST
+  assert.deepEqual(recentMonths(3, new Date(Date.UTC(2026, 0, 15))), ['202601', '202512', '202511']);
+});
+
+test('보증금·월세 칸이 비면 0이 아니라 모름 — 전세로 잘못 나누지 않아요 (CT-028)', async () => {
+  const xml = '<items>' + [
+    item({ aptNm: 'A', umdNm: '동', deposit: '30,000', monthlyRent: '0', excluUseAr: '84.1', buildYear: 2018, dealYear: 2026 }),
+    item({ aptNm: 'B', umdNm: '동', deposit: '30,000', excluUseAr: '84.1', buildYear: 2018, dealYear: 2026 }),          // 월세 칸 없음
+    item({ aptNm: 'C', umdNm: '동', deposit: ' ', monthlyRent: '50', excluUseAr: '59.1', buildYear: 2000, dealYear: 2026 }), // 보증금 빈칸
+  ].join('') + '</items>';
+  const list = parseRentItems(xml);
+  assert.equal(list.length, 3);
+  assert.equal(list[1].rent, null);
+  assert.equal(list[1].incomplete, true);
+  assert.equal(list[2].deposit, null);
+  assert.equal(list[0].incomplete, undefined, '완전한 계약은 칸을 붙이지 않아요(기존 모양 유지)');
+  const s = summarizeRent(list, { lawd: '11680', months: 1, from: '202611', to: '202611' });
+  assert.equal(s.count, 1);
+  assert.equal(s.jeonseCount, 1);
+  assert.equal(s.monthlyCount, 0);
+  const f = fakeFetch(() => [200, `<response><header><resultCode>000</resultCode></header><body>${xml.replace('</items>', '</items><totalCount>3</totalCount>')}</body></response>`]);
+  const r = await (await handle(req('/rent?lawd=11680&months=1'), ENV, ctx, { cache: fakeCache(), fetch: f, now: NOW })).json();
+  assert.equal(r.incompleteCount, 2);
+  assert.equal(r.jeonseCount, 1);
+  assert.equal(r.complete, true);
+});
+
+test('한 달이 5,000건을 넘어 일부만 받으면 complete:false (CT-028 부분 결과)', async () => {
+  const xml = okXml([SALE[0]]).replace(/<totalCount>\d+</, '<totalCount>99999<');
+  const r = await (await handle(req('/stats?lawd=11680&months=1'), ENV, ctx, { cache: fakeCache(), fetch: fakeFetch(() => [200, xml]), now: NOW })).json();
+  assert.equal(r.complete, false);
+  const ok = await (await handle(req('/stats?lawd=11110&months=1'), ENV, ctx, { cache: fakeCache(), fetch: fakeFetch(() => [200, okXml(SALE)]), now: NOW })).json();
+  assert.equal(ok.complete, true);
 });

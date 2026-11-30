@@ -11,12 +11,14 @@
 // - 호출 허용량 초과(22)가 나오면 다음 날까지 공공데이터포털을 부르지 않고 지난 결과(stale)를 줘요.
 // - 한 번 요청에 바깥 호출은 최대 SUBREQ_LIMIT번(무료 플랜 50번 한도 아래).
 // - 오류 메시지에서 인증키를 지워요.
+// - 응답 complete 칸: 한 달 5,000건을 넘어 일부만 받았으면 false. 전월세 incompleteCount: 보증금·월세 칸이 빈 계약 수(평균에서 뺌)
+// - 응답 api 칸: basic(매매 기본) · detail(매매 상세) · rent · mixed — 운영에서 어느 API를 썼는지 확인용 (MAP-DEV-003)
 
 const ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade';
 const DEV_ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev'; // 상세 자료 (기본 자료 승인 전 대신 사용)
 const RENT_ENDPOINT = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent';
 
-const CACHE_HOST = 'https://cache.jipgil/v2';
+const CACHE_HOST = 'https://cache.jipgil/v3'; // v3: 달별 저장에 사용 API(api) 함께 저장
 export const TTL = {
   summary: 43200,        // 요약 12시간 (기존과 같음)
   summaryEmpty: 3600,    // 거래 0건 요약 1시간
@@ -110,8 +112,10 @@ export async function handle(request, env, ctx, deps = {}) {
     const meta = { lawd, months, from: ymds[ymds.length - 1], to: ymds[0] };
     const lists = await Promise.all(ymds.map((ymd, i) =>
       monthTrades({ kind, lawd, ymd, recent: i < 2, key: env.DATA_GO_KR_KEY, cache, budget, fetcher, ctxw })));
-    const trades = lists.flat();
-    const body = kind === 'sale' ? summarize(trades, meta) : summarizeRent(trades, meta);
+    const trades = lists.flatMap((m) => m.list);
+    const body = { ...(kind === 'sale' ? summarize(trades, meta) : summarizeRent(trades, meta)), api: apiLabel(lists),
+      complete: lists.every((m) => m.complete !== false) };
+    if (kind === 'rent') body.incompleteCount = trades.filter((t) => t.incomplete).length;
     const ttl = trades.length ? TTL.summary : TTL.summaryEmpty;
     const res = json(body, 200, { ...cors, 'Cache-Control': `public, max-age=${ttl}`, 'X-Cache': 'MISS' });
     ctxw(cache.put(sumKey, json(body, 200, { 'Content-Type': cors['Content-Type'], 'Cache-Control': `public, max-age=${ttl}` })));
@@ -191,39 +195,47 @@ async function allowRate(env, ip, fallback, now) {
 
 // ---- 달별 거래 목록 (저장·동시 요청 합치기) ----
 const INFLIGHT = new Map();
+// 어느 공공 API로 받았는지: basic(매매 기본) · detail(매매 상세) · rent(전월세) · 달마다 다르면 mixed
+export function apiLabel(months) {
+  const s = [...new Set(months.map((m) => m.api))];
+  return s.length === 1 ? s[0] : s.length ? 'mixed' : null;
+}
+
 async function monthTrades(o) {
   const k = `month/${o.kind}/${o.lawd}/${o.ymd}`;
   const saved = await o.cache.match(cacheReq(k));
   if (saved) return saved.json();
   if (INFLIGHT.has(k)) return INFLIGHT.get(k);
   const p = (async () => {
-    const list = await loadMonth(o);
-    const ttl = !list.length ? TTL.monthEmpty : o.recent ? TTL.monthRecent : TTL.monthOld;
-    o.ctxw(o.cache.put(cacheReq(k), json(list, 200, { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${ttl}` })));
-    return list;
+    const got = await loadMonth(o);
+    const ttl = !got.list.length ? TTL.monthEmpty : o.recent ? TTL.monthRecent : TTL.monthOld;
+    o.ctxw(o.cache.put(cacheReq(k), json(got, 200, { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${ttl}` })));
+    return got;
   })();
   INFLIGHT.set(k, p);
   try { return await p; } finally { INFLIGHT.delete(k); }
 }
 
 async function loadMonth(o) {
-  if (o.kind === 'rent') return fetchMonth(o.key, o.lawd, o.ymd, RENT_ENDPOINT, parseRentItems, o);
+  const as = (api) => (r) => ({ api, list: r.list, complete: r.complete });
+  if (o.kind === 'rent') return fetchMonth(o.key, o.lawd, o.ymd, RENT_ENDPOINT, parseRentItems, o).then(as('rent'));
   const deniedKey = cacheReq('flag/primary-denied');
-  if (await o.cache.match(deniedKey)) return fetchMonth(o.key, o.lawd, o.ymd, DEV_ENDPOINT, parseItems, o);
+  if (await o.cache.match(deniedKey)) return fetchMonth(o.key, o.lawd, o.ymd, DEV_ENDPOINT, parseItems, o).then(as('detail'));
   try {
-    return await fetchMonth(o.key, o.lawd, o.ymd, ENDPOINT, parseItems, o);
+    return await fetchMonth(o.key, o.lawd, o.ymd, ENDPOINT, parseItems, o).then(as('basic'));
   } catch (e) {
     // 권한·승인 문제일 때만 상세 자료로 바꿔요. 호출량 초과·예산 초과·연결 실패는 같은 결과라 다시 부르지 않아요.
     if (!(e && e.code === 'auth')) throw e;
     o.ctxw(o.cache.put(deniedKey, json({ reason: e.apiCode || '' }, 200, { 'Cache-Control': `public, max-age=${TTL.primaryDenied}` })));
-    return fetchMonth(o.key, o.lawd, o.ymd, DEV_ENDPOINT, parseItems, o);
+    return fetchMonth(o.key, o.lawd, o.ymd, DEV_ENDPOINT, parseItems, o).then(as('detail'));
   }
 }
 
-// 이번 달 포함 최근 N개월 (YYYYMM)
+// 이번 달 포함 최근 N개월 (YYYYMM). 계약월은 한국 시간 기준(CT-028) — 한국 1일 0~9시도 새 달로 봐요(QA-001 P2-7 수정)
 export function recentMonths(n, now = new Date()) {
   const out = [];
-  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const kst = new Date(now.getTime() + 9 * 3600e3);
+  const d = new Date(Date.UTC(kst.getUTCFullYear(), kst.getUTCMonth(), 1));
   for (let i = 0; i < n; i++) {
     out.push(`${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`);
     d.setUTCMonth(d.getUTCMonth() - 1);
@@ -239,6 +251,7 @@ function err(message, code, apiCode) {
 
 async function fetchMonth(key, lawd, ymd, ep = ENDPOINT, parse = parseItems, o = {}) {
   const all = [];
+  let total = 0, done = false;
   const fetcher = o.fetcher || fetch;
   const budget = o.budget || { left: SUBREQ_LIMIT };
   const api = ep === ENDPOINT ? '매매' : ep === DEV_ENDPOINT ? '매매(상세)' : '전월세';
@@ -265,10 +278,11 @@ async function fetchMonth(key, lawd, ymd, ep = ENDPOINT, parse = parseItems, o =
     if (!/<items|<item>/.test(xml)) throw err(`${api} API 응답 형식이 달라요: ${flat.slice(0, 120)}`, 'upstream');
     const items = parse(xml);
     all.push(...items);
-    const total = parseInt(tag(xml, 'totalCount') || '0', 10);
-    if (all.length >= total || items.length === 0) break;
+    total = parseInt(tag(xml, 'totalCount') || '0', 10);
+    if (all.length >= total || items.length === 0) { done = true; break; }
   }
-  return all;
+  // 5쪽(5,000건)을 넘는 달은 앞부분만 받았다는 뜻 → complete:false 로 알려요(CT-028 부분 결과 명시)
+  return { list: all, complete: done || all.length >= total };
 }
 
 function tag(xml, name) {
@@ -340,17 +354,23 @@ export function parseRentItems(xml) {
   let m;
   while ((m = re.exec(xml))) {
     const it = m[1];
-    const deposit = parseInt(tag(it, 'deposit').replace(/[,\s]/g, ''), 10);
-    const rent = parseInt((tag(it, 'monthlyRent') || '0').replace(/[,\s]/g, ''), 10) || 0;
+    // 보증금·월세 칸이 없거나 비면 0이 아니라 '모름'이에요(CT-028). 모르는 계약은 전세·월세로 나누지 않고 평균에서 빼요.
+    const num = (v) => { const t = v.replace(/[,\s]/g, ''); return t === '' ? null : parseInt(t, 10); };
+    const deposit = num(tag(it, 'deposit'));
+    const rent = num(tag(it, 'monthlyRent'));
     const area = parseFloat(tag(it, 'excluUseAr'));
-    if (!area || (!deposit && !rent)) continue;
-    out.push({ name: tag(it, 'aptNm'), dong: tag(it, 'umdNm'), deposit: deposit || 0, rent, area,
-      built: parseInt(tag(it, 'buildYear'), 10), year: parseInt(tag(it, 'dealYear'), 10), renew: tag(it, 'contractType') === '갱신' });
+    if (!area || (deposit === 0 && rent === 0)) continue;
+    const row = { name: tag(it, 'aptNm'), dong: tag(it, 'umdNm'), deposit: Number.isFinite(deposit) ? deposit : null,
+      rent: Number.isFinite(rent) ? rent : null, area,
+      built: parseInt(tag(it, 'buildYear'), 10), year: parseInt(tag(it, 'dealYear'), 10), renew: tag(it, 'contractType') === '갱신' };
+    if (row.deposit === null || row.rent === null) row.incomplete = true;
+    out.push(row);
   }
   return out;
 }
 
-export function summarizeRent(list, meta) {
+export function summarizeRent(all, meta) {
+  const list = all.filter((t) => !t.incomplete);
   const j = {}, w = {};
   const add = (G, a, g, t) => {
     G[a] = G[a] || {};
