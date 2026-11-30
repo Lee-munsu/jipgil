@@ -15,20 +15,20 @@ function mem(init = {}, opts = {}) {
     removeItem: (k) => { if (opts.sticky && opts.sticky.includes(k)) return; if (opts.removeThrows) throw new Error('quota'); m.delete(k); },
     _m: m };
 }
-const FULL = { 'jg-profile': '{"inc":6000}', 'jg-inputs': '{}', 'jg-score': '{}', 'jg-ck': '{"0":true}', 'jg-ck2': '{"schemaVersion":2}', 'jg-aurate': '{}',
+const FULL = { 'jg-profile': '{"inc":6000}', 'jg-inputs': '{}', 'jg-score': '{}', 'jg-ck': '{"0":true}', 'jg-ck2': '{"schemaVersion":2}', 'jg-ck2.bak': '{}', 'jg-aurate': '{}',
   'jg-mode': 'easy', 'jg-theme': 'dark', 'jg-fold': '{}', 'other-site': 'keep', 'jg-test-init': '1' };
 
 test('기본 삭제: 개인 정보·기록만 지우고 화면 설정과 다른 키는 남겨요', () => {
   const st = mem(FULL);
   const r = S.clearKeys(st);
   assert.equal(r.ok, true);
-  assert.deepEqual(r.removed.sort(), ['jg-aurate', 'jg-ck', 'jg-ck2', 'jg-inputs', 'jg-profile', 'jg-score']);
+  assert.deepEqual(r.removed.sort(), ['jg-aurate', 'jg-ck', 'jg-ck2', 'jg-ck2.bak', 'jg-inputs', 'jg-profile', 'jg-score']);
   for (const k of ['jg-mode', 'jg-theme', 'jg-fold', 'other-site']) assert.notEqual(st.getItem(k), null, k);
 });
 
 test('설정까지 모두 지우기, 알 수 없는 종류는 거부', () => {
   const st = mem(FULL);
-  assert.equal(S.clearKeys(st, ['personal', 'record', 'setting']).removed.length, 9);
+  assert.equal(S.clearKeys(st, ['personal', 'record', 'setting']).removed.length, 10);
   assert.equal(st.getItem('other-site'), 'keep');                 // 등록되지 않은 키는 절대 안 지움
   assert.equal(S.clearKeys(mem(FULL), ['all']).ok, false);
 });
@@ -39,7 +39,7 @@ test('지운 뒤 다시 읽어 확인: 지워지지 않거나 오류가 나면 �
   assert.deepEqual(r.failed, ['jg-profile']);
   const t = S.clearKeys(mem(FULL, { removeThrows: true }));
   assert.equal(t.ok, false);
-  assert.equal(t.failed.length, 6);
+  assert.equal(t.failed.length, 7);
   assert.equal(S.clearKeys(mem({})).removed.length, 0);           // 없으면 할 일 없음
 });
 
@@ -60,4 +60,53 @@ test('키 목록이 CODE-OWNERSHIP 문서 표와 같아요', () => {
   let doc = '';
   try { doc = readFileSync(new URL('../docs/CODE-OWNERSHIP.md', import.meta.url), 'utf8'); } catch (e) { return; }   // 문서가 없는 가지에서는 건너뜀
   for (const d of S.KEYS) assert.ok(doc.includes('`' + d.key + '`'), d.key + ' 문서에 없음');
+});
+
+// ---------- CT-021: 분야별 초기화 훅 ----------
+const mkHooks = (log) => ({ HOME: (c) => log.push('HOME:' + c.removed.sort().join(',') + ':' + c.source), AUC: (c) => log.push('AUC:' + c.removed.join(',')), INT: (c) => log.push('INT:' + c.removed.join(',')) });
+
+test('resetAll: 키 삭제 → 해당 분야 훅만, INT는 마지막', () => {
+  const log = [], st = mem(FULL);
+  const r = S.resetAll(st, null, { hooks: mkHooks(log) });
+  assert.equal(r.ok, true);
+  assert.deepEqual(log, ['HOME:jg-ck,jg-ck2,jg-ck2.bak,jg-inputs,jg-score:this-tab', 'AUC:jg-aurate', 'INT:jg-profile']);
+  assert.deepEqual(r.hooks.missing, []);
+  const log2 = []; S.resetAll(mem({ 'jg-aurate': '{}' }), null, { hooks: mkHooks(log2) });
+  assert.deepEqual(log2, ['AUC:jg-aurate']);                          // 지운 키가 없는 분야는 부르지 않음
+});
+
+test('resetAll: 훅 예외는 다른 분야를 막지 않고 ok=false, 훅 없음은 missing으로 알림', () => {
+  const log = [];
+  const r = S.resetAll(mem(FULL), null, { hooks: { HOME: () => { throw new Error('x'); }, INT: () => log.push('INT') } });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.hooks.errors, ['HOME:x']);
+  assert.deepEqual(r.hooks.missing, ['AUC']);
+  assert.deepEqual(log, ['INT']);
+});
+
+test('resetAll: 훅이 지운 키를 다시 쓰면 regenerated로 잡아요', () => {
+  const st = mem(FULL);
+  const r = S.resetAll(st, null, { hooks: { HOME: () => st.setItem('jg-ck2', '{"schemaVersion":2}') } });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.regenerated, ['jg-ck2']);
+});
+
+test('다른 탭 삭제(storage 이벤트): 지워진 키의 분야 훅만, clear()면 전부, 값 변경·남의 키는 무시', () => {
+  const log = [], h = mkHooks(log);
+  S.onStorageEvent({ key: 'jg-ck2', newValue: null }, h);
+  S.onStorageEvent({ key: 'jg-ck2', newValue: '{}' }, h);            // 값 변경은 삭제가 아님
+  S.onStorageEvent({ key: 'other', newValue: null }, h);
+  assert.deepEqual(log, ['HOME:jg-ck2:other-tab']);
+  log.length = 0; S.onStorageEvent({ key: null }, h);
+  assert.deepEqual(log.map((x) => x.split(':')[0]), ['HOME', 'AUC', 'INT']);
+});
+
+test('훅 등록 규칙과 키 목록 버전', () => {
+  assert.equal(S.registerReset('HOME', () => {}).ok, true);
+  assert.equal(S.registerReset('NOPE', () => {}).ok, false);
+  assert.equal(S.registerReset('AUC', 'x').ok, false);
+  assert.equal(S.REGISTRY_VERSION, 2);
+  assert.equal(S.ownerOf('jg-ck2.bak'), 'HOME');
+  for (const d of S.KEYS) assert.ok(S.AREAS.includes(d.owner) && S.KINDS.includes(d.kind), d.key);
+  assert.equal(new Set(S.KEYS.map((d) => d.key)).size, S.KEYS.length);
 });
