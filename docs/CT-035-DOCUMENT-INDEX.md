@@ -28,3 +28,42 @@ MASTER_PLAN 제품 방향, 세부 규격은 해당 담당 문서, 실제 법률/
 공통: MASTER_PLAN, CT017, CT033, CT029 및 담당 업무 문서만 먼저 읽고 필요한 근거 추가. INT CT016/024/027/028; QA CT023/024/029; UX DESIGN_SYSTEM/CT018; MAP CT018/028; HOME/AUC/REDEV CT023/027 및 해당 근거; SEC CT025/029; IP CT026/028; BIZ CT026/029. 신규 대화에는 업무번호, 최신 SHA, 범위, 완료 기준, 금지 사항, 보고 경로 제공. CT 중앙 보고, 사용자 업무배분 시만 신규 지시.
 ## 제한
 CT 브랜치 기존 17개 문서 이름 확인, 이 색인 추가 후 18개. 다른 브랜치 전체 목록/내용 재검증 없음. CT035 색인 작성만, 이동/삭제/병합/코드 변경 없음.
+
+## CT-057 갱신 (2026-11-30)
+위 CT035 초기 목록은 역사 기록. 현재 디렉터리 40개 파일 직접 확인(아래 갱신 기록 포함 동일 파일 수). 기존 외부 IP/BIZ 미접수 문구는 CT053/054로 대체. 최신 결정은 아래 후속 문서 우선, 기존 규격은 명시 변경 부분만 대체.
+| 문서 | 역할 / 상태 |
+|---|---|
+| [CT-036-INT-REVIEW.md](CT-036-INT-REVIEW.md) | 통합/CI/소유권 검토; 046/047 보완 |
+| [CT-037-QA004-REVIEW.md](CT-037-QA004-REVIEW.md) | P0 위험 시점 기록; 046/047 삭제 모듈 보완 |
+| [CT-038-UX003-REVIEW.md](CT-038-UX003-REVIEW.md) | UX 기준/슬롯/QA 설계 |
+| [CT-039-MAP003-REVIEW.md](CT-039-MAP003-REVIEW.md) | 지역 카드/운영 API; 048/055 보완 |
+| [CT-040-HOME003-REVIEW.md](CT-040-HOME003-REVIEW.md) | 계약/개인정보; 046/049 보완 |
+| [CT-041-REDEV003-REVIEW.md](CT-041-REDEV003-REVIEW.md) | 정비사업 안전성; 050 보완 |
+| [CT-042-AUC003-REVIEW.md](CT-042-AUC003-REVIEW.md) | 경매 안전성; 051 보완 |
+| [CT-043-IP001-INTERIM.md](CT-043-IP001-INTERIM.md) | 권리 초기 감사; 053/055 보완 |
+| [CT-044-BIZ001-INTERIM.md](CT-044-BIZ001-INTERIM.md) | 사업 가설; 054 보완 |
+| [CT-045-WORK-ALLOCATION.md](CT-045-WORK-ALLOCATION.md) | 초기 배분; 역사 |
+| [CT-045-R1-USAGE-PLAN.md](CT-045-R1-USAGE-PLAN.md) | Claude 축소 배분; 055 후속 |
+| [CT-046-INT006-REVIEW.md](CT-046-INT006-REVIEW.md) | 삭제 모듈 계약 및 통합 조건 |
+| [CT-047-QA005-REVIEW.md](CT-047-QA005-REVIEW.md) | 독립 QA 범위 및 잔여 |
+| [CT-048-MAP006-REVIEW.md](CT-048-MAP006-REVIEW.md) | 데이터 근거/권리 P0 |
+| [CT-049-HOME006-REVIEW.md](CT-049-HOME006-REVIEW.md) | 금융/세금 근거 및 HOLD |
+| [CT-050-REDEV006-REVIEW.md](CT-050-REDEV006-REVIEW.md) | 정비 법률 상태 및 QA |
+| [CT-051-AUC006-REVIEW.md](CT-051-AUC006-REVIEW.md) | 경매 판례 및 QA |
+| [CT-052-SEC002-REVIEW.md](CT-052-SEC002-REVIEW.md) | 보안 정적 감사 및 잔여 |
+| [CT-053-IP001-REVIEW.md](CT-053-IP001-REVIEW.md) | 권리 감사 및 대체 원천 |
+| [CT-054-BIZ001-REVIEW.md](CT-054-BIZ001-REVIEW.md) | 사업 가설 및 G7 pending |
+| [CT-055-RIGHTS-RESPONSE.md](CT-055-RIGHTS-RESPONSE.md) | 최신 권리 대응 및 업무배분 |
+| [CT-056-MERGE-GATES.md](CT-056-MERGE-GATES.md) | 최신 #8/#11 병합 조건 |
+| [CT-035-DOCUMENT-INDEX.md](CT-035-DOCUMENT-INDEX.md) | 현행 색인 |
+## 최신 담당별 읽기 순서
+공통 MASTER_PLAN, CT017/023/028/029/055/056. INT CT027/036/046/056; QA CT024/037/047/056; UX DESIGN_SYSTEM/038; MAP CT018/039/048/055; HOME CT027/040/049; REDEV CT041/050; AUC CT042/051; SEC CT025/052; IP CT026/053/055; BIZ CT026/044/054. 개발실 각 도메인 규격과 INT 소유권/슬롯 준수. CT055-R1 최신 배분, Claude 신규 업무 충전까지 대기. CT034 승인대기열은 CT058 예정.
+## 외부 근거 연결 (이전 직접 확인 재사용)
+- [MAP006](https://github.com/Lee-munsu/jipgil/blob/chatgpt/map-integration-v02/docs/CT-045-MAP-006.md)
+- [HOME006](https://github.com/Lee-munsu/jipgil/issues/3#issuecomment-7271747178)
+- [REDEV006](https://github.com/Lee-munsu/jipgil/pull/26#issuecomment-7272745815)
+- [AUC006](https://github.com/Lee-munsu/jipgil/pull/20#issuecomment-7272738396)
+- [SEC002](https://github.com/Lee-munsu/jipgil/tree/audit/security/SEC-002/docs/security) 5개 문서 존재 확인 CT052
+- [IP001](https://github.com/Lee-munsu/jipgil/tree/audit/ip/IP-001/docs/ip) 3개 문서 존재 확인 CT053
+- [BIZ001](https://github.com/Lee-munsu/jipgil/tree/audit/biz/BIZ-001/docs/biz) 3개 문서 존재 확인 CT054
+외부 브랜치 전체 재조회/본문 전수 검증 없음. CT056 main05bbdf6, #8 9b5b81c, #11 6aa50a2 기준, 최신 상태는 병합 직전 재조회. 색인 갱신만, 코드/설정/배포/병합 없음.
