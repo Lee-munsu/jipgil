@@ -148,7 +148,8 @@
    "ckState",
    "ckSave",
    "ckRender",
-   "ckRes"
+   "ckRes",
+   "homeResetState"
   ],
   "AUC": [
    "AUC",
@@ -248,6 +249,7 @@
   "API": "공통 데이터 인터페이스(서버 주소)",
   "loadConfig": "공통 데이터 인터페이스",
   "AU_SECS": "투자 결과 페이지 순서(INT 조립)",
-  "RD_SECS": "투자 결과 페이지 순서(INT 조립)"
+  "RD_SECS": "투자 결과 페이지 순서(INT 조립)",
+  "homeResetState": "개인정보 삭제 시 주거 화면 메모리 상태 초기화(PR #25, registerReset 훅이 부름). 저장소 키는 건드리지 않음"
  }
 }
