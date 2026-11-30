@@ -1,0 +1,8 @@
+# BIZ-001 public readiness requirements
+2026-11-30. Design only. No new deployment or implementation approval.
+## SEO / sharing
+Evaluate static public explanatory routes alongside existing index.html before framework migration. Unique title/description, canonical, sitemap of approved public URLs, robots policy, HTML links, OG limited to public generic metadata, correct HTTP status and mobile performance. Search indexing/registration only after approved public scope (CT-029). Robots/noindex are not access controls. Never put personal financial inputs/results in URL/query/hash, OG, logs or analytics; SEC/QA verify direct access and sharing boundaries. No tool installation.
+## Measurement
+First-use completion = completed first-attempt tasks / started first-attempt tasks; define valid task and observation window before testing. Problem resolution = successful predefined task outcomes / all started tasks; track abandoned, unknown and missing feedback separately. Self-reported helpfulness among respondents separately, report response denominator. No personal financial payloads; measurement design requires SEC approval. No numeric performance targets approved.
+## Dependencies
+MASTER_PLAN, DESIGN_SYSTEM, CT-018/019/026/029 reviewed on control-tower branch; UX-002 PR #15 metadata reviewed. Existing region/search/save/map/compare/property/personal management and contract/privacy work remain existing tasks, not new BIZ assignments. CT-032/035/038/043/044 exact filenames and full live feature inventory pending. G7 remains pending; all applicable G1–G8 and user approvals required. Beta, marketing and monetization separate approvals. Private recruitment/strategy details omitted.
