@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "sample": true,
+  "note": "시험용 가상 값이에요. 실제 금리가 아니며 화면·배포에 쓰지 않아요. 형식은 docs/FINANCE-DATA-SPEC.md",
+  "datasetVersion": "sample-2026-11-29",
+  "rates": [
+    {
+      "id": "mortgage-new-avg",
+      "productType": "mortgage",
+      "label": "주택담보대출 신규취급액 가중평균금리 (예시)",
+      "unit": "annual_pct",
+      "ratePct": 4.1,
+      "baseMonth": "2026-10",
+      "publishedAt": "2026-11-26",
+      "retrievedAt": "2026-11-27",
+      "validUntil": "2026-12-31",
+      "verification_status": "verified",
+      "sourceId": "ecos-sample",
+      "substitute": false
+    },
+    {
+      "id": "auction-balance-proxy",
+      "productType": "auction_balance",
+      "label": "경락잔금대출 (일반 주담대 금리로 대신, 예시)",
+      "unit": "annual_pct",
+      "ratePct": 4.1,
+      "baseMonth": "2026-10",
+      "publishedAt": "2026-11-26",
+      "retrievedAt": "2026-11-27",
+      "validUntil": "2026-12-31",
+      "verification_status": "unverified",
+      "sourceId": "ecos-sample",
+      "substitute": true,
+      "substituteNote": "경락잔금대출 대표금리를 찾지 못해 일반 주택담보대출 평균으로 대신했어요(유형 불일치)"
+    },
+    {
+      "id": "jeonse-loan-old",
+      "productType": "jeonse_loan",
+      "label": "전세자금대출 (기한 지난 예시)",
+      "unit": "annual_pct",
+      "ratePct": 3.9,
+      "baseMonth": "2026-06",
+      "publishedAt": "2026-07-25",
+      "retrievedAt": "2026-07-26",
+      "validUntil": "2026-08-31",
+      "verification_status": "stale",
+      "sourceId": "ecos-sample",
+      "substitute": false
+    }
+  ],
+  "sources": {
+    "ecos-sample": {
+      "publisher": "한국은행 경제통계시스템(ECOS) — 예시 연결",
+      "url": "https://ecos.bok.or.kr/",
+      "license_status": "unverified",
+      "tier": 1
+    }
+  }
+}
