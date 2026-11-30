@@ -1,0 +1,5 @@
+# CT-048 MAP006 검토
+2026-11-30. 부분 완료. MAP 문서 직접 확인 blob 129cbe620baf8e24873ac6042085872ea427e84f, 보고 일치. 공식 포털/원본/코드/운영 독립 재검증 없음.
+CT028/039/043 유지. SHP 15146864/VWorld30335 포털 KOGL4 표시 보고, 20250814 포털 vs 202611 README 버전 차이, 실제 원본/허락 미확인. IP P0 긴급 감사 승인, 원본/파생 SVG/공개 이력/운영 노출/정확한 버전/별도 허락 확인. 신규 가공/공개/적용 확대 보류, 기존 노출 긴급 검토 및 사용자 승인 하에 제한/대체, 위반 확정 및 무단 삭제 금지. 안양15150142 42건 제한없음 표시는 데이터셋 수준 출처 보고, 개별 좌표 정확성/권리 독립 확정 아님. Kakao/공공/중심점/SVG 분리, Kakao 영구 저장 확대 보류.
+RTMS 기본15126469 상세15126468 rent15126474, 공식 HWP 단위 미확인 P0 유지, 기술문서 확보 승인, 기존 운영 노출 안전 패치 별도. #17 complete 의미 raw/accepted/excluded QA 필요. RONE base weekly20260706 monthly202606 Jevons 보고 수용, 실제 관측주/전세 ID/권리 미확인, 인증 조회는 공식 조건 및 승인된 키 경로 확인 후, 키 노출 금지, apply 금지. 기준시점과 관측주 분리.
+16 codes 0/16, 공식 첨부 확보 승인, 역사 법률 분류 AUC. 서울25 fixture 11/14 sale 1/24 rent 157 zones24 Gangbuk null, parent auction, article not official, source URLs/method/date/series missing. Court16/25 general jurisdiction only, specific auction AUC. No new release. 원본 해시/다운로드 이력/commit pin 후속. MAP/IP/AUC/INT 협업 다음 ㅂㅂ에 통합, Claude 대기 유지. 보고 3/9 접수. 코드/설정/배포/병합 변경 없음.
