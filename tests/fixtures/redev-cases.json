@@ -1,0 +1,19 @@
+{
+  "_note": "정비사업 화면 연결 확인 사례 (REDEV-DEV-003). raw는 화면 입력칸 값(문자열), expect는 analyze 결과. 금액 단위 만원. 기대값은 main 05bbdf6 rdCalcRun 실행값.",
+  "base": { "price": "70000", "appr": "50000", "ratio": "100", "sale": "60000", "after": "100000", "years": "5", "rate": "4.5" },
+  "cases": [
+    { "name": "기본", "raw": {}, "yearsFromUser": true, "expect": { "status": "full", "rights": 50000, "share": 10000, "gainRounded": 2678, "lateRounded": -3738 } },
+    { "name": "환급", "raw": { "sale": "40000" }, "yearsFromUser": true, "expect": { "status": "full", "share": -10000, "gainRounded": 22678 } },
+    { "name": "0년", "raw": { "years": "0" }, "yearsFromUser": true, "expect": { "status": "full", "carry": 0 } },
+    { "name": "기간 빈칸(자동 입력 없음)", "raw": { "years": "" }, "yearsFromUser": false, "expect": { "status": "core-only", "missing": ["years", "stage"] } },
+    { "name": "단계 평균으로 채워진 기간은 쓰지 않음", "raw": { "years": "11" }, "yearsFromUser": false, "stageId": "union", "expect": { "status": "core-only", "missing": ["years"] } },
+    { "name": "금리 빈칸", "raw": { "rate": "" }, "yearsFromUser": true, "expect": { "status": "core-only", "missing": ["rate"] } },
+    { "name": "금리 0", "raw": { "rate": "0" }, "yearsFromUser": true, "expect": { "status": "full", "carry": 0 } },
+    { "name": "음수 금리", "raw": { "rate": "-20" }, "yearsFromUser": true, "expect": { "status": "invalid", "errorKeys": ["rate"] } },
+    { "name": "지수 표기", "raw": { "price": "1e5" }, "yearsFromUser": true, "expect": { "status": "invalid", "errorKeys": ["price"] } },
+    { "name": "badInput(화면에서 NaN으로 넘김)", "raw": { "rate": null, "_rateNaN": true }, "yearsFromUser": true, "expect": { "status": "invalid", "errorKeys": ["rate"] } },
+    { "name": "비례율 0", "raw": { "ratio": "0" }, "yearsFromUser": true, "expect": { "status": "invalid", "errorKeys": ["ratio"] } },
+    { "name": "비례율 빈칸", "raw": { "ratio": "" }, "yearsFromUser": true, "expect": { "status": "need-core", "missing": ["ratio"] } },
+    { "name": "금액 50억 초과", "raw": { "price": "999999999" }, "yearsFromUser": true, "expect": { "status": "invalid", "errorKeys": ["price"] } }
+  ]
+}
