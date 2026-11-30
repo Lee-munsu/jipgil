@@ -1,0 +1,2 @@
+# CT-061 SEO 공유 개인정보 설계 초안
+CT029/038/052/054 유지. 공개 검증 콘텐츠와 개인 분석 분리. /region /guide /glossary /policy /redevelopment /calculator 경로 후보, /my 개인 영역 검색 제외. robots/noindex 접근제어 아님. P0 권리/개인정보/접근제어, P1 title description canonical sitemap 모바일 출처 갱신일, P2 검색 등록, P3 개선. 공유 allowlist 공개 지역/통계/콘텐츠만, query/hash/OG/log/analytics 개인 입력 금지. storage-core 기존 삭제 규격 재사용. KPI 첫 완료/문제 해결/기능 완료/오류/재방문/공유/검색/전환, 분모 기간 중복 기준 미확정. QA 후보 URL/query/hash·공유·OG·로그·외부전송·sitemap·비인가 Preview·직접 API·삭제 재생성·권리·모바일·환경 분리, SEC 기존 QA12 대조. 검색 공식 요구사항 재검증 전, 등록/분석 설치/수집/광고 금지.
