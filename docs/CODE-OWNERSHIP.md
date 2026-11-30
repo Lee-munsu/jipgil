@@ -4,6 +4,8 @@
 - 기준: 열린 PR을 모두 합친 상태(main `05bbdf6` + #2·#1·#4·#6·#5·#8·#11·#12, index.html 1,466줄). 줄 번호는 대략이며 PR 병합 뒤 바뀌어요.
 - 상태: **설계안(코드 변경 없음)**. 소유권 확정과 공통 코드 변경 승인은 컨트롤타워가 해요.
 - **CT-013 결정 반영(2026-11-30)**: 정비사업 전용 영역 = 정비사업 개발실(REDEV), 지도 엔진·좌표·공간 데이터 = 탐색·지도(MAP), 정비사업 의미 해석·사업성 = REDEV, `jg-mode` = 공통 UI 설정(INT), `invest.json` = 호환 유지하며 단계적 분리, `bankLim` 구조 이동과 계산 규칙 변경은 별도 PR, 경락대출 상한 기준 변경은 공식 근거 확인 전 보류.
+- **CT-017 결정 반영(2026-11-30, CT-021)**: 책임 경계·공통 index 작업 슬롯 0~8(6절), worker/ 최종 통합 INT·전문 구현 MAP, prices.json 단일 작성자 MAP, 공통 숫자 형식(INT)과 분야별 허용 범위(각 개발실) 분리, 새 저장 키 등록·버전·삭제 범주·초기화 훅(PR #22).
+- **최신 이름 기준(CT-021 재집계)**: 시험 병합 main `05bbdf6` + #4 `e0d64a8` + #6 `cb08c62` + #21 `1ab8b02` + #5 `1ee5807` + #20 `a366b30` → index.html 1,506줄, **최상위 이름 206개**(main만 167개). 이름별 소유는 기계가 읽는 표 **`tools/ownership-map.json`**이 기준이고, 이 문서의 표는 설명용이에요. `tests/ownership.test.mjs`가 미등록·두 번 선언을 **경고**로 알려요(QA-003에서 지적된 70개 누락 → 0개).
 - 원칙: 전면 재작성 금지, **구조 이동 PR과 기능 변경 PR은 따로**, 한 PR에 한 영역.
 
 ## 1. 개발실과 약칭
@@ -54,6 +56,8 @@
 | AUC | 978~1171 | `auGuide` `auTrend` `auRule` `auBid` `auBidRun` `auRight*` `AR_*` `auTenantIn` `auBranch` `smallTier` `myRate` `auRate` `auCourts` `auStat` `auLocal` + 전용 click·input 처리기 |
 | MAP | 1172~1262 | 실거래가 `API` `loadConfig` `liveStats` `liveRent`, `naverCard`, `priceSec` `dvRows`, 시세 지도 `PM` `pmLoad` `pmCard` `pmDraw` `pmInfo` + 전용 click·keydown |
 
+이 표에 없는 이름(예: `numIn` `loanAsm` `saveInputs` HOME, `auRightRun` `AR_*` AUC, `pmVals` MAP, `setFold` `dockOn` `pgName` INT)까지 **206개 전부의 분야는 `tools/ownership-map.json`**에 있어요. 섞인 경우 메모(`notes`): `getMode`·`setMode`·`auMode`·`auSetMode` → INT(jg-mode, S6 통합), `annuity`·`bankLim`·`taxPct`·`wm`·`parseWon` → INT, `hpGuess`·`afterPrice`·`marketPrice` → MAP, `rdMap`·`rdMapRun` 엔진 MAP / `zdetRun` 해석 REDEV, `numIn`은 HOME(여러 영역이 쓰면 S4 공통 도우미로).
+
 ### 2-3. 전역 상태와 저장 키
 
 | 이름 | 종류 | 소유 | 쓰는 곳 |
@@ -67,28 +71,32 @@
 | `CKS` `CKSAVE` | 체크리스트 | HOME | |
 | `jg-theme` `jg-profile` `jg-fold` | localStorage | INT | |
 | `jg-mode` | localStorage (쉽게/자세히) | **INT(공통 UI 설정, CT-013 확정)** | HOME·AUC 함께 씀. 값 `easy`·`pro` 유지 |
-| `jg-inputs` `jg-score` `jg-ck`(이력) `jg-ck2` | localStorage | HOME | |
+| `jg-inputs` `jg-score` `jg-ck`(이력) `jg-ck2`(지난 계약 `archive` 포함) `jg-ck2.bak`(손상 원본 백업, #21) | localStorage | HOME | 삭제 범주 record·personal, 초기화 훅 HOME(PR #22) |
 | `jg-aurate` | localStorage | AUC | |
 
-새 저장 키는 `jg-<영역>-<이름>`으로 만들고, 형식에 버전을 넣고(`schemaVersion`), 이 표에 먼저 올려요. 저장한 개인정보를 지우는 기능(QA-001 P1-6)은 INT가 공통으로 만들 대상이에요.
+새 저장 키는 `jg-<영역>-<이름>`으로 만들고, 형식에 버전을 넣고(`schemaVersion`), **같은 PR에서** 이 표와 `lib/storage-core.js` `KEYS`(삭제 범주 personal·record·setting, `REGISTRY_VERSION` 올림)에 올리고, 메모리 상태를 비우는 초기화 훅을 등록해요(PR #22 `docs/DEV-ENV-CT013.md` 3-2-2). HOME의 '새 계약 시작'(계약 초기화)은 HOME 기능이고 공통 전체 삭제와 별개예요(CT-017).
 
 ## 3. index.html 밖의 파일
 
 | 파일 | 소유 | 비고 |
 |---|---|---|
 | `lib/home-core.js` | HOME | |
-| `lib/finance-core.js` | INT | HOME·AUC가 사용 |
-| `lib/auction-core.js`(예정) | AUC | `AUC` 구간을 옮길 곳 |
+| `lib/finance-core.js` | INT | 공통 금융·세금·규제 스키마. HOME·AUC가 사용, HOME은 근거·문구 기여 |
+| `lib/storage-core.js` | INT | 저장 키 목록·삭제·초기화 훅(PR #22) |
+| `lib/redev-core.js` | REDEV | PR #16. 화면 연결은 슬롯 3 |
+| `lib/auction-core.js`(예정) | AUC | `AUC` 구간을 옮길 곳(S3, 경매 자료·권리·입찰 포함) |
 | `lib/shared-data.js`(예정) | INT | 공통 데이터 어댑터. 지도·공간 자료 규격은 MAP과 공동 |
 | `data/policies.json` `fraud.json` | HOME | |
 | `data/loanrules.json` | INT(규제 항목 `regulations[]`·기한·검증 상태, DEV-004 PR #19) · HOME(주거 화면 문구 `note`) | 규제 수치 변경은 INT, HOME 검증(HOME-004 방식) 결과를 반영 |
 | `data/invest.json` | AUC(`auction`) · REDEV(그 밖의 정비사업 칸) | **CT-013: 호환 유지하며 단계적 분리** — ① 지금 키는 그대로 두고 새 파일(`data/auction.json`·`data/redev.json`) 추가 ② 화면이 새 파일을 먼저 읽고 없으면 `invest.json`(어댑터 1곳) ③ 모든 사용처 이전·테스트 뒤 `invest.json`에서 해당 키 제거(별도 PR) |
-| `data/prices.json` `pricemap.json` `zones/` | MAP | 경계·좌표·파일 구조는 MAP, 구역 단계·이름·출처 내용(`tools/zones_src.json`, 단계 판정)은 REDEV |
+| `data/prices.json` | **MAP 단일 작성자**(CT-017) | 지역 통계·실거래 표시. 다른 개발실은 읽기만 |
+| `data/pricemap.json` `zones/` | MAP | 경계·좌표·파일 구조는 MAP, 구역 단계·이름·출처 내용(`tools/zones_src.json`, 단계 판정)은 REDEV |
 | `data/regions.json` `sources.json` `glossary.json` `changelog.json` `config.json` | INT | 영역별 내용 추가는 해당 개발실이 PR |
-| `worker/` | INT | 실거래가 표시 요구는 MAP |
+| `worker/` | **최종 통합 INT · 전문 구현 MAP**(#17) + INT 리뷰 | 운영 배포는 별도 승인(CT-017). 호출량 보호 유지 |
 | `tools/` (`zones_build.py` `pricemap_build.py` `raw/`) | MAP | |
-| `tests/*.test.mjs` | 해당 영역 (`auction-calc`→AUC, `home-*`→HOME, `finance-core` `data-integrity` `worker`→INT) | |
-| `tests/e2e/common.py` `smoke.py` `features.py` `baseline.json`, `.github/workflows/` | INT | 영역별 화면 테스트 `tests/e2e/<영역>_dom.py`는 각 개발실(CI가 자동 실행) |
+| `tests/*.test.mjs` | 해당 영역 (`auction-calc`→AUC, `home-*`→HOME, `redev-*`→REDEV, `finance-core` `regulations` `storage-core` `data-integrity` `worker` `ci-workflow` `ownership`→INT) | |
+| `tools/top-names.mjs` `tools/ownership-map.json` | INT(표의 분야별 칸은 각 개발실이 자기 이름을 등록) | 최상위 이름 소유 표 |
+| `tests/e2e/common.py` `smoke.py` `features.py` `baseline.json` `common_ui_dom.py`, `.github/workflows/` | INT | 영역별 화면 테스트 `tests/e2e/<영역>_dom.py`는 각 개발실(CI가 자동 실행, 0개면 CI 실패) |
 | `docs/` | 문서 이름의 영역. `INTEGRATION-PLAN.md` `CODE-OWNERSHIP.md` `FINANCE-DATA-SPEC.md`는 INT | |
 
 ## 4. 고칠 때 규칙
@@ -130,4 +138,21 @@
 | 4 | `invest.json` = 호환 유지하며 단계적 분리(3절 순서) | CT-013 |
 | 5 | `bankLim` 구조 이동(S5a)과 계산 규칙 변경(S5b)은 별도 PR, 경락대출 상한 변경은 공식 근거 전 보류 | CT-013 |
 
-남은 결정: 공통 index.html 작업 순서(S1·S2, U1·U2 수정, 규제 안내 연결, 개인정보 삭제) — CT 승인 필요.
+| 6 | 책임 경계: INT 공통 index 조립·전역 상태/이벤트/CSS·공통 UI/저장소/금융/세금/규제 스키마·데이터 어댑터·CI·배포 / HOME 주거·계약·체크리스트·home-core / REDEV redev-core·단계·사업성·양도 해석 / AUC 권리·입찰·auction-core·경매 자료 / MAP 지도 엔진·좌표/경계·실거래 표시·지역 통계·prices.json 단일 작성자 | CT-017 |
+| 7 | 공통 데이터 소유와 분야별 내용 기여 구분(loanrules: INT 소유, HOME 근거·문구 기여) | CT-017 |
+| 8 | `jg-mode` INT, easy/pro와 HOME·AUC 기존 동작 보존 | CT-017 |
+| 9 | 경매 담보 인정가액·가격 상한은 공식 상품 근거 확인 전 확정 금지, 보수적 추정은 명시적 조건에서만 | CT-017 |
+| 10 | 193개 목록은 과거 기준 → 최신 재집계(206개, `tools/ownership-map.json`). 누락·중복 **경고 → 고의 고장 시험 → 안정화 후 필수 검사 승인** 순서 | CT-017 · CT-021 |
+
+### 6-1. 공통 index 작업 슬롯 (CT-017) — 한 번에 한 슬롯만
+| 슬롯 | 내용 | 상태(2026-11-30) |
+|---|---|---|
+| 0 | #11 DOM 0건 실패, #12 유효기간 보완(독립 파일) | **완료 — CT-021**(#11 `da24e0f`…, #12 `df73a3c`) |
+| 1 | U2 투명 프로필 잔류 최소 수정 | 대기(수정안 PR #22 문서 4-1절) |
+| 2 | 규제 UI(#12/#19 인터페이스, 기간·규칙 분리 반영) | 대기, #19 `f503c16` 규칙 분리 완료 |
+| 3 | REDEV P0 화면 연결(#16) | 대기 |
+| 4 | U1 가림 0·안전 여백·44px 원형 조작 영역 | 대기 |
+| 5 | 개인정보 UI(#22 모듈·훅) | 대기, 훅 규격 확정 `dc7861e` |
+| 6 | S1·S2(최신 index 기준, `ownership.test` 경고 → 필수) | 대기 |
+| 7 | S3~S8 | 독립 파일 준비만 |
+| 8 | 메뉴 B·지역 카드 공통 연결 | 위 게이트 뒤 |
