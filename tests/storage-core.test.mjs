@@ -110,3 +110,19 @@ test('훅 등록 규칙과 키 목록 버전', () => {
   for (const d of S.KEYS) assert.ok(S.AREAS.includes(d.owner) && S.KINDS.includes(d.kind), d.key);
   assert.equal(new Set(S.KEYS.map((d) => d.key)).size, S.KEYS.length);
 });
+
+test('구버전 탭 재생성 재확인(recheck): 값은 돌려주지 않고 키·분야만', () => {
+  const st = mem(FULL);
+  const r = S.resetAll(st);
+  assert.equal(S.recheck(st, r.removed).ok, true);
+  st.setItem('jg-ck2', '{"secret":"집주인 이름"}');                 // 예전 코드 탭이 다시 저장
+  const c = S.recheck(st, r.removed);
+  assert.deepEqual(c, { ok: false, regenerated: ['jg-ck2'], owners: ['HOME'] });
+  assert.ok(!JSON.stringify(c).includes('집주인'));
+});
+
+test('관심 저장(saved) 범주는 기본 삭제에서 빠져요', () => {
+  assert.ok(S.KINDS.includes('saved'));
+  assert.equal(S.clearKeys(mem(FULL), ['saved']).ok, true);         // 지금 등록 키 없음 → 지울 것 없음
+  assert.ok(!S.KEYS.some((d) => d.kind === 'saved'));
+});
