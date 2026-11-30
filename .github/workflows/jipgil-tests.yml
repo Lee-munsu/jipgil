@@ -69,8 +69,12 @@ jobs:
           : > dom.txt
           shopt -s nullglob
           # 앞쪽 파일이 실패해도 놓치지 않게 결과를 모아서 마지막에 실패 처리(QA-002 P1)
+          files=(tests/e2e/*_dom.py)
+          # 0개면 실패(이름을 잘못 바꿔 아무것도 안 돌았는데 통과로 보이는 것을 막아요 — QA-003 P2)
+          if [ ${#files[@]} -eq 0 ]; then echo "::error::tests/e2e/*_dom.py 가 0개예요. 영역 화면 테스트가 하나도 실행되지 않았어요." | tee -a dom.txt; exit 1; fi
+          echo "영역 화면 테스트 ${#files[@]}개: ${files[*]}" | tee -a dom.txt
           rc=0
-          for f in tests/e2e/*_dom.py; do echo "## $f" | tee -a dom.txt; python "$f" 2>&1 | tee -a dom.txt || rc=1; done
+          for f in "${files[@]}"; do echo "## $f" | tee -a dom.txt; python "$f" 2>&1 | tee -a dom.txt || rc=1; done
           exit $rc
       - name: Summary
         if: always()
