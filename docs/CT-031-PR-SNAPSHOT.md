@@ -1,0 +1,10 @@
+# CT-031 PR snapshot — 2026-11-30
+Interim observation, not completion or merge approval. GitHub open pulls and selected file lists, recent 50 Actions runs checked. main 05bbdf62a25d1d62955a8b208470173725831bca unchanged, protected=false. 22 open, 9 draft, 13 non-draft.
+## Heads observed (short SHA)
+#1 b7d53d1; #2 abe70e4; #4 e0d64a8; #5 1ee5807; #6 cb08c62; #7 a04a59f; #8 9b5b81c; #9 9bd203f; #10 18fbf53 (before this document); #11 18d1ec3; #12 df73a3c; #14 062ec64; #15 6aabd8d; #16 b167250; #17 071cd6c; #18 4d2b5ff; #19 f503c16; #20 a1338ef; #21 1ab8b02; #22 6b1a8f5; #23 dfe8fc0; #24 6b8bfda.
+## New/changed scope
+#11 CI workflow and tests including ci-workflow.test.mjs and failure fixtures; #12 finance core/spec/tests; #14 ownership docs/map/test; #17 Worker and guard tests; #19 loanrules/finance-core/spec/tests; #20 index auction changes/invest data/tests/core plan; #22 storage core/tests and environment docs; #23 draft base dev/map/MAP-DEV-002 (#18), region-card.js, Seoul fixture, live stats/rent fixtures, display tests/build scripts/docs, no index/prices; #24 draft base main, UX criteria/baseline/draft metrics script only. File lists are PR-wide, not incremental diff; no semantic verification. #16/#21 heads unchanged, not evidence of inactivity.
+## CI
+Recent runs exact heads #11 18d1ec3 in_progress 46358804617; #14 062ec64 in_progress 46357926318; #22 6b1a8f5 pending 46358895248. No matching runs for other selected heads in recent 50 results, not proof no tests. No pass claim. Prior QA evidence must not be transferred to changed heads.
+## CT decision
+Keep CT016/017 dependency and index slots. #23 depends on #18 branch but independent fixture review possible; do not authorize R-ONE apply or live deploy. #24 docs only review, no runtime metrics adoption yet. Prioritize #11 CI, #12/#19 regulation, #20 auction, #17/#22 security after stable reports. Check latest exact SHA, actual test counts, independent QA, main trial and deployment linkage before approval. No new assignments until requested. No merge, settings change, live service check or test execution. Recheck after reports.
