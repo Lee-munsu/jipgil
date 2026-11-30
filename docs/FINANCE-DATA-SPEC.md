@@ -33,11 +33,11 @@
 | `id` | ✅ | 고유. 이름이 바뀌어도 유지 |
 | `productType` | ✅ | `mortgage`, `jeonse_loan`, `auction_balance`, `relocation`(이주비), `policy_*` 등 |
 | `unit` | ✅ | `annual_pct`만 |
-| `ratePct` | ✅ | 0~30, 모르면 `null`(0 금지) |
+| `ratePct` | ✅ | **숫자** 0~30, 모르면 `null`(0 금지). 문자열(`"4.2"`)은 자료 오류 → `invalid`(`data-rate-not-number`) |
 | `baseMonth` | ✅ | 통계 기준월 `YYYY-MM` |
 | `publishedAt` · `retrievedAt` | 권장 | 공표일·수집일 `YYYY-MM-DD` |
-| `effectiveFrom` | 선택 | 이 날부터 사용(한국 날짜). 그 전이면 `not-yet` |
-| `validUntil` | ✅ (v0.1.1) | 이 값을 써도 되는 마지막 날(한국 날짜). **키가 없으면 오류**(빠뜨림), 형식 오류도 오류, 지나면 자동값 사용 중지 |
+| `effectiveFrom` | 선택 | 이 날부터 사용(한국 날짜). 그 전이면 `not-yet`. **`validUntil`보다 늦으면 모순 → `invalid`**(검사 오류 `effectiveFrom>validUntil`) |
+| `validUntil` | ✅ (v0.1.1) | 이 값을 써도 되는 마지막 날(한국 날짜). **키가 없으면 오류**(빠뜨림), 형식 오류도 오류, **금리는 `null`(기한 없음) 불가 → 검사 오류 `validUntil-null`**(`resolveRate`도 막음), 지나면 자동값 사용 중지 |
 | `verification_status` | ✅ | `verified` / `unverified` / `stale` |
 | `sourceId` | ✅ | `sources`에 있어야 함 |
 | `substitute` · `substituteNote` | 대체 시 ✅ | 다른 유형의 금리로 대신할 때(예: 경락잔금 → 일반 주담대) 사유 필수, 화면에 "유형 불일치" 표시 |
@@ -48,7 +48,8 @@
 시험용 예시: `tests/fixtures/finance-rates.sample.json` (`"sample": true`, 가상 값 — 실제 금리 아님).
 
 ## 3. 금리 고르기 (`resolveRate`)
-- 금리 값은 숫자 또는 `"4.5"` 같은 10진 문자열만. `null`·빈칸·공백 → **missing(0%가 아님)**, `true/false`·`"0x5"`·`"1e1"`·범위 밖 → invalid. 명시적 `0`은 0%
+- **직접 입력(`manual`)** 금리 값은 숫자 또는 `"4.5"` 같은 10진 문자열만(화면 입력칸은 문자열). **자료(`entry.ratePct`)는 숫자만** — 문자열·불리언은 `invalid`, 범위 밖은 `invalid`(`data-rate-out-of-range`), `null`·없음만 `missing`.
+- 직접 입력: `null`·빈칸·공백 → **missing(0%가 아님)**, `true/false`·`"0x5"`·`"1e1"`·범위 밖 → invalid. 명시적 `0`은 0%
 - `manual`(사용자 직접 입력)이 있으면 **그대로 사용, 자동값으로 덮어쓰지 않음**. 직접 입력 모드에서 칸이 비면 missing
 - `auto`: **운영 가능한 자료만** 적용 — `verification_status: verified` + 시험용 아님(`sample` 아님) + 출처 `license_status: allowed` + 기한 `active`. 아니면 `blocked`(또는 `expired`), 금리 `null`, 참고값은 `candidatePct`로만
 - 보수 가산 `scenarioBumpPp`는 0~5pp, 가산 뒤 금리가 30%를 넘으면 invalid

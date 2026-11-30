@@ -148,7 +148,7 @@ test('보수(가상) 금리: 가산 범위 0~5pp, 적용 뒤 30% 넘으면 inval
   assert.equal(F.resolveRate({ entry: M, dataset: PROD, mode: 'conservative', scenarioBumpPp: 2, today: T }).ratePct, 6.1);
   for (const bp of [-1, 6, NaN, '1', true]) assert.equal(F.resolveRate({ entry: M, dataset: PROD, mode: 'conservative', scenarioBumpPp: bp, today: T }).status, 'invalid', String(bp));
   assert.equal(F.resolveRate({ entry: { ...M, ratePct: 29 }, dataset: PROD, mode: 'conservative', scenarioBumpPp: 2, today: T }).status, 'invalid');
-  assert.equal(F.resolveRate({ entry: { ...M, ratePct: '4.1' }, dataset: PROD, today: T }).status, 'missing');   // 자료의 금리는 숫자형만
+  assert.equal(F.resolveRate({ entry: { ...M, ratePct: '4.1' }, dataset: PROD, today: T }).status, 'invalid');   // 자료의 금리는 숫자형만 — 문자열은 자료 오류(QA-003, 예전 missing)
   assert.equal(F.resolveRate({ entry: { ...M, ratePct: null }, dataset: PROD, today: T }).ratePct, null);
   const sub = F.resolveRate({ entry: { ...sample.rates[1], verification_status: 'verified' }, dataset: PROD, today: T });
   assert.ok(sub.warnings.some((w) => w.startsWith('substitute')));                                    // 대체(유형 불일치) 표시
@@ -318,4 +318,44 @@ test('자료 검사: 그 밖의 형식 오류', () => {
   assert.equal(F.validateFinanceData(null).ok, false);
   assert.equal(F.validateFinanceData({ ...sample, schemaVersion: 2 }, T).ok, false);
   assert.ok(F.validateFinanceData({ ...sample, rates: [{ ...sample.rates[0], ratePct: null }] }, T).ok, 'ratePct null(모름)은 허용');
+});
+
+// ---------- QA-003 P2 보완 (CT-021) ----------
+test('QA-003: 시작일이 종료일보다 늦으면 not-yet이 아니라 invalid', () => {
+  const bad = { effectiveFrom: '2027-01-01', validUntil: '2026-06-30' };
+  for (const t of ['2026-01-01', '2026-11-30', '2027-06-01']) assert.equal(F.validityStatus(bad, t), 'invalid', t);
+  assert.equal(F.validityStatus({ effectiveFrom: '2026-12-01', validUntil: '2026-12-01' }, '2026-11-30'), 'not-yet');   // 같은 날은 정상
+  assert.equal(F.validityStatus({ effectiveFrom: '2026-12-01', validUntil: '2026-12-01' }, '2026-12-01'), 'active');
+  assert.equal(F.validityStatus({ effectiveFrom: '2026-12-01', validUntil: null }, '2026-11-30'), 'not-yet');       // 종료일 없음은 역전 아님
+  assert.equal(F.regulationStatus({ ...bad, verification_status: 'verified' }, '2026-11-30'), 'invalid');
+  const ds = JSON.parse(JSON.stringify(sample));
+  ds.rates[0] = { ...ds.rates[0], effectiveFrom: '2027-01-01', validUntil: '2026-06-30' };
+  const v = F.validateFinanceData(ds, T);
+  assert.ok(v.errors.some((e) => e.endsWith('effectiveFrom>validUntil')), v.errors.join());
+  assert.equal(v.ok, false);
+});
+
+test('QA-003: 금리 validUntil:null 은 resolveRate와 validateFinanceData가 같은 판정(오류)', () => {
+  const ds = JSON.parse(JSON.stringify(sample));
+  ds.rates[0] = { ...ds.rates[0], validUntil: null };
+  const v = F.validateFinanceData(ds, T);
+  assert.ok(v.errors.some((e) => e.endsWith('validUntil-null')), v.errors.join());
+  assert.equal(v.operational, false);
+  assert.notEqual(F.resolveRate({ entry: ds.rates[0], dataset: ds, today: T }).status, 'ok');
+  // 규제는 null(기한 없음 명시)을 허용 — 한시 여부·검증은 regulations 검사(PR #19)에서
+  const g = JSON.parse(JSON.stringify(sample));
+  g.regulations = [{ id: 'r1', validUntil: null, verification_status: 'verified', sourceId: Object.keys(g.sources)[0] }];
+  assert.ok(!F.validateFinanceData(g, T).errors.some((e) => e.includes('r1')));
+});
+
+test('QA-003: 자료 금리가 문자열이면 missing이 아니라 invalid(자료 오류 진단)', () => {
+  const r = F.resolveRate({ entry: { ...M, ratePct: '4.2' }, dataset: PROD, today: T });
+  assert.equal(r.status, 'invalid'); assert.equal(r.ratePct, null); assert.deepEqual(r.warnings, ['data-rate-not-number']);
+  for (const bad of [true, {}, [4.2]]) assert.equal(F.resolveRate({ entry: { ...M, ratePct: bad }, dataset: PROD, today: T }).status, 'invalid');
+  for (const bad of [NaN, -1, 31, Infinity]) assert.deepEqual(F.resolveRate({ entry: { ...M, ratePct: bad }, dataset: PROD, today: T }).warnings, ['data-rate-out-of-range']);
+  for (const none of [null, undefined]) assert.equal(F.resolveRate({ entry: { ...M, ratePct: none }, dataset: PROD, today: T }).status, 'missing');
+  assert.equal(F.resolveRate({ dataset: PROD, today: T }).status, 'missing');
+  assert.equal(F.resolveRate({ entry: { ...M, ratePct: 0 }, dataset: PROD, today: T }).status, 'ok');   // 명시적 0%는 그대로
+  // 직접 입력은 지금처럼 문자열 "4.2" 허용(화면 입력칸은 문자열)
+  assert.equal(F.resolveRate({ manual: '4.2' }).ratePct, 4.2);
 });
