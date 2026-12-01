@@ -67,3 +67,16 @@ CT 브랜치 기존 17개 문서 이름 확인, 이 색인 추가 후 18개. 다
 - [IP001](https://github.com/Lee-munsu/jipgil/tree/audit/ip/IP-001/docs/ip) 3개 문서 존재 확인 CT053
 - [BIZ001](https://github.com/Lee-munsu/jipgil/tree/audit/biz/BIZ-001/docs/biz) 3개 문서 존재 확인 CT054
 외부 브랜치 전체 재조회/본문 전수 검증 없음. CT056 main05bbdf6, #8 9b5b81c, #11 6aa50a2 기준, 최신 상태는 병합 직전 재조회. 색인 갱신만, 코드/설정/배포/병합 없음.
+
+## CT-076 갱신 (2026-12-01)
+디렉터리 직접 조회 47개 파일(CT057 대비 +7). DESIGN_SYSTEM v0.4 참조(CT063). 기존 역사 기록 유지.
+| 신규 문서 | 역할 |
+|---|---|
+| [CT-058-PREVIEW-CHECK.md](CT-058-PREVIEW-CHECK.md) | 테스트 기록 |
+| [CT-058-PREVIEW-RESULT.md](CT-058-PREVIEW-RESULT.md) | 자동배포/Preview 제한 시점 증거 |
+| [CT-059-UNKNOWN-REGISTER.md](CT-059-UNKNOWN-REGISTER.md) | 미확인 관리 |
+| [CT-060-ROI-CONTRACT.md](CT-060-ROI-CONTRACT.md) | 공통 ROI 설계 |
+| [CT-061-SEO-PRIVACY.md](CT-061-SEO-PRIVACY.md) | 공개/개인정보 설계 |
+| [CT-062-RELEASE-ROADMAP.md](CT-062-RELEASE-ROADMAP.md) | 조건 기반 출시 계획 |
+| [CT-071-R1-CONSOLIDATED-REVIEW.md](CT-071-R1-CONSOLIDATED-REVIEW.md) | 7개 부서 부분 승인 통합 |
+최신 공통 읽기 순서에 CT059/071 추가. INT/QA CT060/061/056/047, UX DESIGN_SYSTEM v0.4/061, BIZ CT062/071 추가. CT072 후속 배분은 대화 기록, CT073 운영 조회 보류, CT074 PR 재조회, CT075 QA 관리 설계는 대화 기록(개별 파일 존재 단정 금지). CT071의 85건은 후보 단순합이며 상세 및 실행 미완료. GPT 대체 개발은 기존 소유권/슬롯/승인 준수. 외부 브랜치 전수 재검증 없음. 문서 색인만 갱신.
