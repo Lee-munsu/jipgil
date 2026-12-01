@@ -1,0 +1,103 @@
+# 집길 자동 테스트 (DEV-002 M1)
+# - 외부 API·비밀키 없이 돌아가요. 그래서 모든 PR에서 안전하게 실행돼요(포크 PR 포함).
+# - 경로 필터를 두지 않아요: 필수 검사로 지정했을 때 문서만 바꾼 PR이 "검사 대기"로 막히지 않게.
+# - 병합 차단은 마지막 'jipgil-tests (all)' 하나만 필수 검사로 지정하면 돼요(docs/INTEGRATION-PLAN.md 8절).
+# - 실제 API 연결 테스트는 jipgil-live-api.yml(수동 실행)로 분리했어요.
+name: Jipgil tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jipgil-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  unit:
+    name: unit (${{ matrix.tz }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        tz: [UTC, Asia/Seoul]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Node unit tests (TZ=${{ matrix.tz }})
+        env:
+          TZ: ${{ matrix.tz }}
+        run: node --test tests/*.test.mjs
+
+  e2e:
+    name: e2e (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright + Korean fonts
+        run: |
+          pip install playwright==1.63.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+      - name: Start local server
+        run: |
+          python -m http.server 8765 >/dev/null 2>&1 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8765/index.html >/dev/null && break; sleep 0.5; done
+      - name: Smoke (11 scenarios × light/dark × 360/1280px)
+        run: python tests/e2e/smoke.py 2>&1 | tee smoke.txt
+        shell: bash -o pipefail {0}
+      - name: Feature regression (calculators, maps, storage, mocked API)
+        if: always()
+        run: python tests/e2e/features.py 2>&1 | tee features.txt
+        shell: bash -o pipefail {0}
+      - name: Area DOM tests (tests/e2e/*_dom.py — 경매·체크리스트 등 영역별)
+        if: always()
+        shell: bash -o pipefail {0}
+        run: |
+          : > dom.txt
+          shopt -s nullglob
+          # 앞쪽 파일이 실패해도 놓치지 않게 결과를 모아서 마지막에 실패 처리(QA-002 P1)
+          files=(tests/e2e/*_dom.py)
+          # 0개면 실패(이름을 잘못 바꿔 아무것도 안 돌았는데 통과로 보이는 것을 막아요 — QA-003 P2)
+          if [ ${#files[@]} -eq 0 ]; then echo "::error::tests/e2e/*_dom.py 가 0개예요. 영역 화면 테스트가 하나도 실행되지 않았어요." | tee -a dom.txt; exit 1; fi
+          echo "영역 화면 테스트 ${#files[@]}개: ${files[*]}" | tee -a dom.txt
+          rc=0
+          for f in "${files[@]}"; do echo "## $f" | tee -a dom.txt; python "$f" 2>&1 | tee -a dom.txt || rc=1; done
+          exit $rc
+      - name: Summary
+        if: always()
+        run: |
+          { echo '### e2e 결과'; echo '```'; tail -n 60 smoke.txt features.txt dom.txt 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-report
+          path: |
+            smoke.txt
+            features.txt
+            dom.txt
+          retention-days: 7
+
+  all:
+    name: jipgil-tests (all)
+    needs: [unit, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require every job to pass
+        run: |
+          echo "unit=${{ needs.unit.result }} e2e=${{ needs.e2e.result }}"
+          test "${{ needs.unit.result }}" = success && test "${{ needs.e2e.result }}" = success

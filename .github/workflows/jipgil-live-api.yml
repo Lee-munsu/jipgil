@@ -1,0 +1,27 @@
+# 집길 실제 API 연결 테스트 (DEV-002) — 수동 실행만. PR 필수 검사에 넣지 않아요.
+# 공개된 실거래가 서버(Worker) 주소만 부르고, 비밀키는 쓰지 않아요(키는 Worker 안에만 있음).
+# 공공데이터포털·카카오 키를 직접 쓰는 기존 시험(jipgil-public-data-smoke.yml, jipgil-kakao-smoke.yml)은 그대로 둬요.
+name: Jipgil live API check
+on:
+  workflow_dispatch:
+    inputs:
+      lawd:
+        description: '시군구 코드 5자리 (기본 11440 마포구)'
+        default: '11440'
+        required: false
+permissions:
+  contents: read
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Call jipgil-api Worker (3 requests)
+        env:
+          LAWD: ${{ inputs.lawd }}
+        run: |
+          [[ "$LAWD" =~ ^[0-9]{5}$ ]] || { echo "lawd는 5자리 숫자"; exit 1; }
+          python3 tests/live/worker_live.py --lawd "$LAWD"
