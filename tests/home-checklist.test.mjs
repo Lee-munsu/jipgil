@@ -129,7 +129,7 @@ test('손상된 v2: 예전 기록을 이력으로만 다시 읽고, 저장 전 �
   assert.equal(H.ckView(st, CK).done, 0);
   assert.ok(H.ckWritable(st));
   assert.ok(!('recovered' in JSON.parse(H.ckSerialize(st))), '표시 필드는 저장하지 않음');
-  for (const k of ['{bad', '[]', '"x"', JSON.stringify({ schemaVersion: 1 }), JSON.stringify({ schemaVersion: 2.5 })]) assert.equal(H.ckInspect(k).kind, 'corrupt', k);
+  for (const k of ['{bad', '[]', '"x"', JSON.stringify({ schemaVersion: 1 }), JSON.stringify({ schemaVersion: 0 }), '{"schemaVersion":1e400,"items":{}}', JSON.stringify({ schemaVersion: 'abc' })]) assert.equal(H.ckInspect(k).kind, 'corrupt', k);
   assert.equal(H.ckInspect(null).kind, 'empty');
 });
 
@@ -266,9 +266,9 @@ function memStore(init = {}, opts = {}) {
     removeItem: (k) => { if (opts.failRemove) return; m.delete(k); }, keys: () => [...m.keys()] };
 }
 
-test('homeClear: 계약 초기화는 지금 체크만 비우고, 전체 삭제는 HOME 키 5개만 지움', () => {
+test('homeClear: 계약 초기화만 해요. 전체 삭제는 INT(공통 삭제 모듈) 몫이라 거부하고 저장소를 건드리지 않아요', () => {
   const st = H.ckToggle(H.ckMigrate(null, null), CK, 'owner', true, T);
-  const init = { 'jg-ck2': H.ckSerialize(st), 'jg-ck2.bak': '{bad', 'jg-ck': ALL_OLD, 'jg-inputs': '{"buy":{}}', 'jg-score': '{}', 'jg-profile': '{"goal":"jeonse"}', 'jg-theme': 'dark', 'jg-aurate': '{}', other: 'x' };
+  const init = { 'jg-ck2': H.ckSerialize(st), 'jg-ck2.bak': '{bad', 'jg-ck': ALL_OLD, 'jg-inputs': '{"buy":{}}', 'jg-score': '{}', 'jg-profile': '{"goal":"jeonse"}', 'jg-theme': 'dark', other: 'x' };
   const s1 = memStore(init);
   const c = H.homeClear(s1, 'contract', T);
   assert.ok(c.ok);
@@ -276,30 +276,87 @@ test('homeClear: 계약 초기화는 지금 체크만 비우고, 전체 삭제�
   assert.equal(H.ckView(after, CK).done, 0);
   assert.equal(after.archive.length, 1);
   for (const k of ['jg-ck2.bak', 'jg-ck', 'jg-inputs', 'jg-score', 'jg-profile']) assert.equal(s1.getItem(k), init[k], '계약 초기화는 ' + k + ' 유지');
+  const before = JSON.stringify(s1.keys().sort().map((k) => [k, s1.getItem(k)]));
   const a = H.homeClear(s1, 'all');
-  assert.ok(a.ok);
-  assert.deepEqual(a.removed.sort(), ['jg-ck', 'jg-ck2', 'jg-ck2.bak', 'jg-inputs', 'jg-score']);
-  assert.deepEqual(s1.keys().sort(), ['jg-aurate', 'jg-profile', 'jg-theme', 'other'], '공통·다른 영역 키는 안 건드림(공통 삭제는 INT)');
-  assert.deepEqual(H.homeClear(s1, 'all').removed, [], '이미 없으면 빈 목록');
+  assert.equal(a.ok, false); assert.equal(a.error, 'deletion-is-int'); assert.deepEqual(a.removed, []);
+  assert.equal(JSON.stringify(s1.keys().sort().map((k) => [k, s1.getItem(k)])), before, "'all'은 아무것도 지우지 않음");
   assert.equal(H.homeClear(s1, 'x').error, 'unknown-scope');
 });
 
-test('homeClear: 미래 버전은 계약 초기화 거부(원본 보호), 전체 삭제는 지움 · 실패는 목록으로', () => {
+test('homeClear: 미래 버전은 계약 초기화 거부(원본 보호) · 저장 실패는 목록으로', () => {
   const V3 = JSON.stringify({ schemaVersion: 3, items: {} });
   const s = memStore({ 'jg-ck2': V3 });
   const c = H.homeClear(s, 'contract', T);
   assert.equal(c.ok, false); assert.equal(c.error, 'future-schema'); assert.equal(s.getItem('jg-ck2'), V3);
-  assert.ok(H.homeClear(s, 'all').ok); assert.equal(s.getItem('jg-ck2'), null);
-  const f = memStore({ 'jg-ck2': '{}', 'jg-inputs': '{}' }, { failRemove: true });
-  const r = H.homeClear(f, 'all');
-  assert.equal(r.ok, false); assert.deepEqual(r.failed.sort(), ['jg-ck2', 'jg-inputs']);
   const w = memStore({}, { failSet: true });
   assert.equal(H.homeClear(w, 'contract', T).ok, false);
   const blocked = { getItem() { throw new Error('denied'); }, setItem() { throw new Error('denied'); }, removeItem() { throw new Error('denied'); } };
-  assert.ok(H.homeClear(blocked, 'all').ok, '읽기 막힘(사생활 보호 모드) → 지울 것 없음으로 처리, 오류 없음');
+  assert.equal(H.homeClear(blocked, 'contract', T).ok, false, '저장소가 막혀 있으면 실패로 보고, 예외는 밖으로 안 던짐');
 });
 
 test('HOME_KEYS: HOME 소유 키 목록(storage-core 등록과 대조용)', () => {
   assert.deepEqual(H.HOME_KEYS.map((d) => d.key), ['jg-ck2', 'jg-ck2.bak', 'jg-ck', 'jg-inputs', 'jg-score']);
   for (const d of H.HOME_KEYS) assert.ok(['personal', 'record'].includes(d.kind) && d.label);
+});
+
+// ---------- HOME-DEV-005 ----------
+test('cb08c62 "다른 집이에요" 기록 → 새 코드에서 사용자가 한 체크는 새로고침을 몇 번 해도 그대로(이어 쓴 기록으로 바뀌지 않음)', () => {
+  const legacyItems = Object.fromEntries(CK.map((c) => [c[3], { checked: true, rev: 1 }]));
+  const dismissed = { schemaVersion: 2, legacy: { from: 'jg-ck', used: true, items: legacyItems }, items: {} };
+  let st = H.ckParse(JSON.stringify(dismissed));
+  assert.equal(st.legacy.decision, 'other', '이어 쓴 항목이 없으면 다른 계약으로 판정');
+  st = H.ckToggle(st, CK, 'owner', true, '2026-12-01');
+  st = H.ckToggle(st, CK, 'balance-day-registry', true, '2026-12-05');
+  for (let i = 0; i < 3; i++) st = H.ckParse(H.ckSerialize(st));       // 새로고침 3번
+  assert.deepEqual(st.items.owner, { checked: true, rev: 1, at: '2026-12-01' });
+  assert.deepEqual(st.items['balance-day-registry'], { checked: true, rev: 1, at: '2026-12-05' });
+  const v = H.ckView(st, CK);
+  const bd = v.rows.find((r) => r.id === 'balance-day-registry');
+  assert.ok(bd.checked && !bd.recheck && !bd.inherited, '잔금일 당일 직접 확인은 유지');
+  assert.ok(!v.rows.find((r) => r.id === 'owner').inherited && !v.rows.find((r) => r.id === 'owner').dateUnknown);
+});
+
+test('cb08c62 "이어 쓰기" 기록 → 한 번만 이어 쓴 기록으로 판정하고(decision same), 그 뒤 직접 한 체크는 안 건드려요', () => {
+  const legacyItems = Object.fromEntries(CK.map((c) => [c[3], { checked: true, rev: 1 }]));
+  const resumed = { schemaVersion: 2, legacy: { from: 'jg-ck', used: true, items: legacyItems },
+    items: { owner: { checked: true, rev: 1, at: '2026-11-29' }, broker: { checked: true, rev: 1, at: '2026-11-29' } } };
+  let st = H.ckParse(JSON.stringify(resumed));
+  assert.equal(st.legacy.decision, 'same');
+  assert.deepEqual(st.items.owner, { checked: true, rev: 1, at: null, from: 'legacy-unverified' });
+  st = H.ckToggle(st, CK, 'illegal-building', true, '2026-12-02');      // 이어 쓰기와 같은 rev의 항목을 새로 직접 체크
+  for (let i = 0; i < 3; i++) st = H.ckParse(H.ckSerialize(st));
+  assert.deepEqual(st.items['illegal-building'], { checked: true, rev: 1, at: '2026-12-02' }, '직접 한 체크는 이어 쓴 기록으로 바뀌지 않음');
+  assert.equal(st.items.owner.from, 'legacy-unverified');
+  assert.equal(H.ckParse(H.ckSerialize(st)).legacy.decision, 'same', '판정 결과가 저장돼 다시 추정하지 않음');
+});
+
+test('계약이 이미 시작된 기록은 예전 기록을 이어 쓰기 후보로도 표시용으로도 빌려 쓰지 않아요', () => {
+  const crafted = { schemaVersion: 2, items: {}, contract: { kind: 'renewal', startedAt: '2026-12-03' },
+    legacy: { from: 'jg-ck', used: false, decision: null, items: Object.fromEntries(CK.map((c) => [c[3], { checked: true, rev: 1 }])) } };
+  const v = H.ckView(H.ckParse(JSON.stringify(crafted)), CK);
+  assert.deepEqual(v.resumable, []);
+  assert.equal(v.recheck, 0);
+  assert.equal(v.done, 0);
+});
+
+test('같은 계약 이어 쓰기는 사용자가 버튼을 눌러야만: 불러오기·체크·새 계약으로는 절대 자동 승계되지 않아요', () => {
+  const st0 = H.ckMigrate(null, ALL_OLD);
+  assert.equal(H.ckView(st0, CK).done, 0);
+  let s = H.ckToggle(st0, CK, 'owner', true, T); s = H.ckToggle(s, CK, 'owner', false, T);
+  assert.equal(H.ckView(H.ckParse(H.ckSerialize(s)), CK).done, 0);
+  const n = H.ckNewContract(st0, T, 'change');
+  assert.equal(H.ckView(H.ckParse(H.ckSerialize(n)), CK).done, 0);
+  assert.equal(H.ckResume(n, CK, T), n, '새 계약 뒤에는 이어 쓰기 안 됨');
+  assert.equal(Object.keys(H.ckResume(st0, CK, T).items).length, 3, '버튼(ckResume)을 불러야만 3개');
+});
+
+test('미래 schemaVersion: 3·"3"·3.5·2.0000001 모두 읽기 전용(덮어쓰기 금지), 무한대·문자·음수·0은 손상', () => {
+  for (const sv of [3, '3', 3.5, 2.0000001, 99, '2.5']) {
+    const raw = JSON.stringify({ schemaVersion: sv, items: { broker: { checked: true, rev: 9 } } });
+    assert.equal(H.ckInspect(raw).kind, 'future', String(sv));
+    const st = H.ckMigrate(raw, ALL_OLD);
+    assert.equal(st.readOnly, 'future'); assert.equal(st.legacy, null); assert.equal(H.ckWritable(st), false);
+    assert.equal(H.ckWritable(H.ckToggle(H.ckNewContract(st, T, 'new'), CK, 'owner', true, T)), false, '어떤 조작을 해도 읽기 전용 유지');
+  }
+  for (const raw of ['{"schemaVersion":1e400}', '{"schemaVersion":"abc"}', '{"schemaVersion":-1}', '{"schemaVersion":0}', '{"schemaVersion":"2"}', '{"schemaVersion":null}', '{}']) assert.equal(H.ckInspect(raw).kind, 'corrupt', raw);
 });
