@@ -58,12 +58,18 @@ test('index.html 최상위 이름 소유권 (경고 단계)', (t) => {
 });
 
 test('검사기가 실제로 잡는지(고의 누락·중복)', () => {
+  // 현재 index.html에 미등록 이름이 이미 있어도(다른 PR이 새 이름을 먼저 넣은 합친 상태) 흔들리지 않게, 기준선과의 '차이'로 확인해요(CT-120).
   const names = topNames(mainScript(HTML));
+  const base = checkOwnership(names, MAP);
   const m = JSON.parse(JSON.stringify(MAP));
-  const victim = names[0];
+  const victim = names.find((n) => base.owner[n]);
   for (const a of AREAS) m.areas[a] = m.areas[a].filter((n) => n !== victim);
-  assert.deepEqual(checkOwnership(names, m).missing, [victim]);
-  assert.deepEqual(checkOwnership([...names, names[1]], MAP).declaredTwice, [names[1]]);
-  m.areas.MAP.push(names[2]); m.areas.INT.push(names[2]);
+  assert.deepEqual(checkOwnership(names, m).missing, [...base.missing, victim].sort((x, y) => names.indexOf(x) - names.indexOf(y)));
+  const extra = names.find((n) => n !== victim);
+  assert.deepEqual(checkOwnership([...names, extra], MAP).declaredTwice, [...new Set([...base.declaredTwice, extra])]);
+  const dupName = names.find((n) => base.owner[n] && n !== victim);
+  m.areas.MAP.push(dupName); m.areas.INT.push(dupName);
   assert.ok(checkOwnership(names, m).mappedTwice.length >= 1);
+  // 새 이름이 생기면 정말 미등록으로 잡혀요
+  assert.deepEqual(checkOwnership([...names, '__newTop'], MAP).missing, [...base.missing, '__newTop']);
 });

@@ -179,7 +179,8 @@
    "myCourt",
    "auCourts",
    "auStat",
-   "auLocal"
+   "auLocal",
+   "auOnStorageCleared"
   ],
   "REDEV": [
    "rdRule",
@@ -250,6 +251,7 @@
   "loadConfig": "공통 데이터 인터페이스",
   "AU_SECS": "투자 결과 페이지 순서(INT 조립)",
   "RD_SECS": "투자 결과 페이지 순서(INT 조립)",
-  "homeResetState": "개인정보 삭제 시 주거 화면 메모리 상태 초기화(PR #25, registerReset 훅이 부름). 저장소 키는 건드리지 않음"
+  "homeResetState": "계약 초기화 화면용(PR #25): homeClear('contract')로 jg-ck2를 직접 다시 써요(체크만 비우고 이력·입력값 유지) + 체크리스트를 다시 그려요. 공통 삭제 훅이 아니에요: registerReset에 등록 금지(저장소를 쓰는 함수). 공통 삭제 뒤 HOME 정리는 lib/home-core.js homeApplyReset(PR #29)을 쓰고, 연결은 INT 단일 슬롯 승인 뒤",
+  "auOnStorageCleared": "경매 화면 메모리·입력칸 정리 훅(PR #20 a1338ef): 입력칸 reset, R.auApply·R.auSig 비움, 경매 재계산을 불러요. 저장소(jg-aurate 포함)는 지우지도 쓰지도 않아요(삭제는 INT #22). 아직 registerReset에 연결 전(CT 한 줄 연결 요청 대기). 재계산이 저장하는 값이 없는지는 연결 때 화면 시험으로 확인"
  }
 }
