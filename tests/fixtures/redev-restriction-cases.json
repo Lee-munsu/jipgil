@@ -1,0 +1,585 @@
+{
+ "_note": "설계 기대값(후보)입니다. 법률 기대값 확정은 GPT 정비사업 담당 — 이 파일은 확정이 아님. 출처: PR#26 REDEV-007/008 댓글 R01~R20·H01~H08, 경계 B1~B3는 CT-055 날짜 기준",
+ "cases": [
+  {
+   "id": "R01",
+   "title": "투기과열 null",
+   "expect": "U",
+   "reg": {
+    "adjustment": true
+   },
+   "holds": [
+    "overheated-"
+   ]
+  },
+  {
+   "id": "R02a",
+   "title": "투기과열 false·조정 true·전체 비투기 확인",
+   "expect": "N",
+   "reg": {
+    "overheated": false,
+    "adjustment": true
+   },
+   "overlap": "no-overlap",
+   "why": [
+    "not-overheated-project-confirmed"
+   ]
+  },
+  {
+   "id": "R02b",
+   "title": "같은 조건 + 재개발 단일 조합 혼합사업(22-0018)",
+   "expect": "C",
+   "reg": {
+    "overheated": false,
+    "adjustment": true
+   },
+   "overlap": "positive-overlap",
+   "notes": [
+    "mixed-project-22-0018"
+   ]
+  },
+  {
+   "id": "R03",
+   "title": "토허 true·전체 비투기 → N, 토허 별도 hold",
+   "expect": "N",
+   "reg": {
+    "overheated": false,
+    "landPermit": true
+   },
+   "overlap": "no-overlap",
+   "notes": [
+    "land-permit-separate-hold"
+   ]
+  },
+  {
+   "id": "R04",
+   "title": "유형 null",
+   "expect": "U",
+   "type": null,
+   "reg": {
+    "overheated": true
+   },
+   "holds": [
+    "type-unknown"
+   ]
+  },
+  {
+   "id": "R05",
+   "title": "재건축 인가일 없음",
+   "expect": "U",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "unionApproval": null
+   },
+   "holds": [
+    "unionApproval-missing"
+   ]
+  },
+  {
+   "id": "R06",
+   "title": "인가일=양수일 선후 불명",
+   "expect": "U",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "mgmtApproval": "2026-11-30"
+   },
+   "holds": [
+    "order-ambiguous-same-day"
+   ]
+  },
+  {
+   "id": "R07",
+   "title": "규제 출처 없음",
+   "expect": "U",
+   "reg": {
+    "overheated": "nosrc"
+   },
+   "holds": [
+    "overheated-source-missing"
+   ]
+  },
+  {
+   "id": "R08",
+   "title": "지정 10-16 · 계약 10-15 · 신고 10-20(37③6)",
+   "expect": "E",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "designation": "2025-10-16",
+    "contract": "2025-10-15",
+    "report": "2025-10-20"
+   },
+   "screens": [
+    "designation-contract-37-3-6"
+   ]
+  },
+  {
+   "id": "R09",
+   "title": "지정 10-16 · 허가신청 10-15 · 승인 10-20 · 계약 10-21 증빙(37③7)",
+   "expect": "E",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "designation": "2025-10-16",
+    "permitApply": "2025-10-15",
+    "permitApprove": "2025-10-20",
+    "contract": "2025-10-21"
+   },
+   "evidence": {
+    "permitContract": true
+   },
+   "screens": [
+    "permit-apply-37-3-7"
+   ]
+  },
+  {
+   "id": "R10a",
+   "title": "R09 지정일 2025-10-15 → 소급 근거 부족 보류",
+   "expect": "U",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "designation": "2025-10-15",
+    "permitApply": "2025-10-14",
+    "permitApprove": "2025-10-20",
+    "contract": "2025-10-21"
+   },
+   "evidence": {
+    "permitContract": true
+   },
+   "holds": [
+    "retroactivity-unconfirmed"
+   ]
+  },
+  {
+   "id": "R10b",
+   "title": "R09 지정일 2025-10-16 → E",
+   "expect": "E",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "designation": "2025-10-16",
+    "permitApply": "2025-10-15",
+    "permitApprove": "2025-10-20",
+    "contract": "2025-10-21"
+   },
+   "evidence": {
+    "permitContract": true
+   },
+   "screens": [
+    "permit-apply-37-3-7"
+   ]
+  },
+  {
+   "id": "R11",
+   "title": "착공 2020·준공인가 2025·이전고시 없음·지연 예외 주장 → 불인정 안내",
+   "expect": "E",
+   "reg": {
+    "overheated": true
+   },
+   "claims": [
+    "delay-after-construction"
+   ],
+   "dates": {
+    "constructionStart": "2020-01-01",
+    "completion": "2025-01-01"
+   },
+   "screens": [
+    "delay-after-construction-37-3-3"
+   ]
+  },
+  {
+   "id": "R12",
+   "title": "공유자 일부 양도 → 신규 양수인 C, 기존 대표 별도",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "context": {
+    "coOwnerTransfer": {
+     "from": "A",
+     "to": "C"
+    }
+   },
+   "notes": [
+    "co-owner-representative-separate"
+   ]
+  },
+  {
+   "id": "R13",
+   "title": "동일세대 2물권 중 1개 양수 → 공급 수 hold",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "context": {
+    "sameHouseholdOtherRight": true
+   },
+   "notes": [
+    "supply-count-hold"
+   ],
+   "rightsReasons": [
+    "supply-count-76"
+   ]
+  },
+  {
+   "id": "R14",
+   "title": "기준일 이후 단순 매매 → 현금청산 단정 금지",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "rightsBasis": "2024-01-01"
+   },
+   "notes": [
+    "cash-liquidation-not-asserted"
+   ]
+  },
+  {
+   "id": "R15",
+   "title": "기준일 이후 필지분할 → 권리산정 검토",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "rightsBasis": "2024-01-01",
+    "parcelSplit": "2024-02-01"
+   },
+   "notes": [
+    "rights-allocation-review"
+   ]
+  },
+  {
+   "id": "R16",
+   "title": "분양신청 여부 null → 입주권 hold",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "rightsReasons": [
+    "application-status-unknown"
+   ]
+  },
+  {
+   "id": "R17",
+   "title": "과거 관리처분 2024-01-01 · 새 신청 2026-11-30 → 5년 재분양 검토",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "priorMgmtApproval": "2024-01-01",
+    "newApplication": "2026-11-30"
+   },
+   "notes": [
+    "resale-limit-review"
+   ]
+  },
+  {
+   "id": "R18",
+   "title": "계약금 2026-10-01 · 중도금 예정 12-01 · 10-15 이행 주장 → 해제 hold",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "contract": "2026-10-01",
+    "contractFeePaid": "2026-10-01",
+    "installmentPlanned": "2026-12-01",
+    "installmentActual": "2026-10-15"
+   },
+   "notes": [
+    "contract-termination-hold"
+   ]
+  },
+  {
+   "id": "R19",
+   "title": "토허 true · 철거 2027-01-01 · 유예 승인 null",
+   "expect": "C",
+   "reg": {
+    "overheated": true,
+    "landPermit": true
+   },
+   "dates": {
+    "demolition": "2027-01-01"
+   },
+   "notes": [
+    "land-permit-separate-hold",
+    "residency-deferral-hold"
+   ]
+  },
+  {
+   "id": "R20",
+   "title": "투기과열 false · 전체 비투기 확인 → N · 입주권 hold",
+   "expect": "N",
+   "reg": {
+    "overheated": false
+   },
+   "overlap": "no-overlap",
+   "rightsReasons": [
+    "rights-not-judged"
+   ]
+  },
+  {
+   "id": "B1",
+   "title": "재개발 최초 신청 2018-01-24 · 경과 미확인",
+   "expect": "U",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "firstBizApply": "2018-01-24"
+   },
+   "holds": [
+    "transition-unconfirmed"
+   ]
+  },
+  {
+   "id": "B2",
+   "title": "재개발 최초 신청 2018-01-25 → 후보",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "firstBizApply": "2018-01-25"
+   }
+  },
+  {
+   "id": "B3",
+   "title": "재개발 신청일 null → 보류",
+   "expect": "U",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "firstBizApply": null
+   },
+   "holds": [
+    "first-biz-apply-missing"
+   ]
+  },
+  {
+   "id": "H01",
+   "title": "재개발 최초 신청 2018-01-24 · 인가 2018-06-01 · 경과 적용 확인",
+   "expect": "N",
+   "reg": {
+    "overheated": true
+   },
+   "transitionConfirmed": true,
+   "dates": {
+    "firstBizApply": "2018-01-24",
+    "bizApproval": "2018-06-01",
+    "mgmtApproval": "2020-01-01"
+   },
+   "why": [
+    "pre-2018-01-25-transition"
+   ]
+  },
+  {
+   "id": "H02",
+   "title": "동일 신청 2018-01-25",
+   "expect": "C",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "firstBizApply": "2018-01-25",
+    "bizApproval": "2018-06-01",
+    "mgmtApproval": "2020-01-01"
+   }
+  },
+  {
+   "id": "H03",
+   "title": "신청 null · 인가 있음 → 추정 금지",
+   "expect": "U",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "firstBizApply": null,
+    "bizApproval": "2018-06-01"
+   },
+   "holds": [
+    "first-biz-apply-missing"
+   ],
+   "notes": [
+    "biz-approval-not-used-for-first-apply"
+   ]
+  },
+  {
+   "id": "H04a",
+   "title": "재건축 인가 2015-09-30 · 2017 경과 특례 주장 → 불인정 안내",
+   "expect": "E",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "unionApproval": "2015-09-30"
+   },
+   "claims": [
+    "recon-2017-2y"
+   ],
+   "screens": [
+    "recon-2017-2y-special"
+   ],
+   "notes": [
+    "current-exceptions-separate"
+   ]
+  },
+  {
+   "id": "H04b",
+   "title": "재건축 인가 2015-09-28 → 다른 조건 검토 보류",
+   "expect": "U",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "unionApproval": "2015-09-28"
+   },
+   "claims": [
+    "recon-2017-2y"
+   ],
+   "holds": [
+    "historical-exception-hold"
+   ]
+  },
+  {
+   "id": "H05a",
+   "title": "2003-12-30 특례 · 상속 취득 → E",
+   "expect": "E",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "unionApproval": "2005-01-01",
+    "firstUnionApproval": "2003-12-30",
+    "originalAcquisition": "2003-12-30",
+    "acquisition": "2020-01-01",
+    "contract": "2020-01-01"
+   },
+   "claims": [
+    "special-7056-2003"
+   ],
+   "context": {
+    "acquisitionKind": "inheritance"
+   },
+   "screens": [
+    "special-7056-2003"
+   ]
+  },
+  {
+   "id": "H05b",
+   "title": "매매로 변경 → 37③4 자동 인정 금지",
+   "expect": "U",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "unionApproval": "2005-01-01",
+    "firstUnionApproval": "2003-12-30",
+    "originalAcquisition": "2003-12-30",
+    "acquisition": "2020-01-01",
+    "contract": "2020-01-01"
+   },
+   "claims": [
+    "special-7056-2003"
+   ],
+   "context": {
+    "acquisitionKind": "purchase"
+   },
+   "holds": [
+    "successor-kind-unconfirmed"
+   ]
+  },
+  {
+   "id": "H06",
+   "title": "H05 + 구역 확대 2006-01-01 → 확대만으로 배제 불가",
+   "expect": "E",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "unionApproval": "2005-01-01",
+    "firstUnionApproval": "2003-12-30",
+    "originalAcquisition": "2003-12-30",
+    "acquisition": "2020-01-01",
+    "contract": "2020-01-01",
+    "zoneExpansion": "2006-01-01"
+   },
+   "claims": [
+    "special-7056-2003"
+   ],
+   "context": {
+    "acquisitionKind": "inheritance"
+   },
+   "notes": [
+    "zone-expansion-not-exclusion",
+    "newly-included-rights-separate"
+   ]
+  },
+  {
+   "id": "H07a",
+   "title": "재개발 단일 조합 · 조정지역 물건 · 전체 구역 일부 투기과열 중첩 · 통합 분양공고",
+   "expect": "C",
+   "reg": {
+    "overheated": false,
+    "adjustment": true
+   },
+   "overlap": "positive-overlap",
+   "joint": true,
+   "notes": [
+    "joint-resale-review",
+    "mixed-project-22-0018"
+   ],
+   "rightsReasons": [
+    "resale-5y-72-6"
+   ]
+  },
+  {
+   "id": "H07b",
+   "title": "point-only 증거 → 보류",
+   "expect": "U",
+   "reg": {
+    "overheated": false,
+    "adjustment": true
+   },
+   "overlap": "point-only",
+   "holds": [
+    "project-overlap-unconfirmed"
+   ]
+  },
+  {
+   "id": "H08",
+   "title": "재건축 준공 2024-01-01 · 이전고시 2024-03-01 · 신축 양수 2026-11-30",
+   "expect": "U",
+   "type": "recon",
+   "reg": {
+    "overheated": true
+   },
+   "dates": {
+    "completion": "2024-01-01",
+    "transferNotice": "2024-03-01"
+   },
+   "holds": [
+    "post-transfer-notice"
+   ]
+  }
+ ]
+}
