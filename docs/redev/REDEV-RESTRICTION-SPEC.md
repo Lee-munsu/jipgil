@@ -45,3 +45,11 @@
 2. **60일 신고 경계**: 59일 이내, 60일째는 셈법 미정이라 보류, 61일 이상은 이내 아님.
 3. **재건축 2015-09-30 특례**: 이상이면 불인정 안내(E), 그 전은 다른 조건 검토로 보류(U).
 4. **준공 후 이전고시 전 양도(37③3)**: "해당 예외 불인정 안내"를 `exception_review` 안의 `assessment`로 둠.
+
+## 8. REDEV-DEV-006 (CT-120) 보완
+- **법률 미확정 유지**: R02·60일 경계·2015-09-30·37③3·날짜상수 5종은 GPT REDEV010 공식 검증 전까지 `legalConfirmed:false` 후보예요. 이번 보완에서 값·판정을 바꾸지 않았어요.
+- **이전고시 이후 거래(H08 보완)**: 상태는 계속 `unknown`. 신축 소유권 거래와 남은 조합원 지위는 별개라, 전제 3가지(`context.postNotice`: `residualRights` true/false, `bylawsChecked`, `specialTermsChecked`)를 `post-notice-*` 메모로 보여줘요. 전제가 모두 확인돼도 지위 승계는 판정하지 않아요(`post-notice-succession-not-judged`).
+- **철거·이주**: 토지거래허가 true + 철거일이 있어도 실거주 면제로 보지 않아요(`residency-exemption-not-auto`). `residencyDeferralApproved:true`를 넣어도 상태는 변하지 않아요.
+- **특수 입주권**: `context.specialRight`이면 `special-right-tax-not-generalized` 메모. 과세 판정은 하지 않아요.
+- **중첩 증거 검증 추가**: `toleranceM2`는 모든 관계에서 유한 양수 필수, `overlapAreaM2` 음수·NaN 거부, 구역·규제 좌표계(CRS)가 다르면 `crs-mismatch`(변환 근거 없이 비교 안 함). 열린 기간은 `null`을 직접 써야 해요.
+- 시험: `tests/redev-restriction-ext.test.mjs`(7개, 기존 R/H와 중복 없음).
