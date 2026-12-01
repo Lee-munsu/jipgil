@@ -160,7 +160,7 @@ async def main():
         val = await page.evaluate("document.getElementById('mn-d')&&document.getElementById('mn-d').value")
         rep(before and '31000' in before and before == after and val == '31000', '체크·새 계약 시작 뒤에도 입력값 유지(재로드 후 31000)', [before, after, val])
         await ctx.close()
-        # 5-4) 개인정보 삭제 훅: 계약 초기화 / HOME 전체 삭제(공통 키는 유지), 화면 상태도 비움
+        # 5-4) HOME 훅(homeResetState): 계약 초기화는 그대로, 'all'은 저장값을 지우지 않음(삭제는 INT, HOME-DEV-005)
         ctx = await b.new_context()
         page = await new_page(ctx, {'jg-ck': OLD, 'jg-score': '{"a":1}', 'jg-profile': '{"x":1}'})
         await to_checklist(page)
@@ -168,15 +168,25 @@ async def main():
         r = await page.evaluate("homeResetState('contract')")
         s = await state(page)
         rep(r['ok'] and s['checked'] == [] and len(json.loads(s['v2'])['archive']) == 1 and s['old'] is not None, '훅 contract: 체크만 비우고 이력·예전 기록 유지', r)
+        before = await page.evaluate("Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])")
         r = await page.evaluate("homeResetState('all')")
+        after = await page.evaluate("Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])")
+        rep(r['error'] == 'deletion-is-int' and not r['ok'] and before == after, "훅 all: HOME은 저장값을 지우지도 쓰지도 않음(삭제는 공통 모듈 몫)", r)
+        await ctx.close()
+        # 5-5) 공통 삭제 모듈이 지운 뒤(화면 밖에서 키 삭제) → 새로고침해도 HOME이 되살리지 않고, 구버전 탭이 jg-ck를 다시 쓰면 질문만 다시 뜸
+        ctx = await b.new_context()
+        page = await new_page(ctx, {'jg-ck': OLD, 'jg-score': '{"a":1}', 'jg-profile': '{"x":1}'})
+        await to_checklist(page)
+        await page.click('#ck-resume'); await page.wait_for_timeout(150)
+        await page.evaluate("['jg-ck2','jg-ck2.bak','jg-ck','jg-inputs','jg-score'].forEach(k=>localStorage.removeItem(k))")
+        await page.reload(); await to_checklist(page)
         keys = await page.evaluate("Object.keys(localStorage).sort()")
         s = await state(page)
-        rep(r['ok'] and 'jg-ck2' not in keys and 'jg-ck' not in keys and 'jg-score' not in keys and 'jg-profile' in keys and s['checked'] == [] and not s['resume'], '훅 all: HOME 키만 삭제, jg-profile(INT)은 유지, 화면도 비움', [r, keys])
-        # 5-5) 구버전 탭(main 코드)이 삭제 뒤 jg-ck를 다시 쓰는 경우 → 자동 인정 없음, 이어 쓰기 질문만
+        rep(s['checked'] == [] and not s['resume'] and 'jg-ck2' not in keys and 'jg-ck' not in keys, '삭제 뒤 새로고침 → 체크 0개, jg-ck·jg-ck2를 HOME이 다시 만들지 않음(보기만 하면 저장 없음)', keys)
         await page.evaluate("localStorage.setItem('jg-ck', JSON.stringify({0:true,8:true}))")
         await page.reload(); await to_checklist(page)
         s = await state(page)
-        rep(s['checked'] == [] and s['resume'], '삭제 뒤 구버전 탭이 jg-ck 재생성 → 확인함 0개, 질문만 다시 뜸(데이터 재생성은 막지 못함)', s)
+        rep(s['checked'] == [] and s['resume'], '구버전 탭이 jg-ck 재생성 → 확인함 0개, 이어 쓰기 질문만 다시 뜸(자동 승계 없음)', s)
         await ctx.close()
         # 5-6) cb08c62 탭이 쓴 형식(decision 없음) → 이어 쓴 날짜는 null, 잔금일 재확인
         CB = json.dumps({'schemaVersion': 2, 'legacy': {'from': 'jg-ck', 'used': True, 'items': {'owner': {'checked': True, 'rev': 1}, 'balance-day-registry': {'checked': True, 'rev': 1}}},
@@ -190,6 +200,33 @@ async def main():
         it = json.loads((await state(page))['v2'])['items']['owner']
         rep(it.get('at') is None and it.get('from') == 'legacy-unverified', '저장 뒤에도 임의 날짜 없음(at=null)', it)
         await ctx.close()
+        # 5-7) cb08c62 "다른 집이에요" 기록(used, decision 없음) → 새 코드에서 직접 한 체크는 새로고침 뒤에도 유지(HOME-DEV-005)
+        import re
+        LEG = {c: {'checked': True, 'rev': 1} for c in ['owner', 'senior-debt', 'ratio-senior', 'seizure-trust', 'illegal-building', 'tax-arrears', 'broker', 'return-guarantee', 'balance-day-registry', 'movein-fixdate']}
+        DIS = json.dumps({'schemaVersion': 2, 'legacy': {'from': 'jg-ck', 'used': True, 'items': LEG}, 'items': {}})
+        ctx = await b.new_context()
+        page = await new_page(ctx, {'jg-ck2': DIS})
+        await to_checklist(page)
+        s = await state(page)
+        rep(s['checked'] == [] and not s['resume'], 'cb08c62 다른 집 기록 → 확인함 0개, 이어 쓰기 질문 없음', s)
+        await page.locator('#ck input[data-id="owner"]').check(); await page.locator('#ck input[data-id="balance-day-registry"]').check(); await page.wait_for_timeout(150)
+        for i in range(2):
+            await page.reload(); await to_checklist(page, resume=True)
+        s = await state(page)
+        it = json.loads(s['v2'])
+        rep(sorted(s['checked']) == ['balance-day-registry', 'owner'] and not s['why'], '직접 체크한 잔금일 등기부·소유자 확인이 새로고침 2번 뒤에도 그대로(다시 확인 표시 없음)', s)
+        rep(it['legacy']['decision'] == 'other' and 'from' not in it['items']['owner'] and re.match(r'^\d{4}-\d{2}-\d{2}$', it['items']['owner'].get('at') or ''), '이어 쓴 기록으로 잘못 바뀌지 않음, 실제 확인일 보존, 판정 저장(other)', it['items']['owner'])
+        await ctx.close()
+        # 5-8) 미래 버전 변형: "3"(문자열) · 3.5 도 읽기 전용, 원본 그대로
+        for sv in ('"3"', '3.5'):
+            RAW = '{"schemaVersion":' + sv + ',"items":{"broker":{"checked":true,"rev":9}}}'
+            ctx = await b.new_context()
+            page = await new_page(ctx, {'jg-ck2': RAW, 'jg-ck': OLD})
+            await to_checklist(page)
+            await page.locator('#ck input[data-id="owner"]').check(); await page.wait_for_timeout(150)
+            s = await state(page)
+            rep(s['ro'] and s['v2'] == RAW and s['bak'] is None and not page.errs, 'schemaVersion ' + sv + ' → 읽기 전용, 원본·백업 그대로', s['v2'])
+            await ctx.close()
         # 6) 저장 실패
         ctx = await b.new_context()
         fail = "const _s=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='jg-ck2')throw new Error('QuotaExceeded');return _s.call(this,k,v)};"
