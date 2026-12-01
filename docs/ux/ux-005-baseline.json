@@ -1,0 +1,4784 @@
+{
+ "base": "main 05bbdf6 local",
+ "tool": "playwright+/usr/bin/google-chrome headless",
+ "home": {
+  "360-light": {
+   "title": "내 상황에 맞는집 지원,쉽게 찾아요",
+   "sitCount": 7,
+   "belowFold": [
+    "재개발·재건축규제 판정 · 분담금 계산",
+    "경매입찰가 · 권리분석"
+   ],
+   "sitMinH": 77,
+   "scrollW": 360,
+   "innerW": 360,
+   "docH": 1376,
+   "fab": {
+    "shown": true,
+    "top": 776,
+    "h": 52,
+    "w": 88
+   },
+   "fonts": [
+    "\"Gothic A1\"",
+    "Jua"
+   ],
+   "a11y": {
+    "buttons": 173,
+    "noName": "(측정식 오류로 폐기: textContent 기준 재측정 0건)",
+    "inputs": 0,
+    "noLabel": 0,
+    "noLabelEx": [],
+    "clickNonInteractive": [],
+    "anchorsNoHref": 0,
+    "blankNoNoopener": 0,
+    "live": 1,
+    "dialogs": 1,
+    "h1": 1,
+    "main": 1,
+    "skip": false
+   },
+   "contrastFail": [
+    {
+     "sel": "em",
+     "ratio": 2.39,
+     "need": 3,
+     "fs": 34,
+     "text": "집 지원"
+    },
+    {
+     "sel": "span",
+     "ratio": 2.57,
+     "need": 4.5,
+     "fs": 15,
+     "text": "용어"
+    }
+   ]
+  },
+  "390-light": {
+   "title": "내 상황에 맞는집 지원,쉽게 찾아요",
+   "sitCount": 7,
+   "belowFold": [],
+   "sitMinH": 55,
+   "scrollW": 390,
+   "innerW": 390,
+   "docH": 1256,
+   "fab": {
+    "shown": true,
+    "top": 776,
+    "h": 52,
+    "w": 88
+   },
+   "fonts": [
+    "\"Gothic A1\"",
+    "Jua"
+   ],
+   "a11y": {
+    "buttons": 173,
+    "noName": "(측정식 오류로 폐기: textContent 기준 재측정 0건)",
+    "inputs": 0,
+    "noLabel": 0,
+    "noLabelEx": [],
+    "clickNonInteractive": [],
+    "anchorsNoHref": 0,
+    "blankNoNoopener": 0,
+    "live": 1,
+    "dialogs": 1,
+    "h1": 1,
+    "main": 1,
+    "skip": false
+   },
+   "contrastFail": [
+    {
+     "sel": "em",
+     "ratio": 2.39,
+     "need": 3,
+     "fs": 34,
+     "text": "집 지원"
+    },
+    {
+     "sel": "span",
+     "ratio": 2.57,
+     "need": 4.5,
+     "fs": 15,
+     "text": "용어"
+    }
+   ]
+  },
+  "390-dark": {
+   "title": "내 상황에 맞는집 지원,쉽게 찾아요",
+   "sitCount": 7,
+   "belowFold": [],
+   "sitMinH": 55,
+   "scrollW": 390,
+   "innerW": 390,
+   "docH": 1256,
+   "fab": {
+    "shown": true,
+    "top": 776,
+    "h": 52,
+    "w": 88
+   },
+   "fonts": [
+    "\"Gothic A1\"",
+    "Jua"
+   ],
+   "a11y": {
+    "buttons": 173,
+    "noName": "(측정식 오류로 폐기: textContent 기준 재측정 0건)",
+    "inputs": 0,
+    "noLabel": 0,
+    "noLabelEx": [],
+    "clickNonInteractive": [],
+    "anchorsNoHref": 0,
+    "blankNoNoopener": 0,
+    "live": 1,
+    "dialogs": 1,
+    "h1": 1,
+    "main": 1,
+    "skip": false
+   },
+   "contrastFail": [
+    {
+     "sel": "span",
+     "ratio": 2.57,
+     "need": 4.5,
+     "fs": 15,
+     "text": "용어"
+    }
+   ]
+  },
+  "1280-light": {
+   "title": "내 상황에 맞는집 지원,쉽게 찾아요",
+   "sitCount": 7,
+   "belowFold": [
+    "재개발·재건축규제 판정 · 분담금 계산",
+    "경매입찰가 · 권리분석"
+   ],
+   "sitMinH": 59,
+   "scrollW": 1280,
+   "innerW": 1280,
+   "docH": 1293,
+   "fab": {
+    "shown": true,
+    "top": 732,
+    "h": 52,
+    "w": 88
+   },
+   "fonts": [
+    "\"Gothic A1\"",
+    "Jua"
+   ],
+   "a11y": {
+    "buttons": 173,
+    "noName": "(측정식 오류로 폐기: textContent 기준 재측정 0건)",
+    "inputs": 0,
+    "noLabel": 0,
+    "noLabelEx": [],
+    "clickNonInteractive": [],
+    "anchorsNoHref": 0,
+    "blankNoNoopener": 0,
+    "live": 1,
+    "dialogs": 1,
+    "h1": 1,
+    "main": 1,
+    "skip": false
+   },
+   "contrastFail": [
+    {
+     "sel": "em",
+     "ratio": 2.39,
+     "need": 3,
+     "fs": 48,
+     "text": "집 지원"
+    },
+    {
+     "sel": "span",
+     "ratio": 2.57,
+     "need": 4.5,
+     "fs": 15,
+     "text": "용어"
+    }
+   ]
+  }
+ },
+ "bottom": {
+  "buy": {
+   "360": {
+    "pages": 7,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1406,
+      "scrollMax": 1406,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1442,
+      "scrollMax": 1442,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 1044,
+      "scrollMax": 1044,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 1906,
+      "scrollMax": 1906,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 210,
+      "secBottom": 495,
+      "scrollY": 2092,
+      "scrollMax": 2092,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 7,
+      "gap": 307,
+      "secBottom": 410,
+      "scrollY": 512,
+      "scrollMax": 512,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     1,
+     1,
+     0,
+     5,
+     1,
+     2
+    ],
+    "minGap": 210,
+    "pagesGapNeg": 0,
+    "contrastResult": [
+     {
+      "sel": "i",
+      "ratio": 2.57,
+      "need": 4.5,
+      "fs": 16,
+      "text": "1"
+     },
+     {
+      "sel": "div.big",
+      "ratio": 2.57,
+      "need": 3,
+      "fs": 56,
+      "text": "21 / 84"
+     },
+     {
+      "sel": "b",
+      "ratio": 2.57,
+      "need": 4.5,
+      "fs": 14,
+      "text": "처음 페이지로 ↺"
+     },
+     {
+      "sel": "span",
+      "ratio": 2.57,
+      "need": 4.5,
+      "fs": 15,
+      "text": "용어"
+     },
+     {
+      "sel": "span",
+      "ratio": 2.57,
+      "need": 4.5,
+      "fs": 10.5,
+      "text": "순서"
+     }
+    ],
+    "keys": [
+     [
+      "jg-profile",
+      217
+     ],
+     [
+      "jg-theme",
+      5
+     ],
+     [
+      "jg-score",
+      31
+     ]
+    ],
+    "profileFields": [
+     "goal",
+     "age",
+     "married",
+     "newlywed",
+     "myIncome",
+     "netAssets",
+     "children",
+     "region",
+     "district",
+     "lawd",
+     "regulated",
+     "housePrice",
+     "homeless",
+     "firstHome"
+    ]
+   },
+   "390": {
+    "pages": 7,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1383,
+      "scrollMax": 1383,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 1291,
+      "scrollMax": 1291,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 993,
+      "scrollMax": 993,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1757,
+      "scrollMax": 1757,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 2091,
+      "scrollMax": 2091,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 7,
+      "gap": 307,
+      "secBottom": 410,
+      "scrollY": 512,
+      "scrollMax": 512,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     2
+    ],
+    "minGap": 221,
+    "pagesGapNeg": 0
+   },
+   "1280": {
+    "pages": 7,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": -332,
+      "secBottom": 555,
+      "scrollY": 969,
+      "scrollMax": 969,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": -332,
+      "secBottom": 556,
+      "scrollY": 1054,
+      "scrollMax": 1054,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": -332,
+      "secBottom": 556,
+      "scrollY": 745,
+      "scrollMax": 745,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": -332,
+      "secBottom": 556,
+      "scrollY": 1478,
+      "scrollMax": 1478,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": -348,
+      "secBottom": 556,
+      "scrollY": 1434,
+      "scrollMax": 1434,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": -333,
+      "secBottom": 556,
+      "scrollY": 597,
+      "scrollMax": 597,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 7,
+      "gap": -248,
+      "secBottom": 471,
+      "scrollY": 374,
+      "scrollMax": 374,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": -348,
+    "pagesGapNeg": 7
+   }
+  },
+  "jeonse": {
+   "360": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1689,
+      "scrollMax": 1689,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 408,
+      "secBottom": 495,
+      "scrollY": 201,
+      "scrollMax": 201,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 209,
+      "secBottom": 495,
+      "scrollY": 1544,
+      "scrollMax": 1544,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 2916,
+      "scrollMax": 2916,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 307,
+      "secBottom": 410,
+      "scrollY": 471,
+      "scrollMax": 471,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "minGap": 209,
+    "pagesGapNeg": 0
+   },
+   "390": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 1543,
+      "scrollMax": 1543,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 408,
+      "secBottom": 495,
+      "scrollY": 201,
+      "scrollMax": 201,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 209,
+      "secBottom": 495,
+      "scrollY": 1379,
+      "scrollMax": 1379,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 2758,
+      "scrollMax": 2758,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 306,
+      "secBottom": 410,
+      "scrollY": 414,
+      "scrollMax": 414,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "minGap": 209,
+    "pagesGapNeg": 0
+   },
+   "1280": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": -309,
+      "secBottom": 555,
+      "scrollY": 1249,
+      "scrollMax": 1249,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": -81,
+      "secBottom": 556,
+      "scrollY": 96,
+      "scrollMax": 96,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": -309,
+      "secBottom": 555,
+      "scrollY": 1165,
+      "scrollMax": 1165,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 2011,
+      "scrollMax": 2011,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": -310,
+      "secBottom": 556,
+      "scrollY": 597,
+      "scrollMax": 597,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": -224,
+      "secBottom": 471,
+      "scrollY": 319,
+      "scrollMax": 319,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": -310,
+    "pagesGapNeg": 6
+   }
+  },
+  "monthly": {
+   "360": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1416,
+      "scrollMax": 1416,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 408,
+      "secBottom": 495,
+      "scrollY": 201,
+      "scrollMax": 201,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 209,
+      "secBottom": 495,
+      "scrollY": 1519,
+      "scrollMax": 1519,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 2910,
+      "scrollMax": 2910,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 299,
+      "secBottom": 410,
+      "scrollY": 344,
+      "scrollMax": 344,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "minGap": 209,
+    "pagesGapNeg": 0
+   },
+   "390": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1291,
+      "scrollMax": 1291,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 408,
+      "secBottom": 495,
+      "scrollY": 201,
+      "scrollMax": 201,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 210,
+      "secBottom": 495,
+      "scrollY": 1355,
+      "scrollMax": 1355,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 2705,
+      "scrollMax": 2705,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 306,
+      "secBottom": 410,
+      "scrollY": 314,
+      "scrollMax": 314,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "minGap": 210,
+    "pagesGapNeg": 0
+   },
+   "1280": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 1087,
+      "scrollMax": 1087,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": -81,
+      "secBottom": 556,
+      "scrollY": 96,
+      "scrollMax": 96,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 1140,
+      "scrollMax": 1140,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 2009,
+      "scrollMax": 2009,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": -310,
+      "secBottom": 556,
+      "scrollY": 597,
+      "scrollMax": 597,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": -225,
+      "secBottom": 471,
+      "scrollY": 229,
+      "scrollMax": 229,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": -310,
+    "pagesGapNeg": 6
+   }
+  },
+  "marry": {
+   "360": {
+    "pages": 7,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1443,
+      "scrollMax": 1443,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 2023,
+      "scrollMax": 2023,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1185,
+      "scrollMax": 1185,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 1906,
+      "scrollMax": 1906,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 210,
+      "secBottom": 495,
+      "scrollY": 2092,
+      "scrollMax": 2092,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 7,
+      "gap": 307,
+      "secBottom": 410,
+      "scrollY": 512,
+      "scrollMax": 512,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     1,
+     0,
+     5,
+     1,
+     2
+    ],
+    "minGap": 210,
+    "pagesGapNeg": 0
+   },
+   "390": {
+    "pages": 7,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1420,
+      "scrollMax": 1420,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 1741,
+      "scrollMax": 1741,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1106,
+      "scrollMax": 1106,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1757,
+      "scrollMax": 1757,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 2091,
+      "scrollMax": 2091,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 939,
+      "scrollMax": 939,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 7,
+      "gap": 307,
+      "secBottom": 410,
+      "scrollY": 512,
+      "scrollMax": 512,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2
+    ],
+    "minGap": 221,
+    "pagesGapNeg": 0
+   },
+   "1280": {
+    "pages": 7,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": -332,
+      "secBottom": 555,
+      "scrollY": 969,
+      "scrollMax": 969,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": -332,
+      "secBottom": 556,
+      "scrollY": 1318,
+      "scrollMax": 1318,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": -333,
+      "secBottom": 556,
+      "scrollY": 856,
+      "scrollMax": 856,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": -332,
+      "secBottom": 556,
+      "scrollY": 1478,
+      "scrollMax": 1478,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": -348,
+      "secBottom": 556,
+      "scrollY": 1434,
+      "scrollMax": 1434,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": -333,
+      "secBottom": 556,
+      "scrollY": 597,
+      "scrollMax": 597,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 7,
+      "gap": -248,
+      "secBottom": 471,
+      "scrollY": 374,
+      "scrollMax": 374,
+      "floatTop": 207,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 207,
+       "bottom": 593,
+       "left": 1034,
+       "w": 156,
+       "h": 386,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": -348,
+    "pagesGapNeg": 7
+   }
+  },
+  "redev": {
+   "360": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 933,
+      "scrollMax": 933,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 382,
+      "scrollMax": 382,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 947,
+      "scrollMax": 947,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 789,
+      "scrollMax": 789,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1871,
+      "scrollMax": 1871,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 306,
+      "secBottom": 410,
+      "scrollY": 996,
+      "scrollMax": 996,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": 221,
+    "pagesGapNeg": 0
+   },
+   "390": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 851,
+      "scrollMax": 851,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 382,
+      "scrollMax": 382,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 926,
+      "scrollMax": 926,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 766,
+      "scrollMax": 766,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1722,
+      "scrollMax": 1722,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 306,
+      "secBottom": 410,
+      "scrollY": 925,
+      "scrollMax": 925,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": 221,
+    "pagesGapNeg": 0
+   },
+   "1280": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": -310,
+      "secBottom": 556,
+      "scrollY": 482,
+      "scrollMax": 482,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 266,
+      "scrollMax": 266,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 692,
+      "scrollMax": 692,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": -309,
+      "secBottom": 555,
+      "scrollY": 829,
+      "scrollMax": 829,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": -310,
+      "secBottom": 556,
+      "scrollY": 1443,
+      "scrollMax": 1443,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": -224,
+      "secBottom": 471,
+      "scrollY": 588,
+      "scrollMax": 588,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": -310,
+    "pagesGapNeg": 6
+   }
+  },
+  "auction": {
+   "360": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1968,
+      "scrollMax": 1968,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 250,
+      "scrollMax": 250,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 529,
+      "scrollMax": 529,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 825,
+      "scrollMax": 825,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 2938,
+      "scrollMax": 2938,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 306,
+      "secBottom": 410,
+      "scrollY": 1956,
+      "scrollMax": 1956,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 256,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 340,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": 221,
+    "pagesGapNeg": 0
+   },
+   "390": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 1808,
+      "scrollMax": 1808,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 228,
+      "scrollMax": 228,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": 221,
+      "secBottom": 495,
+      "scrollY": 529,
+      "scrollMax": 529,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": 222,
+      "secBottom": 495,
+      "scrollY": 713,
+      "scrollMax": 713,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": 222,
+      "secBottom": 494,
+      "scrollY": 2752,
+      "scrollMax": 2752,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": 306,
+      "secBottom": 410,
+      "scrollY": 1807,
+      "scrollMax": 1807,
+      "floatTop": 700,
+      "vh": 844,
+      "fab": {
+       "shown": true,
+       "top": 700,
+       "bottom": 752,
+       "left": 286,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 768,
+       "bottom": 832,
+       "left": 10,
+       "w": 370,
+       "h": 64,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": 221,
+    "pagesGapNeg": 0
+   },
+   "1280": {
+    "pages": 6,
+    "urlAfter": "http://localhost:8765/",
+    "perPage": [
+     {
+      "i": 1,
+      "gap": -310,
+      "secBottom": 556,
+      "scrollY": 1333,
+      "scrollMax": 1333,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 2,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 103,
+      "scrollMax": 103,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 3,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 395,
+      "scrollMax": 395,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 4,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 597,
+      "scrollMax": 597,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 5,
+      "gap": -309,
+      "secBottom": 556,
+      "scrollY": 2201,
+      "scrollMax": 2201,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     },
+     {
+      "i": 6,
+      "gap": -225,
+      "secBottom": 471,
+      "scrollY": 1528,
+      "scrollMax": 1528,
+      "floatTop": 230,
+      "vh": 800,
+      "fab": {
+       "shown": true,
+       "top": 724,
+       "bottom": 776,
+       "left": 1102,
+       "w": 88,
+       "h": 52,
+       "fs": "15px"
+      },
+      "dock": {
+       "shown": true,
+       "top": 230,
+       "bottom": 570,
+       "left": 1034,
+       "w": 156,
+       "h": 340,
+       "fs": "16px"
+      },
+      "bodyPad": "0px",
+      "appPad": "0px"
+     }
+    ],
+    "neverClearStep50": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "minGap": -310,
+    "pagesGapNeg": 6
+   }
+  }
+ },
+ "keyboard": {
+  "wizardNumberInput": true,
+  "kb336": {
+   "vh": 508,
+   "input": {
+    "top": 224,
+    "bottom": 276,
+    "h": 52,
+    "shown": true
+   },
+   "submit": {
+    "top": 225,
+    "bottom": 274,
+    "h": 49,
+    "shown": true
+   },
+   "fab": {
+    "top": 440,
+    "bottom": 492,
+    "h": 52,
+    "shown": true
+   },
+   "dock": {
+    "top": 522,
+    "bottom": 586,
+    "h": 64,
+    "shown": true
+   },
+   "wback": null,
+   "question": {
+    "top": 141,
+    "bottom": 173,
+    "h": 31,
+    "shown": true
+   },
+   "inputFont": "22px",
+   "inputVisible": true,
+   "submitVisible": true,
+   "fabOverInput": false
+  },
+  "kb420": {
+   "vh": 424,
+   "input": {
+    "top": 224,
+    "bottom": 276,
+    "h": 52,
+    "shown": true
+   },
+   "submit": {
+    "top": 225,
+    "bottom": 274,
+    "h": 49,
+    "shown": true
+   },
+   "fab": {
+    "top": 356,
+    "bottom": 408,
+    "h": 52,
+    "shown": true
+   },
+   "dock": {
+    "top": 438,
+    "bottom": 502,
+    "h": 64,
+    "shown": true
+   },
+   "wback": null,
+   "question": {
+    "top": 141,
+    "bottom": 173,
+    "h": 31,
+    "shown": true
+   },
+   "inputFont": "22px",
+   "inputVisible": true,
+   "submitVisible": true,
+   "fabOverInput": false
+  },
+  "inputFontSizeIOSZoom": "22px",
+  "resultInputPage": 1,
+  "resultInput": {
+   "id": "lc-p",
+   "type": "number",
+   "fs": "16px",
+   "top": 238,
+   "bottom": 286,
+   "vh": 508,
+   "fab": {
+    "top": 364,
+    "bottom": 416
+   },
+   "dock": {
+    "top": 432,
+    "bottom": 496
+   },
+   "coveredByFloating": false
+  }
+ },
+ "zoom": {
+  "320": {
+   "home": {
+    "sw": 320,
+    "iw": 320
+   },
+   "buyResult": {
+    "pages": 7,
+    "maxHorizOverflowPx": 0,
+    "elementsPastRight": 3
+   }
+  },
+  "180": {
+   "home": {
+    "sw": 180,
+    "iw": 180
+   },
+   "buyResult": {
+    "pages": 7,
+    "maxHorizOverflowPx": 67,
+    "elementsPastRight": 29
+   }
+  },
+  "viewportMeta": "width=device-width, initial-scale=1"
+ },
+ "dict": {
+  "360": {
+   "bodySheetOpen": true,
+   "activeEl": "INPUT#dq.",
+   "activeFont": "17px",
+   "role": "<div class=\"sheet on\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby",
+   "sheetH": 0,
+   "vh": 844,
+   "escCloses": true,
+   "focusAfterClose": "BUTTON#dictbtn"
+  },
+  "1280": {
+   "bodySheetOpen": true,
+   "activeEl": "INPUT#dq.",
+   "activeFont": "17px",
+   "role": "<div class=\"sheet on\" id=\"sheet\" role=\"dialog\" aria-modal=\"true\" aria-labelledby",
+   "sheetH": 0,
+   "vh": 800,
+   "escCloses": true,
+   "focusAfterClose": "BUTTON#dictbtn"
+  }
+ },
+ "tab": {
+  "stops": [
+   {
+    "t": "처음으로",
+    "tag": "BUTTON",
+    "outline": "auto 1px",
+    "shadow": false,
+    "inView": true
+   },
+   {
+    "t": "나이트 모드로 바꾸기",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": false,
+    "inView": true
+   },
+   {
+    "t": "처음 집 사요구입 대출 ·",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "전세·월세 구해요전세대출 ",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "결혼 예정이에요신혼부부 우",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "아이가 생겼어요신생아 특례",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "잘 모르겠어요, 처음부터 ",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": false,
+    "inView": true
+   },
+   {
+    "t": "재개발·재건축규제 판정 ·",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "경매입찰가 · 권리분석",
+    "tag": "BUTTON",
+    "outline": "solid 3px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "참고한 출처 전체 보기",
+    "tag": "SUMMARY",
+    "outline": "solid 3px",
+    "shadow": false,
+    "inView": true
+   },
+   {
+    "t": "부동산 용어 사전 열기",
+    "tag": "BUTTON",
+    "outline": "auto 1px",
+    "shadow": true,
+    "inView": true
+   },
+   {
+    "t": "대출규칙",
+    "tag": "A",
+    "outline": "auto 1px",
+    "shadow": false,
+    "inView": false
+   },
+   {
+    "t": "추천",
+    "tag": "A",
+    "outline": "auto 1px",
+    "shadow": false,
+    "inView": false
+   },
+   {
+    "t": "필요한 돈",
+    "tag": "A",
+    "outline": "auto 1px",
+    "shadow": false,
+    "inView": false
+   }
+  ],
+  "withoutVisibleRing": 0,
+  "offscreenStops": 3,
+  "nullStops": 0
+ },
+ "share": {
+  "urlAfterWizard": "http://localhost:8765/",
+  "hasHashOrQuery": false,
+  "externalHosts": [
+   "fonts.googleapis.com",
+   "jipgil-api.moonsu1016.workers.dev"
+  ],
+  "meta": {
+   "og": 0,
+   "twitter": 0,
+   "desc": false,
+   "canonical": false,
+   "robots": false,
+   "referrer": false,
+   "title": "집길 부동산 길잡이"
+  },
+  "shareUi": {
+   "shareBtn": [],
+   "navShare": "undefined"
+  },
+  "storage": {
+   "jg-profile": {
+    "len": 217,
+    "fields": [
+     "goal",
+     "age",
+     "married",
+     "newlywed",
+     "myIncome",
+     "netAssets",
+     "children",
+     "region",
+     "district",
+     "lawd",
+     "regulated",
+     "housePrice",
+     "homeless",
+     "firstHome"
+    ]
+   },
+   "jg-theme": {
+    "len": 5,
+    "fields": null
+   },
+   "jg-score": {
+    "len": 31,
+    "fields": [
+     "s-hy",
+     "s-dep",
+     "s-acc"
+    ]
+   }
+  },
+  "deleteUi": [
+   "처음부터 다시"
+  ]
+ },
+ "note": "neverClearStep50은 INT CLEAR_JS 방식(인덱스 기준). 요소 동일성 방식(occ2)과 결과가 달라 확정값이 아님. 상세는 UX-005 문서 4.2.",
+ "occ2": {
+  "buy-360": {
+   "neverClear": [
+    0,
+    3,
+    1,
+    0,
+    6,
+    16,
+    4
+   ],
+   "sum": 30,
+   "examples": [
+    [
+     2,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년월세 지원 (정부)안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     2,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년 주택드림 청약통장안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     2,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "서울시 신혼부부 임차보증금 이자지원안 맞",
+      "h": 101
+     }
+    ],
+    [
+     3,
+     {
+      "tag": "P",
+      "cls": "sub",
+      "t": "취득세는 1주택·전용 85㎡ 이하 기준이",
+      "h": 92
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "LABEL",
+      "cls": "",
+      "t": "잔금일에 등기부등본을 다시 떼어 봤나요?",
+      "h": 105
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "LABEL",
+      "cls": "",
+      "t": "입주 당일 전입신고와 확정일자를 받았나요",
+      "h": 104
+     }
+    ]
+   ]
+  },
+  "jeonse-360": {
+   "neverClear": [
+    3,
+    0,
+    0,
+    0,
+    16,
+    0
+   ],
+   "sum": 19,
+   "examples": [
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "디딤돌대출 (신혼가구)안 맞는 조건: 혼",
+      "h": 102
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년월세 지원 (정부)안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년 주택드림 청약통장안 맞는 조건: 만",
+      "h": 80
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "청년특례 전세대출보증 지원대상·한도 확대",
+      "h": 56
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "1차 정책브리핑(금융위원회, 2026-0",
+      "h": 20
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "DSR 장래소득 인정 여부 고지 의무화 ",
+      "h": 58
+     }
+    ]
+   ]
+  },
+  "monthly-360": {
+   "neverClear": [
+    5,
+    0,
+    0,
+    0,
+    14,
+    0
+   ],
+   "sum": 19,
+   "examples": [
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년전용 버팀목 전세자금대출안 맞는 조건",
+      "h": 102
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "신혼부부전용 전세자금대출안 맞는 조건: ",
+      "h": 102
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년 주택드림 청약통장안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "서울시 청년 임차보증금 이자지원안 맞는 ",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "서울시 신혼부부 임차보증금 이자지원안 맞",
+      "h": 101
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "청년특례 전세대출보증 지원대상·한도 확대",
+      "h": 56
+     }
+    ]
+   ]
+  },
+  "marry-360": {
+   "neverClear": [
+    0,
+    0,
+    1,
+    0,
+    6,
+    23,
+    4
+   ],
+   "sum": 34,
+   "examples": [
+    [
+     3,
+     {
+      "tag": "P",
+      "cls": "sub",
+      "t": "취득세는 1주택·전용 85㎡ 이하 기준이",
+      "h": 92
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "LABEL",
+      "cls": "",
+      "t": "잔금일에 등기부등본을 다시 떼어 봤나요?",
+      "h": 105
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "LABEL",
+      "cls": "",
+      "t": "입주 당일 전입신고와 확정일자를 받았나요",
+      "h": 104
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "INPUT",
+      "cls": "",
+      "t": "",
+      "h": 22
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "BUTTON",
+      "cls": "term",
+      "t": "전입신고",
+      "h": 27
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "BUTTON",
+      "cls": "term",
+      "t": "확정일자",
+      "h": 27
+     }
+    ]
+   ]
+  },
+  "redev-360": {
+   "neverClear": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sum": 0,
+   "examples": []
+  },
+  "auction-360": {
+   "neverClear": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sum": 0,
+   "examples": []
+  },
+  "buy-390": {
+   "neverClear": [
+    0,
+    2,
+    0,
+    0,
+    0,
+    16,
+    4
+   ],
+   "sum": 22,
+   "examples": [
+    [
+     2,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년 주택드림 청약통장안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     2,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "서울시 신혼부부 임차보증금 이자지원안 맞",
+      "h": 80
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "청년특례 전세대출보증 지원대상·한도 확대",
+      "h": 56
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "1차 정책브리핑(금융위원회, 2026-0",
+      "h": 20
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "DSR 장래소득 인정 여부 고지 의무화 ",
+      "h": 58
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "BUTTON",
+      "cls": "term",
+      "t": "DSR",
+      "h": 29
+     }
+    ]
+   ]
+  },
+  "jeonse-390": {
+   "neverClear": [
+    2,
+    0,
+    0,
+    0,
+    16,
+    0
+   ],
+   "sum": 18,
+   "examples": [
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년월세 지원 (정부)안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년 주택드림 청약통장안 맞는 조건: 만",
+      "h": 80
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "청년특례 전세대출보증 지원대상·한도 확대",
+      "h": 56
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "1차 정책브리핑(금융위원회, 2026-0",
+      "h": 20
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "DSR 장래소득 인정 여부 고지 의무화 ",
+      "h": 58
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "BUTTON",
+      "cls": "term",
+      "t": "DSR",
+      "h": 29
+     }
+    ]
+   ]
+  },
+  "monthly-390": {
+   "neverClear": [
+    4,
+    0,
+    0,
+    0,
+    14,
+    0
+   ],
+   "sum": 18,
+   "examples": [
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "신혼부부전용 전세자금대출안 맞는 조건: ",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "청년 주택드림 청약통장안 맞는 조건: 만",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "서울시 청년 임차보증금 이자지원안 맞는 ",
+      "h": 81
+     }
+    ],
+    [
+     1,
+     {
+      "tag": "BUTTON",
+      "cls": "row-item",
+      "t": "서울시 신혼부부 임차보증금 이자지원안 맞",
+      "h": 80
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "청년특례 전세대출보증 지원대상·한도 확대",
+      "h": 56
+     }
+    ],
+    [
+     5,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "1차 정책브리핑(금융위원회, 2026-0",
+      "h": 20
+     }
+    ]
+   ]
+  },
+  "marry-390": {
+   "neverClear": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    23,
+    4
+   ],
+   "sum": 27,
+   "examples": [
+    [
+     6,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "버팀목 신혼부부 결혼페널티 완화",
+      "h": 28
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "2차 한국경제 via 네이트뉴스 (202",
+      "h": 20
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "2차 GitHub 공개 저장소 (주택도시",
+      "h": 40
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "H3",
+      "cls": "",
+      "t": "보금자리론 결혼페널티 완화",
+      "h": 29
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "BUTTON",
+      "cls": "term",
+      "t": "보금자리론",
+      "h": 29
+     }
+    ],
+    [
+     6,
+     {
+      "tag": "A",
+      "cls": "",
+      "t": "1차 정책브리핑(금융위원회, 2026-0",
+      "h": 20
+     }
+    ]
+   ]
+  },
+  "redev-390": {
+   "neverClear": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sum": 0,
+   "examples": []
+  },
+  "auction-390": {
+   "neverClear": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sum": 0,
+   "examples": []
+  }
+ }
+}
