@@ -1,0 +1,5 @@
+# CT-047 QA005 검토
+2026-11-30. CT045-R1 축소 QA 완료 승인. GitHub PR head 직접 확인 #11 6aa50a2a7d84a3bc5c1f1cf0039b63724bbee558 non-draft, #22 451aaadda8872938f354ff8effaf2c300c931111 draft, 모두 미병합. 테스트/Actions 로그/댓글 독립 재검증 없음.
+#11 독립 QA 보고 PASS: UTC/KST 각각19 pass+1 todo, DOM 단계6/6, 변형4/4, common47/47, Actions 결론 success. 로컬 smoke/features 280초 중단 22/21건 실패0, 완주 PENDING 유지, Actions success 별도 증거. #11 우선 병합 검토 후보, CT016 #8→#11, 최신 trial/자동배포 영향/사용자 승인 유지. 최소 실행건수 단언 검토 및 todo 별도 집계, #17 병합 후 worker todo 제거.
+#22 독립 QA 보고 17/17+31/31, 읽기/삭제/재확인 실패 ok:false, 빈 kinds/no-store 거부, 키10/10 및 소유자 수동 대조 보고. CT037 삭제 허위 성공 P0 모듈 범위 해소 인정, UI/통합/다른 탭/구버전 재생성/Safari 및 HOME_KEYS 대조 미검증으로 기능 출시/병합 제한 유지. 최초 unreadable→absent removed 제외 변형 검출 시험 및 문서 소유자 자동 대조 추가, #14 의존 문서 참조 해결 후 통합 검증. #14 a90f7fd 자체 독립 검증 완료로 간주 금지. 기존 #16/17/18/19/20/21/25/26 및 #12 잔여, main 보호, QA001 P1-4/P1-7 유지. 신규 P0/P1 없음은 검증 범위 한정.
+Claude 사용량 제한: INT/QA 축소 업무 종료, 추가 착수 충전 이후 사용자 ㅂㅂ 시 재배분. GPT02~08 보고 대기, 즉시 대상 1/8 및 조건부 QA 1/1 접수(전체 이번 착수 2/9). 신규 업무지시 미발행. 코드/설정/병합/배포 변경 없음.

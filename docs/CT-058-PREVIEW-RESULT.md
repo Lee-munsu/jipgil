@@ -1,0 +1,2 @@
+# CT-058 Preview verification
+2026-11-30. 사용자 제공 화면: Production Automatic deployments paused, main 05bbdf6 유지. 테스트 문서 commit 5df9d9f, Cloudflare 목록 No deployment available, 이전 d84adc5 배포 URL 존재. 해당 브랜치 테스트 미배포 확인. Preview 로그인 제한 및 사용자 로그인 성공 기존 증거 유지. 모든 브랜치/기존 URL/비인가 계정 접근/Worker SHA 및 권리 검증 완료 아님. CT 문서 기록 재개, 코드/설정/배포 변경 승인 아님.
