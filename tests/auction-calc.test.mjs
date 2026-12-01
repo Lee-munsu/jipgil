@@ -688,3 +688,87 @@ test('경계값: 1,000억원·연소득 상한·입찰보증금 비율', () => {
   assert.deepEqual(chk({ depr: '1' }).err, []);
   assert.deepEqual(chk({ depr: '99' }).err, []);
 });
+
+// ───────────────── CT-094 / AUC-DEV-005: 독립 QA 잔여 사례(Q01·Q02·Q08·Q09·Q10·Q14) 구조 ─────────────────
+// 원칙: 법원 단수처리·재원 근거가 없는 값은 확정하지 않아요(HOLD). 화면·index.html 변경 없이 테스트만 추가.
+// todo = 지금 코드가 아직 CT-094 기준에 못 미치는 곳. index 슬롯 승인 뒤 패치(docs/AUCTION-CT094-REVIEW.md)로 해결.
+const CT = { who: 'one', base: '2025-06-01', mv: '2025-07-10', occ: 'same', fixS: 'date', fix: '2025-07-10', dep: '1500', ask: 'y', reg: '2025-12-01',
+  secS: 'same', prev: 'none', cap: '5500', pay: '2000', smallFrom: '2023-02-21', bid: '2000', sen: '0', today: '2026-12-01' };
+const ct94 = o => AUC.tenant({ ...CT, ...o });
+
+test('CT-094 Q01: 낙찰가만 알고 실제 배당재원(비용·이자·몰수금)을 모르면 최우선변제·인수금액을 확정하지 않아요', { todo: '현재 코드는 낙찰가×0.99로 자동 차감(AUCALC 919행). index 슬롯7 승인 후 패치' }, () => {
+  const r = ct94({ mv: '2025-05-01', fix: '2025-05-31' });   // 대항력 있는 선순위 세입자 → 인수금액이 재원에 달려 있음
+  assert.equal(r.dk, true);
+  assert.equal(r.sp, null);
+  assert.ok(r.hold.includes('pool'));
+  assert.equal(r.take, null);
+});
+
+test('CT-094 Q02: 실제 배당재원을 직접 넣으면(1980) 한도 990, 낙찰가만으로는 확정 안 함 (2001다8974)', { todo: '배당재원 입력칸(pool)이 아직 없음 — 패치안 참고' }, () => {
+  assert.equal(ct94({ pool: '1980' }).sp, 990);
+  assert.equal(ct94({ pool: '2000' }).sp, 1000);
+});
+
+test('CT-094: 계산 구간에 낙찰가×0.99 같은 자동 차감 상수가 없어야 해요', { todo: '919행 제거 대기' }, () => {
+  assert.ok(!/\*\s*0\.99\b/.test(m[0]));
+});
+
+test('CT-094 Q08: 담보 없음 확인·복수·재설정은 서로 다른 보류 코드, 최우선변제는 미확정(null)', () => {
+  const none = ct94({ secS: 'none' }), cplx = ct94({ secS: 'complex' }), unk = ct94({ secS: 'unk' });
+  assert.ok(none.hold.includes('sec-none') && !none.hold.includes('sec-complex'));
+  assert.ok(cplx.hold.includes('sec-complex') && !cplx.hold.includes('sec-none'));
+  assert.ok(unk.hold.includes('sec'));
+  for (const r of [none, cplx, unk]) { assert.equal(r.sp, null); assert.equal(r.smallKnown, false); assert.equal(r.small, null) }
+});
+
+test('CT-094 Q08: 날짜를 모르면 말소기준일을 최초 담보물권일로 대신 쓰지 않아요', () => {
+  const r = ct94({ secS: 'date', sec: '' });
+  assert.equal(r.secDay, null); assert.equal(r.sp, null); assert.ok(r.hold.includes('sec'));
+});
+
+test('CT-094 Q09: 2018 개정 경계 — 2018-09-17까지 이전 표, 09-18부터 새 표(서울 11000/3700·과밀 10000/3400·광역 6000/2000·기타 5000/1700)', () => {
+  const hist = JSON.parse(readFileSync(fileURLToPath(new URL('../data/invest.json', import.meta.url)), 'utf8')).auction.smallHist;
+  const at = (tier, day) => AUC.smallAt(hist, tier, day);
+  assert.deepEqual([at('서울', '2018-09-18').cap, at('서울', '2018-09-18').pay], [11000, 3700]);
+  assert.deepEqual([at('과밀', '2018-09-18').cap, at('과밀', '2018-09-18').pay], [10000, 3400]);
+  assert.deepEqual([at('광역', '2018-09-18').cap, at('광역', '2018-09-18').pay], [6000, 2000]);
+  assert.deepEqual([at('기타', '2018-09-18').cap, at('기타', '2018-09-18').pay], [5000, 1700]);
+  assert.deepEqual([at('서울', '2018-09-17').cap, at('서울', '2018-09-17').pay], [10000, 3400]);
+});
+
+test('CT-094 Q09: 2023-02-21 이전 담보물권은 지역을 골라도 표는 참고값, 계산(sp)은 미확정 + small-basis 보류 (당시 시·군 경계 미확인)', () => {
+  const r = ct94({ secS: 'date', sec: '2018-10-01', base: '2018-10-01', mv: '2018-06-01', fix: '2018-06-01', reg: '2019-01-01', cap: '10000', pay: '3400',
+    hist: JSON.parse(readFileSync(fileURLToPath(new URL('../data/invest.json', import.meta.url)), 'utf8')).auction.smallHist, tier: '과밀' });
+  assert.equal(r.smallKnown, false); assert.equal(r.sp, null); assert.ok(r.hold.includes('small-basis'));
+  assert.ok(r.smallRef && !r.smallRef.none);   // 참고용 표시만
+});
+
+test('CT-094 Q10: 이미 대항력이 있는 세입자의 확정일자가 근저당(말소기준)과 같은 날이면 순위 보류(same)', () => {
+  const r = ct94({ mv: '2025-05-01', fix: '2025-06-01' });
+  assert.equal(r.dk, true); assert.equal(r.rank, 'same'); assert.ok(r.hold.includes('rank-same'));
+});
+
+test('CT-094 Q10: 확정일자가 말소기준보다 하루 앞서면 first, 하루 뒤면 late — 보류 아님', () => {
+  const a = ct94({ mv: '2025-05-01', fix: '2025-05-31' }), b = ct94({ mv: '2025-05-01', fix: '2025-06-02' });
+  assert.equal(a.rank, 'first'); assert.ok(!a.hold.includes('rank-same'));
+  assert.equal(b.rank, 'late'); assert.ok(!b.hold.includes('rank-same'));
+});
+
+test('CT-094 Q14: 같은 주택 소액임차인 여러 명은 자동 배분하지 않고 보류, 배분 함수도 공개하지 않아요(단수처리 근거 미확보)', () => {
+  const r = AUC.tenant({ who: 'many' });
+  assert.equal(r.state, 'many'); assert.deepEqual(r.hold, ['many']); assert.equal(r.take, null);
+  assert.ok(!Object.keys(AUC).some(k => /alloc|distrib|prorat/i.test(k)));
+});
+
+test('CT-094 Q14 기대값 고정(명세 시험, 구현 아님): 재원 1억·대상액 30/20/10백만 → 한도 5천만, 정확 비율 합계 = 한도, 정수 절사 합 49,999,999원 → 잔여 1원은 확정 지급액 보류', () => {
+  // 유리수(BigInt 분수)로 계산. 법원 단수처리 규칙을 정한 것이 아니라 QA가 기대하는 불변식만 확인해요.
+  const limit = 100_000_000n / 2n, dem = [30_000_000n, 20_000_000n, 10_000_000n], tot = dem.reduce((a, b) => a + b);
+  const exact = dem.map(d => ({ n: limit * d, d: tot }));             // 한도×대상액/합계
+  const floors = exact.map(x => x.n / x.d);
+  assert.deepEqual(floors, [25_000_000n, 16_666_666n, 8_333_333n]);
+  assert.equal(floors.reduce((a, b) => a + b), 49_999_999n);
+  assert.equal(limit - floors.reduce((a, b) => a + b), 1n);            // 잔여 1원 — 배분 규칙 미확정
+  assert.equal(exact.reduce((s, x) => s + x.n * tot / x.d, 0n) / tot, limit);   // 정확 합 = 한도
+  const rev = [...dem].reverse().map(d => limit * d / tot).reverse();   // 입력 순서가 달라도 같은 값
+  assert.deepEqual(rev, floors);
+});
