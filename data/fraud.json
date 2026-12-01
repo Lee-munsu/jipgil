@@ -287,6 +287,42 @@
    "publisher": "주택도시보증공사(HUG) 안심전세포털",
    "title": "전세보증금 반환보증 가입 가능 여부 자가진단·전세사기 예방",
    "url": "https://www.khug.or.kr/jeonse/"
+  },
+  "khug-guarantee": {
+   "tier": 1,
+   "publisher": "주택도시보증공사(HUG) 전세보증금반환보증 안내 (2026-11-29 확인, 페이지에 시행일 표시 없음)",
+   "title": "보증금+선순위 채권이 인정 주택가격의 90% 이하 등 가입 조건(선순위 한도·주택 유형·신청 시기 별도)",
+   "url": "https://khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabMenu=Y"
+  },
+  "khug-price": {
+   "tier": 1,
+   "publisher": "주택도시보증공사(HUG) 주택가격 산정 안내 (2026-11-29 확인)",
+   "title": "공시가격 기준 산정 시 인정 주택가격 = 공시가격의 140% (126%는 이 방식에서 선순위 차감 전 값)",
+   "url": "https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabId=1"
+  },
+  "law-ntax-109": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "국세징수법 제109조(미납국세 등의 열람): 계약 전 임대인 동의, 계약 후 보증금 1천만원 초과는 임대차 시작일까지 동의 없이 열람, 임대인 통지",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034421709"
+  },
+  "law-ltax-6": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "지방세징수법 제6조(미납지방세 등의 열람): 지방세는 지방자치단체에서 같은 조건으로 열람",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032052521"
+  },
+  "law-ltax-dec-8": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "지방세징수법 시행령 제8조: 미납지방세 열람 신청 절차",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033783805"
+  },
+  "law-trust-31": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "신탁법 제31조(수탁자의 권한): 수탁자가 신탁재산을 관리·처분할 권한, 신탁행위로 제한 가능",
+   "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%8B%A0%ED%83%81%EB%B2%95/%EC%A0%9C31%EC%A1%B0"
   }
  },
  "buyerTypes": [

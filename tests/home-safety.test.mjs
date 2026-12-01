@@ -53,8 +53,19 @@ test('index.html: 주거 화면에 확정·안전 단정 표현이 남아 있지
   for (const b of banned) assert.ok(!html.includes(b), '남아 있음: ' + b);
 });
 
-test('index.html: 체크리스트 법률 문구에 출처가 붙어 있음', () => {
-  for (const id of ['law-lease-3', 'moj-0717', 'ytn-tax-0118', 'korea-trust', 'khan-hug126']) assert.ok(html.includes(id), '출처 없음: ' + id);
+test('index.html: 체크리스트 법률 문구에 공식 출처가 붙어 있음 (HOME-004)', () => {
+  const ids = ['law-lease-3', 'moj-0717', 'khug-guarantee', 'khug-price', 'law-ntax-109', 'law-ltax-6', 'law-ltax-dec-8', 'law-trust-31'];
   const fr = JSON.parse(readFileSync(new URL('../data/fraud.json', import.meta.url), 'utf8'));
-  for (const id of ['law-lease-3', 'moj-0717', 'ytn-tax-0118', 'korea-trust', 'khan-hug126']) assert.ok(fr.sources[id] && fr.sources[id].url, 'fraud.json 출처 없음: ' + id);
+  const m = html.match(/const CK_SRC=\[([^\]]*)\]/);
+  assert.ok(m, 'CK_SRC 없음');
+  for (const id of ids) {
+    assert.ok(m[1].includes("'" + id + "'"), 'CK_SRC에 없음: ' + id);
+    assert.ok(fr.sources[id] && /^https:\/\/(www\.)?(law\.go\.kr|khug\.or\.kr|moj\.go\.kr)\//.test(fr.sources[id].url) && fr.sources[id].tier === 1, '공식 출처 아님: ' + id);
+  }
+});
+
+test('index.html: HOME-004에서 삭제 권고된 일률 단정 문구가 없음', () => {
+  for (const b of ['동의 없이 계약하면 집이 팔릴 때 새 주인에게 대항할 수 없어요', '공시가격의 126%를 넘으면 가입이 어려워요', '주택가격의 90% 이내여야 해요']) assert.ok(!html.includes(b), '남아 있음: ' + b);
+  assert.ok(html.includes('지방세는 시·군·구청'), '지방세 열람 장소 안내');
+  assert.ok(html.includes('선순위 채권을 빼기 전 숫자'), '126%는 선순위 차감 전');
 });
