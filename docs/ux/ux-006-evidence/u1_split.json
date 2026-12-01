@@ -1,0 +1,4071 @@
+{
+ "buy-360": [
+  {
+   "p": 1,
+   "A": {
+    "total": 57,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 추천 →"
+   },
+   "C1": {
+    "n": 13,
+    "t": "다음: 추천 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 63,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 대출규칙"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 대출규칙",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 5,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "3생애최초 주택 취득세 감",
+      "top": 632,
+      "bottom": 827
+     },
+     {
+      "tag": "BUTTON",
+      "t": "6버팀목 전세자금대출 (일",
+      "top": 679,
+      "bottom": 828
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "조건이 맞지 않는 제도 6",
+      "top": 675,
+      "bottom": 721
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 40,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 3,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 3,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 69,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 4,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "서울 구별",
+      "top": 774,
+      "bottom": 810
+     },
+     {
+      "tag": "BUTTON",
+      "t": "전국",
+      "top": 774,
+      "bottom": 810
+     },
+     {
+      "tag": "BUTTON",
+      "t": "이전← 필요한 돈",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 71,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 29,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 29,
+    "covered": 11,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "기획부동산처음 사는 분은 ",
+      "top": 635,
+      "bottom": 707
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 7가지 더 보기",
+      "top": 725,
+      "bottom": 771
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 700,
+      "bottom": 736
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "2차 뱅크몰 (HF 공시 ",
+      "top": 705,
+      "bottom": 724
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "6건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 7,
+   "A": {
+    "total": 26,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "잔금·등기·입주",
+      "top": 673,
+      "bottom": 717
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "내 청약 가점 계산해 보기",
+      "top": 761,
+      "bottom": 807
+     }
+    ]
+   }
+  }
+ ],
+ "jeonse-360": [
+  {
+   "p": 1,
+   "A": {
+    "total": 63,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 필요한 돈 →"
+   },
+   "C1": {
+    "n": 11,
+    "t": "다음: 필요한 돈 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 11,
+    "covered": 5,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "2버팀목 전세자금대출 (일",
+      "top": 553,
+      "bottom": 748
+     },
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (생애최초)금",
+      "top": 589,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "6보금자리론한국주택금융공사",
+      "top": 695,
+      "bottom": 840
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 12,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 303,
+    "floatTop": 700,
+    "gap": 397,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 4,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 4,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 53,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 18,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 18,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "서울 구별",
+      "top": 764,
+      "bottom": 800
+     },
+     {
+      "tag": "BUTTON",
+      "t": "전국",
+      "top": 764,
+      "bottom": 800
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사기예방 →",
+      "top": 725,
+      "bottom": 769
+     }
+    ]
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 104,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 54,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 54,
+    "covered": 15,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "이중계약 · 가짜 집주인대",
+      "top": 654,
+      "bottom": 726
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 4가지 더 보기",
+      "top": 744,
+      "bottom": 790
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 700,
+      "bottom": 736
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "2차 뱅크몰 (HF 공시 ",
+      "top": 705,
+      "bottom": 724
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "6건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 25,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "잔금·입주",
+      "top": 690,
+      "bottom": 734
+     },
+     {
+      "tag": "BUTTON",
+      "t": "이전← 바뀐점",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "처음 페이지로 ↺",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  }
+ ],
+ "monthly-360": [
+  {
+   "p": 1,
+   "A": {
+    "total": 54,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 필요한 돈 →"
+   },
+   "C1": {
+    "n": 9,
+    "t": "다음: 필요한 돈 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 4,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "2디딤돌대출 (생애최초)금",
+      "top": 539,
+      "bottom": 795
+     },
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (일반)금리가",
+      "top": 649,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "신생아 특례 버팀목대출2년",
+      "top": 763,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 12,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 303,
+    "floatTop": 700,
+    "gap": 397,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 4,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 4,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 53,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 18,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 18,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "서울 구별",
+      "top": 739,
+      "bottom": 775
+     },
+     {
+      "tag": "BUTTON",
+      "t": "전국",
+      "top": 739,
+      "bottom": 775
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사기예방 →",
+      "top": 725,
+      "bottom": 769
+     }
+    ]
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 101,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 51,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 51,
+    "covered": 15,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "무자격 중개 · 불법건축물",
+      "top": 648,
+      "bottom": 720
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 4가지 더 보기",
+      "top": 738,
+      "bottom": 784
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 699,
+      "bottom": 735
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "2차 뱅크몰 (HF 공시 ",
+      "top": 705,
+      "bottom": 724
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "5건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 21,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 10,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 10,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "처음 페이지로 ↺",
+      "top": 704,
+      "bottom": 748
+     }
+    ]
+   }
+  }
+ ],
+ "marry-360": [
+  {
+   "p": 1,
+   "A": {
+    "total": 57,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 추천 →"
+   },
+   "C1": {
+    "n": 13,
+    "t": "다음: 추천 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 80,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 대출규칙"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 대출규칙",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 5,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (일반)금리가",
+      "top": 649,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "6신혼부부전용 전세자금대출",
+      "top": 672,
+      "bottom": 822
+     },
+     {
+      "tag": "BUTTON",
+      "t": "7서울시 신혼부부 임차보증",
+      "top": 668,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 45,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 3,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 3,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 69,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 4,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "서울 구별",
+      "top": 774,
+      "bottom": 810
+     },
+     {
+      "tag": "BUTTON",
+      "t": "전국",
+      "top": 774,
+      "bottom": 810
+     },
+     {
+      "tag": "BUTTON",
+      "t": "이전← 필요한 돈",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 71,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 29,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 29,
+    "covered": 11,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "기획부동산처음 사는 분은 ",
+      "top": 635,
+      "bottom": 707
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 7가지 더 보기",
+      "top": 725,
+      "bottom": 771
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 700,
+      "bottom": 736
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "2차 뱅크몰 (HF 공시 ",
+      "top": 705,
+      "bottom": 724
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "8건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 7,
+   "A": {
+    "total": 26,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "잔금·등기·입주",
+      "top": 673,
+      "bottom": 717
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "내 청약 가점 계산해 보기",
+      "top": 761,
+      "bottom": 807
+     }
+    ]
+   }
+  }
+ ],
+ "redev-360": [
+  {
+   "p": 1,
+   "A": {
+    "total": 35,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 수익계산 →"
+   },
+   "C1": {
+    "n": 12,
+    "t": "다음: 수익계산 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "아직은 조합원 지위를 넘겨",
+      "top": 709,
+      "bottom": 762
+     },
+     {
+      "tag": "A",
+      "t": "2차 헤럴드경제 (2026",
+      "top": 689,
+      "bottom": 709
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 수익계산 →",
+      "top": 798,
+      "bottom": 842
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 23,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 규제판정"
+   },
+   "C1": {
+    "n": 9,
+    "t": "이전← 규제판정",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 규제판정",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사업단계 →",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 44,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 수익계산"
+   },
+   "C1": {
+    "n": 8,
+    "t": "이전← 수익계산",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 8,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "국토부 실거래가 공개시스템",
+      "top": 683,
+      "bottom": 775
+     },
+     {
+      "tag": "A",
+      "t": "1차 서울시 내 손안에 서",
+      "top": 813,
+      "bottom": 833
+     },
+     {
+      "tag": "A",
+      "t": "1차 서울시 정비사업 정보",
+      "top": 825,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 85,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 사업단계"
+   },
+   "C1": {
+    "n": 45,
+    "t": "이전← 사업단계",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 45,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "5사직2재개발 · 사업시행",
+      "top": 748,
+      "bottom": 819
+     },
+     {
+      "tag": "BUTTON",
+      "t": "2종로6가재개발 · 정비구",
+      "top": 773,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 시세 →",
+      "top": 722,
+      "bottom": 766
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 68,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 구역지도"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 구역지도",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 4,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "서울 구별",
+      "top": 739,
+      "bottom": 775
+     },
+     {
+      "tag": "BUTTON",
+      "t": "전국",
+      "top": 739,
+      "bottom": 775
+     },
+     {
+      "tag": "BUTTON",
+      "t": "이전← 구역지도",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 30,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 7,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 7,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "대법원 인터넷등기소등기부등",
+      "top": 683,
+      "bottom": 775
+     },
+     {
+      "tag": "A",
+      "t": "국토부 실거래가 공개시스템",
+      "top": 753,
+      "bottom": 844
+     }
+    ]
+   }
+  }
+ ],
+ "auction-360": [
+  {
+   "p": 1,
+   "A": {
+    "total": 48,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 규제 →"
+   },
+   "C1": {
+    "n": 7,
+    "t": "다음: 규제 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 7,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 27,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 길잡이"
+   },
+   "C1": {
+    "n": 9,
+    "t": "이전← 길잡이",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "다음: 입찰가 →",
+      "top": 695,
+      "bottom": 739
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 32,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 규제"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 규제",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 33,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 입찰가"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 입찰가",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 101,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 권리분석"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 권리분석",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "온비드 (공매)한국자산관리",
+      "top": 673,
+      "bottom": 764
+     },
+     {
+      "tag": "A",
+      "t": "대법원 인터넷등기소등기부등",
+      "top": 752,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 68,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 물건·시장"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 물건·시장",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 4,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "서울 구별",
+      "top": 739,
+      "bottom": 775
+     },
+     {
+      "tag": "BUTTON",
+      "t": "전국",
+      "top": 739,
+      "bottom": 775
+     },
+     {
+      "tag": "BUTTON",
+      "t": "이전← 물건·시장",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  }
+ ],
+ "buy-390": [
+  {
+   "p": 1,
+   "A": {
+    "total": 57,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 추천 →"
+   },
+   "C1": {
+    "n": 13,
+    "t": "다음: 추천 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 63,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 대출규칙"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 대출규칙",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 7,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "3생애최초 주택 취득세 감",
+      "top": 571,
+      "bottom": 766
+     },
+     {
+      "tag": "BUTTON",
+      "t": "4보금자리론한국주택금융공사",
+      "top": 720,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "5서울시 청년 임차보증금 ",
+      "top": 694,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 40,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 3,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 3,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 69,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 필요한 돈",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사기예방 →",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 71,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 29,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 29,
+    "covered": 11,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "기획부동산처음 사는 분은 ",
+      "top": 635,
+      "bottom": 707
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 7가지 더 보기",
+      "top": 725,
+      "bottom": 771
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 700,
+      "bottom": 736
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "6건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 7,
+   "A": {
+    "total": 26,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "잔금·등기·입주",
+      "top": 673,
+      "bottom": 717
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "내 청약 가점 계산해 보기",
+      "top": 761,
+      "bottom": 807
+     }
+    ]
+   }
+  }
+ ],
+ "jeonse-390": [
+  {
+   "p": 1,
+   "A": {
+    "total": 63,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 필요한 돈 →"
+   },
+   "C1": {
+    "n": 11,
+    "t": "다음: 필요한 돈 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 11,
+    "covered": 5,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "2버팀목 전세자금대출 (일",
+      "top": 553,
+      "bottom": 748
+     },
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (생애최초)금",
+      "top": 649,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "6보금자리론한국주택금융공사",
+      "top": 664,
+      "bottom": 786
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 12,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 303,
+    "floatTop": 700,
+    "gap": 397,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 4,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 4,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 53,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 18,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 18,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사기예방 →",
+      "top": 701,
+      "bottom": 745
+     }
+    ]
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 104,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 54,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 54,
+    "covered": 18,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "이중계약 · 가짜 집주인대",
+      "top": 654,
+      "bottom": 726
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 4가지 더 보기",
+      "top": 744,
+      "bottom": 790
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 700,
+      "bottom": 736
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "6건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 25,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 바뀐점",
+      "top": 774,
+      "bottom": 818
+     },
+     {
+      "tag": "BUTTON",
+      "t": "처음 페이지로 ↺",
+      "top": 774,
+      "bottom": 818
+     }
+    ]
+   }
+  }
+ ],
+ "monthly-390": [
+  {
+   "p": 1,
+   "A": {
+    "total": 54,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 필요한 돈 →"
+   },
+   "C1": {
+    "n": 9,
+    "t": "다음: 필요한 돈 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 4,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "2디딤돌대출 (생애최초)금",
+      "top": 539,
+      "bottom": 734
+     },
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (일반)금리가",
+      "top": 649,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "신생아 특례 버팀목대출2년",
+      "top": 759,
+      "bottom": 840
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 12,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 303,
+    "floatTop": 700,
+    "gap": 397,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 4,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 4,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 53,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 18,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 18,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사기예방 →",
+      "top": 702,
+      "bottom": 746
+     }
+    ]
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 101,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 51,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 51,
+    "covered": 12,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 4가지 더 보기",
+      "top": 691,
+      "bottom": 738
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 전3가지 확인",
+      "top": 808,
+      "bottom": 844
+     },
+     {
+      "tag": "A",
+      "t": "2차 뉴스서울 (2025-",
+      "top": 768,
+      "bottom": 787
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "5건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 21,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 10,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 10,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "처음 페이지로 ↺",
+      "top": 674,
+      "bottom": 718
+     }
+    ]
+   }
+  }
+ ],
+ "marry-390": [
+  {
+   "p": 1,
+   "A": {
+    "total": 57,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 추천 →"
+   },
+   "C1": {
+    "n": 13,
+    "t": "다음: 추천 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 80,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 대출규칙"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 대출규칙",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 8,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (일반)금리가",
+      "top": 571,
+      "bottom": 766
+     },
+     {
+      "tag": "BUTTON",
+      "t": "4생애최초 주택 취득세 감",
+      "top": 673,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "7서울시 신혼부부 임차보증",
+      "top": 621,
+      "bottom": 771
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 45,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 3,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 3,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 69,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 필요한 돈",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사기예방 →",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 71,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 29,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 29,
+    "covered": 11,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "기획부동산처음 사는 분은 ",
+      "top": 635,
+      "bottom": 707
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "다른 수법 7가지 더 보기",
+      "top": 725,
+      "bottom": 771
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "계약 후3가지 확인",
+      "top": 700,
+      "bottom": 736
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 42,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "8건 더 보기",
+      "top": 778,
+      "bottom": 825
+     }
+    ]
+   }
+  },
+  {
+   "p": 7,
+   "A": {
+    "total": 26,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "잔금·등기·입주",
+      "top": 673,
+      "bottom": 717
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "내 청약 가점 계산해 보기",
+      "top": 761,
+      "bottom": 807
+     }
+    ]
+   }
+  }
+ ],
+ "redev-390": [
+  {
+   "p": 1,
+   "A": {
+    "total": 35,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 수익계산 →"
+   },
+   "C1": {
+    "n": 12,
+    "t": "다음: 수익계산 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "아직은 조합원 지위를 넘겨",
+      "top": 685,
+      "bottom": 738
+     },
+     {
+      "tag": "A",
+      "t": "2차 헤럴드경제 (2026",
+      "top": 689,
+      "bottom": 709
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 수익계산 →",
+      "top": 797,
+      "bottom": 841
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 23,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 규제판정"
+   },
+   "C1": {
+    "n": 9,
+    "t": "이전← 규제판정",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 규제판정",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 사업단계 →",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 44,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 수익계산"
+   },
+   "C1": {
+    "n": 8,
+    "t": "이전← 수익계산",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 8,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 85,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 사업단계"
+   },
+   "C1": {
+    "n": 45,
+    "t": "이전← 사업단계",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 45,
+    "covered": 3,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "5사직2재개발 · 사업시행",
+      "top": 748,
+      "bottom": 819
+     },
+     {
+      "tag": "BUTTON",
+      "t": "2종로6가재개발 · 정비구",
+      "top": 773,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 시세 →",
+      "top": 699,
+      "bottom": 743
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 68,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 구역지도"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 구역지도",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 구역지도",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 체크 →",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 30,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 7,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 7,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "대법원 인터넷등기소등기부등",
+      "top": 684,
+      "bottom": 775
+     },
+     {
+      "tag": "A",
+      "t": "국토부 실거래가 공개시스템",
+      "top": 774,
+      "bottom": 844
+     }
+    ]
+   }
+  }
+ ],
+ "auction-390": [
+  {
+   "p": 1,
+   "A": {
+    "total": 48,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "다음: 규제 →"
+   },
+   "C1": {
+    "n": 7,
+    "t": "다음: 규제 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 7,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "시세 보기",
+      "top": 808,
+      "bottom": 844
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "예시로 따라가 볼게요 (가",
+      "top": 742,
+      "bottom": 788
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 27,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 길잡이"
+   },
+   "C1": {
+    "n": 9,
+    "t": "이전← 길잡이",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "다음: 입찰가 →",
+      "top": 673,
+      "bottom": 717
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 32,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 규제"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 규제",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 33,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 489,
+    "floatTop": 700,
+    "gap": 211,
+    "last": "이전← 입찰가"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 입찰가",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 101,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 488,
+    "floatTop": 700,
+    "gap": 212,
+    "last": "이전← 권리분석"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 권리분석",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "온비드 (공매)한국자산관리",
+      "top": 648,
+      "bottom": 739
+     },
+     {
+      "tag": "A",
+      "t": "대법원 인터넷등기소등기부등",
+      "top": 747,
+      "bottom": 839
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 68,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 404,
+    "floatTop": 700,
+    "gap": 296,
+    "last": "이전← 물건·시장"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 물건·시장",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 물건·시장",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "처음 페이지로 ↺",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  }
+ ],
+ "buy-1280": [
+  {
+   "p": 1,
+   "A": {
+    "total": 57,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 593,
+    "floatTop": 229,
+    "gap": -364,
+    "last": "다음: 추천 →"
+   },
+   "C1": {
+    "n": 13,
+    "t": "다음: 추천 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 63,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 대출규칙"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 대출규칙",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "5서울시 청년 임차보증금 ",
+      "top": 764,
+      "bottom": 844
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "조건이 맞지 않는 제도 6",
+      "top": 798,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 40,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 3,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 3,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 69,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 71,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 29,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 29,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 46,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 7,
+   "A": {
+    "total": 26,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 509,
+    "floatTop": 229,
+    "gap": -280,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 0,
+    "examples": []
+   }
+  }
+ ],
+ "jeonse-1280": [
+  {
+   "p": 1,
+   "A": {
+    "total": 63,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 593,
+    "floatTop": 252,
+    "gap": -341,
+    "last": "다음: 필요한 돈 →"
+   },
+   "C1": {
+    "n": 11,
+    "t": "다음: 필요한 돈 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 11,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (생애최초)금",
+      "top": 649,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "신생아 특례 버팀목대출2년",
+      "top": 764,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 12,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 322,
+    "floatTop": 252,
+    "gap": -70,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 4,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 4,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 53,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 593,
+    "floatTop": 252,
+    "gap": -341,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 18,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 18,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 104,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 54,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 54,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "근저당",
+      "top": 820,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 46,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 25,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 509,
+    "floatTop": 252,
+    "gap": -257,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 0,
+    "examples": []
+   }
+  }
+ ],
+ "monthly-1280": [
+  {
+   "p": 1,
+   "A": {
+    "total": 54,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "다음: 필요한 돈 →"
+   },
+   "C1": {
+    "n": 9,
+    "t": "다음: 필요한 돈 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "3디딤돌대출 (일반)금리가",
+      "top": 649,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 12,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 322,
+    "floatTop": 252,
+    "gap": -70,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 4,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 4,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 53,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 18,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 18,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "SUMMARY",
+      "t": "참고: 서울 매매 시세",
+      "top": 798,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 101,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 51,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 51,
+    "covered": 1,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "근저당",
+      "top": 820,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 46,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 21,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 509,
+    "floatTop": 252,
+    "gap": -257,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 10,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 10,
+    "covered": 0,
+    "examples": []
+   }
+  }
+ ],
+ "marry-1280": [
+  {
+   "p": 1,
+   "A": {
+    "total": 57,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 593,
+    "floatTop": 229,
+    "gap": -364,
+    "last": "다음: 추천 →"
+   },
+   "C1": {
+    "n": 13,
+    "t": "다음: 추천 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 80,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 대출규칙"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 대출규칙",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "8서울시 청년 임차보증금 ",
+      "top": 764,
+      "bottom": 844
+     },
+     {
+      "tag": "SUMMARY",
+      "t": "조건이 맞지 않는 제도 3",
+      "top": 798,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 45,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 추천"
+   },
+   "C1": {
+    "n": 3,
+    "t": "이전← 추천",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 3,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 69,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 필요한 돈"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 필요한 돈",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 71,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 29,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 29,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 46,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 229,
+    "gap": -365,
+    "last": "이전← 사기예방"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 사기예방",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 7,
+   "A": {
+    "total": 26,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 509,
+    "floatTop": 229,
+    "gap": -280,
+    "last": "이전← 바뀐점"
+   },
+   "C1": {
+    "n": 15,
+    "t": "이전← 바뀐점",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 15,
+    "covered": 0,
+    "examples": []
+   }
+  }
+ ],
+ "redev-1280": [
+  {
+   "p": 1,
+   "A": {
+    "total": 35,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "다음: 수익계산 →"
+   },
+   "C1": {
+    "n": 12,
+    "t": "다음: 수익계산 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 23,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 규제판정"
+   },
+   "C1": {
+    "n": 9,
+    "t": "이전← 규제판정",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 44,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 수익계산"
+   },
+   "C1": {
+    "n": 8,
+    "t": "이전← 수익계산",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 8,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 85,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 593,
+    "floatTop": 252,
+    "gap": -341,
+    "last": "이전← 사업단계"
+   },
+   "C1": {
+    "n": 45,
+    "t": "이전← 사업단계",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 45,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "BUTTON",
+      "t": "이전← 사업단계",
+      "top": 800,
+      "bottom": 844
+     },
+     {
+      "tag": "BUTTON",
+      "t": "다음: 시세 →",
+      "top": 800,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 68,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 구역지도"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 구역지도",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 30,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 509,
+    "floatTop": 252,
+    "gap": -257,
+    "last": "이전← 시세"
+   },
+   "C1": {
+    "n": 7,
+    "t": "이전← 시세",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 7,
+    "covered": 0,
+    "examples": []
+   }
+  }
+ ],
+ "auction-1280": [
+  {
+   "p": 1,
+   "A": {
+    "total": 48,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "다음: 규제 →"
+   },
+   "C1": {
+    "n": 7,
+    "t": "다음: 규제 →",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 7,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 2,
+   "A": {
+    "total": 27,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 557,
+    "floatTop": 252,
+    "gap": -305,
+    "last": "이전← 길잡이"
+   },
+   "C1": {
+    "n": 9,
+    "t": "이전← 길잡이",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 9,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 3,
+   "A": {
+    "total": 32,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 규제"
+   },
+   "C1": {
+    "n": 13,
+    "t": "이전← 규제",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 13,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 4,
+   "A": {
+    "total": 33,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 입찰가"
+   },
+   "C1": {
+    "n": 12,
+    "t": "이전← 입찰가",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 12,
+    "covered": 0,
+    "examples": []
+   }
+  },
+  {
+   "p": 5,
+   "A": {
+    "total": 101,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 594,
+    "floatTop": 252,
+    "gap": -342,
+    "last": "이전← 권리분석"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 권리분석",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 2,
+    "examples": [
+     {
+      "tag": "A",
+      "t": "2차 한국경제 (2026-",
+      "top": 824,
+      "bottom": 844
+     },
+     {
+      "tag": "A",
+      "t": "2차 국민일보 (2026-",
+      "top": 824,
+      "bottom": 844
+     }
+    ]
+   }
+  },
+  {
+   "p": 6,
+   "A": {
+    "total": 68,
+    "neverClear": 0,
+    "neverClearNotTall": 0,
+    "tall": 0,
+    "examples": []
+   },
+   "B": {
+    "lastBottom": 509,
+    "floatTop": 252,
+    "gap": -257,
+    "last": "이전← 물건·시장"
+   },
+   "C1": {
+    "n": 20,
+    "t": "이전← 물건·시장",
+    "inView": true,
+    "covered": false
+   },
+   "C2": {
+    "focusable": 20,
+    "covered": 0,
+    "examples": []
+   }
+  }
+ ]
+}
