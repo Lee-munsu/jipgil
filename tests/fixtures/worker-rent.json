@@ -1,0 +1,21 @@
+{
+  "lawd": "11110",
+  "months": 3,
+  "from": "202609",
+  "to": "202611",
+  "count": 60,
+  "jeonseCount": 40,
+  "monthlyCount": 20,
+  "monthlyShare": 33.3,
+  "jeonse": {
+    "84": { "new": { "dep": 90000, "rent": 0, "n": 10 }, "any": { "dep": 80000, "rent": 0, "n": 20 } },
+    "59": { "mid": { "dep": 55000, "rent": 0, "n": 12 }, "any": { "dep": 52000, "rent": 0, "n": 15 } },
+    "all": { "any": { "dep": 65000, "rent": 0, "n": 40 } }
+  },
+  "monthly": {
+    "59": { "old": { "dep": 3000, "rent": 95, "n": 8 }, "any": { "dep": 4000, "rent": 110, "n": 12 } },
+    "all": { "any": { "dep": 5000, "rent": 120, "n": 20 } }
+  },
+  "updated": "2026-11-29T00:00:00.000Z",
+  "source": "국토교통부 아파트 전월세 실거래가 (공공데이터포털)"
+}

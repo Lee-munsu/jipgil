@@ -1,91 +1,92 @@
-"""집길 화면 회귀 점검(스모크 테스트).
+"""집길 화면 회귀 점검(스모크 테스트) — 외부 API 없이 실행.
 
-모든 상황 버튼(매매·전세·결혼·출산·재개발·경매·잘 모르겠어요)을 눌러 질문에 자동으로 답하고,
-결과 페이지를 한 장씩 넘기며 다음을 확인해요.
-  - 자바스크립트 오류(pageerror)
-  - 가로 넘침(360px 등 좁은 화면)
-  - 화면 글자에 NaN·undefined가 보이는지
-  - 결과 페이지 수(PR 전후 비교용)
+시나리오(tests/e2e/common.py SCENARIOS) 11개를 라이트·다크 × 360·1280px로 돌려요.
+매매(서울·경기·그 외 도), 전세, **월세(일반·청년)**, 결혼, 출산, 청약 준비, 재개발, 경매.
 
-외부 주소(글꼴·Worker)는 막고 저장소 파일만으로 확인해요. 실제 기기·Safari·스크린리더는 대신하지 못해요.
+각 화면에서 확인하는 것 (= 이 테스트가 보장하는 범위):
+  - 결과 화면까지 도착하는지, 의도한 경로인지(저장된 답 goal·지역·나이 등 + 결과 글자에 그 경로의 낱말)
+  - 페이지 수가 기준(tests/e2e/baseline.json)과 같은지
+  - 모든 페이지에서: JS 오류 0, 가로 넘침 0, 화면 글자에 NaN·undefined·Infinity·[object 없음
+보장하지 않는 것: 계산 숫자가 맞는지(→ tests/*.test.mjs, features.py), 실제 기기·Safari, 배포 사이트.
 
-준비: pip install playwright && python -m playwright install chromium
+준비: pip install playwright==1.63.0 && python -m playwright install chromium
 실행: 저장소 맨 위 폴더에서
   python -m http.server 8765 &
-  python tests/e2e/smoke.py                 # 7상황 × 라이트·다크 × 360·1280px
-  python tests/e2e/smoke.py --quick         # 7상황 × 라이트 × 360px
-결과 줄 맨 앞이 FAIL이면 문제가 있는 거예요. 하나라도 FAIL이면 종료 코드 1.
+  python tests/e2e/smoke.py              # 전체 44화면
+  python tests/e2e/smoke.py --quick      # 라이트 × 360px만 (11화면)
+  python tests/e2e/smoke.py --update-baseline   # 페이지 수가 일부러 바뀐 PR에서만
+FAIL이 하나라도 있으면 종료 코드 1.
 """
 import argparse
 import asyncio
+import json
+import os
 import sys
 
 from playwright.async_api import async_playwright
 
-SITUATIONS = ['buy', 'jeonse', 'marry', 'baby', 'redev', 'auction', 'none']
+sys.path.insert(0, os.path.dirname(__file__))
+from common import SCENARIOS, BAD_TEXT, new_page, open_home, run_wizard, app_text, overflow, profile_mismatch  # noqa: E402
+
+BASELINE = os.path.join(os.path.dirname(__file__), 'baseline.json')
 
 
-async def run_one(browser, base, sit, theme, width):
-    page = await browser.new_page(viewport={'width': width, 'height': 800})
-    errors = []
-    page.on('pageerror', lambda e: errors.append(str(e)))
-    await page.route('**/*', lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
-    await page.add_init_script(f"try{{localStorage.clear();localStorage.setItem('jg-theme','{theme}')}}catch(e){{}}")
-    await page.goto(base + '/')
-    await page.wait_for_selector(f'[data-s="{sit}"]')
-    await page.click(f'[data-s="{sit}"]')
-
-    # 질문 마법사: 선택지는 첫 번째, 금액은 두 번째 예시값(없으면 3억 입력)
-    for _ in range(40):
-        if await page.locator('#app section.blk').count():
-            break
-        if await page.locator('.opt').count():
-            await page.locator('.opt').first.click()
-            await page.wait_for_timeout(350)
-        elif await page.locator('[data-pv]').count():
-            await page.locator('[data-pv]').nth(1).click()
-            await page.wait_for_timeout(250)
-        elif await page.locator('#wv').count():
-            await page.fill('#wv', '300000000')
-            await page.click('#wnum button[type=submit]')
-            await page.wait_for_timeout(250)
-        else:
-            await page.wait_for_timeout(250)
-
-    pages = await page.locator('#app section.blk').count()
-    problems = []
+async def run_one(browser, sc, theme, width, expect_pages):
+    page = await new_page(browser, width=width, theme=theme)
+    await open_home(page)
+    pages = await run_wizard(page, sc)
+    probs = []
     if pages == 0:
-        problems.append('결과 화면에 도착하지 못함')
+        probs.append('결과 화면에 도착하지 못함')
+    else:
+        probs += ['경로 다름: ' + m for m in await profile_mismatch(page, sc)]
+        if await page.evaluate('document.documentElement.dataset.theme') != theme:
+            probs.append('테마가 적용되지 않음')
+        if expect_pages is not None and pages != expect_pages:
+            probs.append(f'페이지 수 {pages} (기준 {expect_pages})')
+    all_text = ''
     for i in range(pages):
         await page.evaluate(f"typeof showPage==='function'&&showPage({i})")
-        await page.wait_for_timeout(900)  # 페이지 넘김 애니메이션이 끝난 뒤 잼
-        if await page.evaluate('document.documentElement.scrollWidth>innerWidth+1'):
-            problems.append(f'{i + 1}쪽 가로 넘침')
-        if await page.evaluate(r"/\bNaN\b|\bundefined\b/.test(document.querySelector('#app').innerText)"):
-            problems.append(f'{i + 1}쪽 NaN/undefined 표시')
-    problems += ['JS 오류: ' + e[:120] for e in errors]
+        await page.wait_for_timeout(800)  # 페이지 넘김 애니메이션이 끝난 뒤 재요
+        if await overflow(page):
+            probs.append(f'{i + 1}쪽 가로 넘침')
+        t = await app_text(page)
+        all_text += t
+        m = BAD_TEXT.search(t)
+        if m:
+            probs.append(f'{i + 1}쪽에 "{m.group(0)}" 표시')
+    for w in sc.expect:
+        if pages and w not in all_text:
+            probs.append(f'결과에 "{w}" 없음(경로가 다를 수 있음)')
+    probs += ['JS 오류: ' + e[:120] for e in page.jg_errors]
     await page.close()
-    return pages, problems
+    return pages, probs
 
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--base', default='http://localhost:8765')
     ap.add_argument('--quick', action='store_true')
+    ap.add_argument('--update-baseline', action='store_true')
+    ap.add_argument('--only', help='시나리오 이름(쉼표로 여러 개)')
     a = ap.parse_args()
+    base = {} if a.update_baseline or not os.path.exists(BASELINE) else json.load(open(BASELINE, encoding='utf-8'))
     themes = ['light'] if a.quick else ['light', 'dark']
     widths = [360] if a.quick else [360, 1280]
-    failed = 0
+    scs = [s for s in SCENARIOS if not a.only or s.name in a.only.split(',')]
+    failed, counts = 0, {}
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        for sit in SITUATIONS:
+        for sc in scs:
             for th in themes:
                 for w in widths:
-                    pages, probs = await run_one(browser, a.base, sit, th, w)
-                    tag = 'FAIL' if probs else 'ok  '
+                    pages, probs = await run_one(browser, sc, th, w, base.get(sc.name))
+                    counts.setdefault(sc.name, pages)
                     failed += bool(probs)
-                    print(f'{tag} {sit:8} {th:5} {w:4}px  pages={pages}  ' + '; '.join(probs))
+                    print(f"{'FAIL' if probs else 'ok  '} {sc.name:14} {th:5} {w:4}px  pages={pages}  " + '; '.join(probs))
         await browser.close()
+    if a.update_baseline:
+        json.dump(counts, open(BASELINE, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+        print('기준 페이지 수 저장:', counts)
     print(f'\n{failed} FAIL' if failed else '\n모두 통과')
     sys.exit(1 if failed else 0)
 
