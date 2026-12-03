@@ -1,0 +1,4094 @@
+{
+ "schema": "jipgil.region_profile/0.1",
+ "sido": "서울",
+ "sido_code": "11",
+ "inputs": {
+  "regions": "2026-11-27",
+  "prices": "2026-11-23",
+  "invest": "2026-11-28",
+  "zones": "2026-11-28",
+  "weekly": "prices.json"
+ },
+ "regions": [
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11110",
+    "level": "sigungu",
+    "name": "종로구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "종로구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "종로구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 3,
+     "by_stage": {
+      "zone": 2,
+      "plan": 1
+     },
+     "by_type": {
+      "redev": 3
+     },
+     "stale_count": 0,
+     "ids": [
+      "a0",
+      "a30",
+      "a2"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울중앙지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11110",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11140",
+    "level": "sigungu",
+    "name": "중구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "중구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "중구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 3,
+     "by_stage": {
+      "comm": 1,
+      "move": 2
+     },
+     "by_type": {
+      "redev": 3
+     },
+     "stale_count": 0,
+     "ids": [
+      "a156",
+      "a71",
+      "a133"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울중앙지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11140",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11170",
+    "level": "sigungu",
+    "name": "용산구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": true,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.03
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "용산구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "fn-hannam3",
+      "guru-hangang",
+      "mtn-hannam5",
+      "seoul-hyochang",
+      "seoul-seobinggo",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 7,
+     "by_stage": {
+      "zone": 2,
+      "union": 2,
+      "plan": 1,
+      "mgmt": 1,
+      "move": 1
+     },
+     "by_type": {
+      "redev": 5,
+      "recon": 2
+     },
+     "stale_count": 1,
+     "ids": [
+      "hn3",
+      "hgm",
+      "hn5",
+      "sbg",
+      "hch",
+      "a109",
+      "a126"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울서부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11170",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11200",
+    "level": "sigungu",
+    "name": "성동구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.01
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "성동구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "guru-seongsu",
+      "hk-seongsu4",
+      "molit-csv",
+      "seoul-xlsx",
+      "tf-seongsu"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 8,
+     "by_stage": {
+      "comm": 1,
+      "union": 5,
+      "build": 2
+     },
+     "by_type": {
+      "redev": 7,
+      "recon": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "ss1",
+      "ss2",
+      "ss3",
+      "ss4",
+      "a163",
+      "a139",
+      "a157",
+      "a149"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울동부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11200",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11215",
+    "level": "sigungu",
+    "name": "광진구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.01
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "광진구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 3,
+     "by_stage": {
+      "zone": 1,
+      "comm": 1,
+      "union": 1
+     },
+     "by_type": {
+      "recon": 2,
+      "redev": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "a172",
+      "a171",
+      "a170"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울동부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11215",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11230",
+    "level": "sigungu",
+    "name": "동대문구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "동대문구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "동대문구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 13,
+     "by_stage": {
+      "zone": 1,
+      "union": 3,
+      "plan": 3,
+      "mgmt": 1,
+      "move": 3,
+      "build": 2
+     },
+     "by_type": {
+      "redev": 12,
+      "recon": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "a191",
+      "a216",
+      "a203",
+      "a220",
+      "a224",
+      "a184",
+      "a208",
+      "a202",
+      "a212",
+      "a204",
+      "a180",
+      "a190",
+      "a183"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울북부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11230",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11260",
+    "level": "sigungu",
+    "name": "중랑구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "중랑구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "중랑구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 7,
+     "by_stage": {
+      "zone": 1,
+      "comm": 3,
+      "union": 3
+     },
+     "by_type": {
+      "redev": 6,
+      "recon": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "a235",
+      "a236",
+      "a230",
+      "a227",
+      "a229",
+      "a233",
+      "a228"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울북부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11260",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11290",
+    "level": "sigungu",
+    "name": "성북구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": 0.33
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "성북구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 3,
+     "by_stage": {
+      "build": 3
+     },
+     "by_type": {
+      "redev": 3
+     },
+     "stale_count": 0,
+     "ids": [
+      "a243",
+      "a238",
+      "a197"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울북부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11290",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11305",
+    "level": "sigungu",
+    "name": "강북구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "강북구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "강북구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [],
+     "note": "등록 자료에서 찾지 못했어요. 구역이 없다는 뜻은 아니에요.",
+     "status": "insufficient",
+     "count": null
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울북부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11305",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11320",
+    "level": "sigungu",
+    "name": "도봉구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "도봉구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "도봉구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 2,
+     "by_stage": {
+      "union": 1,
+      "build": 1
+     },
+     "by_type": {
+      "redev": 1,
+      "recon": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "a304",
+      "a311"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울북부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11320",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11350",
+    "level": "sigungu",
+    "name": "노원구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": 0.27
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "노원구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 2,
+     "by_stage": {
+      "plan": 1,
+      "mgmt": 1
+     },
+     "by_type": {
+      "recon": 2
+     },
+     "stale_count": 0,
+     "ids": [
+      "a317",
+      "a315"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울북부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11350",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11380",
+    "level": "sigungu",
+    "name": "은평구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "은평구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "은평구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 14,
+     "by_stage": {
+      "zone": 3,
+      "union": 3,
+      "plan": 1,
+      "move": 3,
+      "build": 4
+     },
+     "by_type": {
+      "redev": 11,
+      "recon": 3
+     },
+     "stale_count": 0,
+     "ids": [
+      "a325",
+      "a323",
+      "a328",
+      "a333",
+      "a339",
+      "a336",
+      "a327",
+      "a344",
+      "a375",
+      "a331",
+      "a329",
+      "a349",
+      "a326",
+      "a332"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울서부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11380",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11410",
+    "level": "sigungu",
+    "name": "서대문구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": 0.25
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "서대문구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 12,
+     "by_stage": {
+      "zone": 1,
+      "union": 4,
+      "plan": 3,
+      "move": 1,
+      "build": 3
+     },
+     "by_type": {
+      "redev": 10,
+      "recon": 2
+     },
+     "stale_count": 0,
+     "ids": [
+      "a358",
+      "a386",
+      "a359",
+      "a373",
+      "a362",
+      "a355",
+      "a377",
+      "a383",
+      "a398",
+      "a370",
+      "a361",
+      "a351"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울서부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11410",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11440",
+    "level": "sigungu",
+    "name": "마포구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "마포구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "마포구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 6,
+     "by_stage": {
+      "comm": 1,
+      "union": 1,
+      "plan": 2,
+      "build": 2
+     },
+     "by_type": {
+      "recon": 1,
+      "redev": 5
+     },
+     "stale_count": 0,
+     "ids": [
+      "a420",
+      "a428",
+      "a423",
+      "a444",
+      "a441",
+      "a415"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울서부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11440",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11470",
+    "level": "sigungu",
+    "name": "양천구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "양천구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "양천구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "kb-mokdong",
+      "newsis-mokdong",
+      "nt-mokdong",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 13,
+     "by_stage": {
+      "zone": 2,
+      "comm": 1,
+      "union": 9,
+      "plan": 1
+     },
+     "by_type": {
+      "recon": 10,
+      "redev": 3
+     },
+     "stale_count": 0,
+     "ids": [
+      "md10",
+      "md12",
+      "md13",
+      "md4",
+      "md6",
+      "md7",
+      "md8",
+      "md3",
+      "md14",
+      "md2",
+      "a588",
+      "a478",
+      "a477"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울남부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11470",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11500",
+    "level": "sigungu",
+    "name": "강서구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "강서구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "강서구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 4,
+     "by_stage": {
+      "union": 1,
+      "plan": 1,
+      "move": 1,
+      "build": 1
+     },
+     "by_type": {
+      "recon": 3,
+      "redev": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "a489",
+      "a490",
+      "a491",
+      "a496"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울남부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11500",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11530",
+    "level": "sigungu",
+    "name": "구로구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "구로구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "구로구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 2,
+     "by_stage": {
+      "mgmt": 1,
+      "build": 1
+     },
+     "by_type": {
+      "redev": 1,
+      "recon": 1
+     },
+     "stale_count": 0,
+     "ids": [
+      "a537",
+      "a529"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울남부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11530",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11545",
+    "level": "sigungu",
+    "name": "금천구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "금천구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "금천구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 5,
+     "by_stage": {
+      "zone": 1,
+      "comm": 1,
+      "union": 2,
+      "plan": 1
+     },
+     "by_type": {
+      "recon": 1,
+      "redev": 4
+     },
+     "stale_count": 0,
+     "ids": [
+      "a541",
+      "a539",
+      "a548",
+      "a538",
+      "a546"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울남부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11545",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11560",
+    "level": "sigungu",
+    "name": "영등포구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.01
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "영등포구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 14,
+     "by_stage": {
+      "comm": 3,
+      "union": 5,
+      "plan": 5,
+      "build": 1
+     },
+     "by_type": {
+      "redev": 8,
+      "recon": 6
+     },
+     "stale_count": 0,
+     "ids": [
+      "a589",
+      "a600",
+      "a570",
+      "a554",
+      "a557",
+      "a597",
+      "a556",
+      "a582",
+      "a572",
+      "a564",
+      "a565",
+      "a584",
+      "a566",
+      "a579"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울남부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11560",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11590",
+    "level": "sigungu",
+    "name": "동작구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.01
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "동작구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "etoday-heukseok204",
+      "seoul-noryangjin1",
+      "seoul-sadang17",
+      "seoul-sadang419",
+      "seoul-xlsx",
+      "tf-heukseok",
+      "tf-noryangjin"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 12,
+     "by_stage": {
+      "pre": 2,
+      "zone": 2,
+      "comm": 2,
+      "union": 1,
+      "plan": 2,
+      "mgmt": 1,
+      "build": 2
+     },
+     "by_type": {
+      "redev": 10,
+      "recon": 2
+     },
+     "stale_count": 1,
+     "ids": [
+      "nr6",
+      "hs11",
+      "nr1",
+      "sd17",
+      "sd419",
+      "hs204",
+      "a661",
+      "a618",
+      "a606",
+      "a604",
+      "a605",
+      "a611"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울중앙지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11590",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11620",
+    "level": "sigungu",
+    "name": "관악구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "관악구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "관악구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 4,
+     "by_stage": {
+      "zone": 1,
+      "union": 1,
+      "plan": 2
+     },
+     "by_type": {
+      "redev": 4
+     },
+     "stale_count": 0,
+     "ids": [
+      "a665",
+      "a654",
+      "a663",
+      "a652"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울중앙지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11620",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11650",
+    "level": "sigungu",
+    "name": "서초구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": true,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.3
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.02
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 2,
+     "by_stage": {
+      "union": 2
+     },
+     "by_type": {
+      "recon": 2
+     },
+     "stale_count": 0,
+     "ids": [
+      "a678",
+      "a681"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울중앙지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11650",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11680",
+    "level": "sigungu",
+    "name": "강남구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": true,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.34
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "강남구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "gn-eunma",
+      "gn-visit",
+      "seoul-xlsx",
+      "tf-gangnam"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 6,
+     "by_stage": {
+      "comm": 1,
+      "union": 2,
+      "plan": 2,
+      "move": 1
+     },
+     "by_type": {
+      "recon": 6
+     },
+     "stale_count": 0,
+     "ids": [
+      "gp5",
+      "gp67",
+      "em",
+      "ag2",
+      "ag345",
+      "a712"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울중앙지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11680",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11710",
+    "level": "sigungu",
+    "name": "송파구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": true,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "bbsi-1126",
+       "nate-1126a",
+       "seoul-1127",
+       "sbs-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "verified",
+      "scope": "sigungu",
+      "value": -0.5
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "송파구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 4,
+     "by_stage": {
+      "union": 2,
+      "mgmt": 2
+     },
+     "by_type": {
+      "recon": 4
+     },
+     "stale_count": 0,
+     "ids": [
+      "a739",
+      "a736",
+      "a747",
+      "a735"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울동부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11710",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  },
+  {
+   "region": {
+    "code_system": "kr_lawd",
+    "region_code": "11740",
+    "level": "sigungu",
+    "name": "강동구",
+    "sido": "서울",
+    "sido_code": "11",
+    "status": "verified"
+   },
+   "layers": {
+    "regulation": {
+     "status": "verified",
+     "value": {
+      "regulated": true,
+      "kinds": null
+     },
+     "validity": {
+      "from": null,
+      "to": null,
+      "status": "unknown"
+     },
+     "reference_date": "2026-11-27",
+     "origin": "compiled",
+     "source_ids": [
+      "applyhome-reg",
+      "kb-reg"
+     ],
+     "speculative": false,
+     "note": "지정 기간·대상 확인 전이라 규제 판정은 보류해요"
+    },
+    "weekly": {
+     "sale": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.01,
+      "note": "강동구 값이 없어 서울 전체 값을 보여 줘요"
+     },
+     "jeonse": {
+      "unit": "%",
+      "period_label": "2026년 11월 넷째 주",
+      "reference_date": "2026-11-23",
+      "origin": "article",
+      "source_ids": [
+       "nate-1126a",
+       "hankyung-1126",
+       "bbsi-1126",
+       "herald-1126",
+       "gukje-1126"
+      ],
+      "methodology": "weekly_change",
+      "status": "parent",
+      "scope": "sido",
+      "value": 0.14,
+      "note": "강동구 값이 없어 서울 전체 값을 보여 줘요"
+     }
+    },
+    "zones": {
+     "coverage": "partial",
+     "reference_date": "2026-11-28",
+     "origin": "compiled",
+     "match_method": "sgg_attribute",
+     "source_ids": [
+      "molit-csv",
+      "seoul-xlsx"
+     ],
+     "note": "단계 자료가 붙은 구역만 세요. 이름·단계를 못 찾은 경계는 빠져 있어 전체 구역 수가 아니에요.",
+     "status": "verified",
+     "count": 8,
+     "by_stage": {
+      "comm": 5,
+      "union": 3
+     },
+     "by_type": {
+      "redev": 4,
+      "recon": 4
+     },
+     "stale_count": 0,
+     "ids": [
+      "a756",
+      "a782",
+      "a762",
+      "a778",
+      "a777",
+      "a751",
+      "a753",
+      "a763"
+     ]
+    },
+    "auction": {
+     "rate": {
+      "status": "parent",
+      "scope": "sido",
+      "value": 100.1,
+      "unit": "%",
+      "period_label": "2026년 10월",
+      "origin": "article",
+      "source_ids": [
+       "hk-auction-2610"
+      ],
+      "metric": "apt_auction_sale_rate",
+      "note": "구별 낙찰가율은 없어 서울 아파트 전체 값이에요"
+     },
+     "court": {
+      "status": "verified",
+      "value": "서울동부지방법원",
+      "origin": "article",
+      "source_ids": [
+       "nepla-seoul-courts"
+      ],
+      "check_url": "https://www.scourt.go.kr/portal/info/location/LocationListAction.work",
+      "note": "법원 관할은 새 지원이 문을 열면 바뀌어요(예: 인천지법 북부지원 설치 예정). 입찰 전에는 아래 '내 동네 관할 법원 공식 확인'에서 동 이름으로 한 번 더 확인하세요."
+     }
+    },
+    "realtrade": {
+     "status": "pending",
+     "lawd": "11740",
+     "sale": {
+      "path": "/stats",
+      "months": 6
+     },
+     "rent": {
+      "path": "/rent",
+      "months": 3
+     },
+     "unit_status": "unconfirmed",
+     "methodology": "계약 건 단순 평균, 해제 거래 제외, 59㎡(59~61)·84㎡(84~86)·연식 3구간",
+     "source_ids": [
+      "molit-rtms"
+     ]
+    },
+    "supply": {
+     "status": "pending"
+    },
+    "transport": {
+     "status": "pending"
+    },
+    "school": {
+     "status": "pending"
+    },
+    "life": {
+     "status": "pending"
+    }
+   }
+  }
+ ],
+ "sources": {
+  "applyhome-reg": {
+   "tier": 1,
+   "publisher": "한국부동산원 청약홈",
+   "title": "규제지역(투기과열지구) 지정 현황",
+   "url": "https://www.applyhome.co.kr/ai/aic/selectSpecltSubscrptRndAreaList.do"
+  },
+  "bbsi-1126": {
+   "tier": 2,
+   "publisher": "BBS불교방송 (2026-11-26)",
+   "title": "서울 아파트값 상승폭 둔화",
+   "url": "https://news.bbsi.co.kr/news/articleView.html?idxno=4121146"
+  },
+  "etoday-heukseok204": {
+   "tier": 2,
+   "publisher": "이투데이 (2026-10-29)",
+   "title": "흑석동 204-104 일대 신속통합기획 확정",
+   "url": "https://etoday.co.kr/news/view/2641565"
+  },
+  "fn-hannam3": {
+   "tier": 2,
+   "publisher": "파이낸셜뉴스 (2024-12-24)",
+   "title": "한남3구역 6000가구 미니 신도시, 이주 진행",
+   "url": "https://www.fnnews.com/news/202412241842420824"
+  },
+  "gn-eunma": {
+   "tier": 1,
+   "publisher": "강남구청 (2026-07)",
+   "title": "은마아파트 사업시행계획인가",
+   "url": "https://www.gangnam.go.kr/board/B_000031/1075184/view.do?mid=ID01"
+  },
+  "gn-visit": {
+   "tier": 1,
+   "publisher": "강남구청 (2026-02)",
+   "title": "재건축 현장간담회: 압구정·개포·대치 단계 현황",
+   "url": "https://www.gangnam.go.kr/board/B_000031/1074954/view.do?mid=ID01"
+  },
+  "gukje-1126": {
+   "tier": 2,
+   "publisher": "국제뉴스 (2026-11-26, 한국부동산원 발표)",
+   "title": "전국 아파트 매매 0.05%·전세 0.09% 상승",
+   "url": "https://www.gukjenews.com/news/articleView.html?idxno=3764635"
+  },
+  "guru-hangang": {
+   "tier": 2,
+   "publisher": "더구루 (2026-09-04)",
+   "title": "한강맨션 재건축 재시동",
+   "url": "https://theguru.co.kr/mobile/article.html?no=106714"
+  },
+  "guru-seongsu": {
+   "tier": 2,
+   "publisher": "더구루 (2026-09-08)",
+   "title": "성수동 시공사 선정 눈앞",
+   "url": "https://theguru.co.kr/mobile/article.html?no=106819"
+  },
+  "hankyung-1126": {
+   "tier": 2,
+   "publisher": "한국경제 (2026-11-26)",
+   "title": "서울 집값 94주째 올라",
+   "url": "https://www.hankyung.com/article/2026112618876"
+  },
+  "herald-1126": {
+   "tier": 2,
+   "publisher": "헤럴드경제 (2026-11-26)",
+   "title": "영등포·광진도 하락 전환",
+   "url": "https://biz.heraldcorp.com/article/10950304"
+  },
+  "hk-auction-2610": {
+   "tier": 2,
+   "publisher": "한국경제 (2026-11-05, 지지옥션 인용)",
+   "title": "10월 서울 아파트 낙찰가율 100.1%, 전국 85.2%",
+   "url": "https://www.hankyung.com/article/2026110589771"
+  },
+  "hk-seongsu4": {
+   "tier": 2,
+   "publisher": "한국경제 (2026-02-27)",
+   "title": "성수4지구 한강변 1439가구, 2031년 착공 목표",
+   "url": "https://www.hankyung.com/article/2026022703881"
+  },
+  "kb-mokdong": {
+   "tier": 2,
+   "publisher": "KB부동산 (2026-03)",
+   "title": "목동 신시가지 14개 단지 어디까지 왔나",
+   "url": "https://kbthink.com/realestate/basics/blog/260318.html"
+  },
+  "kb-reg": {
+   "tier": 2,
+   "publisher": "KB부동산 데이터허브 (2026-09-15 업데이트)",
+   "title": "규제지역 현황",
+   "url": "https://data.kbland.kr/publicdata/real-estate-policy"
+  },
+  "molit-csv": {
+   "tier": 1,
+   "publisher": "국토교통부",
+   "title": "전국 도시정비사업 통합 데이터 (2026-05 등록, 연 1회)",
+   "url": null
+  },
+  "molit-rtms": {
+   "tier": 1,
+   "publisher": "국토교통부",
+   "title": "아파트 매매·전월세 실거래가 (공공데이터포털)",
+   "url": "https://www.data.go.kr/data/15126468/openapi.do"
+  },
+  "mtn-hannam5": {
+   "tier": 2,
+   "publisher": "MTN (2026-09-21)",
+   "title": "한남5구역 조합원 분양신청 돌입",
+   "url": "https://news.mtn.co.kr/news-detail/2026092117000543031/share-modal"
+  },
+  "nate-1126a": {
+   "tier": 2,
+   "publisher": "SBS via 네이트뉴스 (2026-11-26)",
+   "title": "서울 아파트값 94주째 상승…한강벨트 하락 전환",
+   "url": "https://m.news.nate.com/view/20261126n31129"
+  },
+  "nepla-seoul-courts": {
+   "tier": 2,
+   "publisher": "네플라 법률 위키 (2024-08)",
+   "title": "서울 5개 법원 관할 자치구",
+   "url": "https://www.nepla.ai/wiki/가족과-아동-청소년/가족-이혼/협의이혼-절차/관할법원의-확인-g6w93z5d8ojp"
+  },
+  "newsis-mokdong": {
+   "tier": 2,
+   "publisher": "뉴시스 (2026-10-25)",
+   "title": "30조 목동 속속 시공사 확정",
+   "url": "https://newsis.com/view/NISX20261020_0003833609"
+  },
+  "nt-mokdong": {
+   "tier": 2,
+   "publisher": "뉴스토마토 (2026-09-17)",
+   "title": "목동 14개 단지 속도전",
+   "url": "https://newstomato.com/ReadNews.aspx?no=1314050"
+  },
+  "sbs-1126": {
+   "tier": 2,
+   "publisher": "SBS뉴스 (2026-11-26)",
+   "title": "서울 아파트 오름폭 6주째 둔화",
+   "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008865154"
+  },
+  "seoul-1127": {
+   "tier": 2,
+   "publisher": "서울신문 (2026-11-27)",
+   "title": "광진·영등포도 하락세로",
+   "url": "https://www.seoul.co.kr/news/economy/estate/2026/11/27/20261127008001"
+  },
+  "seoul-hyochang": {
+   "tier": 1,
+   "publisher": "서울특별시 고시 제2026-215호",
+   "title": "효창공원앞역세권 정비구역 지정 및 정비계획 결정",
+   "url": "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11170TTC202604200001/%EA%B3%A0%EC%8B%9C%EB%AC%B8%28%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A0%9C2026-215%ED%98%B8%29.pdf"
+  },
+  "seoul-noryangjin1": {
+   "tier": 1,
+   "publisher": "서울시 미디어허브",
+   "title": "노량진1구역 재개발 건축계획안 통과",
+   "url": "https://mediahub.seoul.go.kr/archives/2001928"
+  },
+  "seoul-sadang17": {
+   "tier": 1,
+   "publisher": "서울시 주택분야 누리집",
+   "title": "사당17구역 재개발 (정비구역 결정고시 2026.01.22)",
+   "url": "https://news.seoul.go.kr/citybuild/archives/531120"
+  },
+  "seoul-sadang419": {
+   "tier": 1,
+   "publisher": "서울시 주택분야 누리집",
+   "title": "사당동 419-1 일대 재개발 후보지 (기획중)",
+   "url": "https://news.seoul.go.kr/citybuild/?p=542565"
+  },
+  "seoul-seobinggo": {
+   "tier": 1,
+   "publisher": "서울시 주택분야 누리집",
+   "title": "서빙고신동아 재건축 (정비구역 지정고시 2026.02.12)",
+   "url": "https://news.seoul.go.kr/citybuild/archives/531618"
+  },
+  "seoul-xlsx": {
+   "tier": 1,
+   "publisher": "서울특별시",
+   "title": "정비사업 추진현황 (2026년 6월 말, 분기)",
+   "url": null
+  },
+  "tf-gangnam": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-07-07)",
+   "title": "압구정2구역 통합심의 통과",
+   "url": "https://news.tf.co.kr/read/ogmeta/2340462.htm"
+  },
+  "tf-heukseok": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-03-23)",
+   "title": "흑석뉴타운 11구역 분양 앞둬",
+   "url": "https://news.tf.co.kr/read/ogmeta/2304997.htm"
+  },
+  "tf-noryangjin": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-03-09)",
+   "title": "노량진뉴타운 8개 구역 중 7곳 관리처분인가, 6구역 분양",
+   "url": "https://news.tf.co.kr/read/economy/2299869.htm"
+  },
+  "tf-seongsu": {
+   "tier": 2,
+   "publisher": "더팩트 (2026-09-30)",
+   "title": "성수 재개발 시공사 선정 마무리",
+   "url": "https://news.tf.co.kr/read/ogmeta/2371163.htm"
+  }
+ }
+}

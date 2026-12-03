@@ -1,0 +1,92 @@
+diff --git a/index.html b/index.html
+index 72dc20c..9521a1f 100644
+--- a/index.html
++++ b/index.html
+@@ -361,6 +361,7 @@ ul.docs{list-style:none;padding:0;margin:0;display:grid;gap:6px}ul.docs li{backg
+ <div class="ov" id="ov"></div>
+ <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><span class="grab"></span><div class="sh-top"><span></span><button class="xbtn" id="shx" type="button" aria-label="닫기">×</button></div><div class="sh-body" id="shb"></div></div>
+ <div id="tip" role="status"></div>
++<script src="lib/redev-core.js"></script>
+ <script>
+ {
+ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+@@ -687,13 +688,18 @@ function showInvest(u0){store.set('jg-profile',u0);U=u0;const u=derive(u0);$('#r
+ /* 재개발·재건축 */
+ function rdRule(u){const S=D.inv.stages;
+   return '<section class="blk" id="s-rd-rule"><h2 class="h2 disp rv">내 지역 규제 판정</h2><p class="sub rv">'+esc(regionName(u)||'내 지역')+' · '+(u.zone==='regulated'?'투기과열지구·조정대상지역':'비규제지역')+(u.zoneGuess?' (구·시를 고르지 않아 비규제로 가정했어요)':'')+'</p>'+
+-  '<form id="rdf" class="card lcf rv" onsubmit="return false"><div class="field"><label for="rd-type">어떤 사업인가요?</label>'+sel('rd-type',[['redev','재개발 (빌라·단독주택 구역)'],['recon','재건축 (낡은 아파트)']],'redev')+'</div><div class="field"><label for="rd-stage">지금 사업 단계는요?</label>'+sel('rd-stage',S.map(s=>[s.id,s.name]),'union')+'</div><p class="sub" style="margin:0">단계를 모르면 서울은 정비사업 정보몽땅, 그 외 지역은 시·구청 누리집에서 구역 이름으로 찾아보세요.</p></form><div id="rdout"></div></section>'}
+-function rdJudge(){const o=$('#rdout');if(!o)return;const u=R.u,reg=u.zone==='regulated',T=$('#rd-type').value,st=D.inv.stages.find(s=>s.id===$('#rd-stage').value);
+-  const blk=reg&&st[T==='redev'?'rd':'rc']==='block',when=T==='redev'?'관리처분계획인가':'조합설립인가';
++  '<form id="rdf" class="card lcf rv" onsubmit="return false"><div class="field"><label for="rd-type">어떤 사업인가요?</label>'+sel('rd-type',[['redev','재개발 (빌라·단독주택 구역)'],['recon','재건축 (낡은 아파트)']],'redev')+'</div><div class="field"><label for="rd-stage">지금 사업 단계는요?</label>'+sel('rd-stage',[['','아직 모름 (확인 전)']].concat(S.map(s=>[s.id,s.name])),'')+'</div><p class="sub" style="margin:0">단계를 모르면 서울은 정비사업 정보몽땅, 그 외 지역은 시·구청 누리집에서 구역 이름으로 찾아보세요.</p></form><div id="rdout"></div></section>'}
++/* REDEV 연결 (lib/redev-core.js) */
++function rdState(){return JGRedev.stageState(D.inv.stages,{stageId:($('#rd-stage')||{}).value||''})}
++function rdReg(u){return u.zoneGuess?null:u.zone==='regulated'}
++function rdActs(a){return a&&a.length?'<br><br><b>확인할 곳</b><br>'+a.map(x=>'· '+esc(x.what)+' — '+esc(x.why)).join('<br>'):''}
++function rdJudge(){const o=$('#rdout');if(!o)return;const u=R.u,reg=u.zone==='regulated',T=$('#rd-type').value,st=rdState();
++  const j=JGRedev.judgeTransfer({state:st,type:T,regulated:rdReg(u),region:u.region}),tag=j.certainty==='assumed'?' (고른 단계 기준 · 가정)':'';
++  const blk=j.status==='block',when=T==='redev'?'관리처분계획인가':'조합설립인가';
+   const after=(u.houses||0)+1,tx=taxPct(50000,after,reg);let h='';
+-  h+=VLEG;h+=blk?vfold('bad','지금 사면 입주권을 못 받을 수 있어요','투기과열지구에서는 '+(T==='redev'?'재개발은 관리처분계획인가':'재건축은 조합설립인가')+' 뒤에 산 사람에게 조합원 지위가 넘어가지 않아요. 새 아파트 대신 <b>현금청산</b> 대상이 돼요. 파는 사람이 1주택자로 10년 이상 보유·5년 이상 거주한 경우 같은 법정 예외만 가능해요. 공동명의라면 <b>공유자 모두</b>가 예외 요건을 갖춰야 해요. 계약 전에 조합에 서면으로 확인하세요.')
+-   :reg?vfold('mid','아직은 조합원 지위를 넘겨받을 수 있어요','이 지역은 투기과열지구라 <b>'+when+'</b> 뒤부터는 사도 입주권을 못 받아요. 그 전에 잔금·등기까지 끝내야 해요. 인가 날짜가 가까우면 일정이 빠듯해요.')
+-   :vfold('ok','조합원 지위 양도 제한이 없어요','투기과열지구가 아니라서 단계와 관계없이 사면 조합원 지위를 넘겨받아요. 다만 규제지역은 바뀔 수 있으니 계약 직전에 다시 확인하세요.');
++  h+=VLEG;h+=blk?vfold('bad','지금 사면 입주권을 못 받을 수 있어요'+tag,'투기과열지구에서는 '+(T==='redev'?'재개발은 관리처분계획인가':'재건축은 조합설립인가')+' 뒤에 산 사람에게 조합원 지위가 넘어가지 않아요. 새 아파트 대신 <b>현금청산</b> 대상이 돼요. 파는 사람이 1주택자로 10년 이상 보유·5년 이상 거주한 경우 같은 법정 예외만 가능해요. 공동명의라면 <b>공유자 모두</b>가 예외 요건을 갖춰야 해요. 계약 전에 조합에 서면으로 확인하세요.'+rdActs(j.actions))
++   :j.status==='ok'?vfold('mid','아직은 조합원 지위를 넘겨받을 수 있어요'+tag,'이 지역은 투기과열지구라 <b>'+when+'</b> 뒤부터는 사도 입주권을 못 받아요. 그 전에 잔금·등기까지 끝내야 해요. 인가 날짜가 가까우면 일정이 빠듯해요.'+rdActs(j.actions))
++   :vfold(j.level,esc(j.title),esc(j.body)+rdActs(j.actions));
+   h+=reg?vfold('mid','토지거래허가: '+(T==='recon'?'구청 허가 + 2년 실거주':'구역마다 달라요'),T==='recon'?'재건축 아파트는 토지거래허가구역 대상이에요. 사기 전에 구청 허가를 받고, 4개월 안에 들어가 2년 동안 직접 살아야 해요. 세입자를 끼고 사는 갭투자는 원칙적으로 막혀 있어요.':'이번 토허구역은 <b>아파트</b>(같은 단지 안 연립·다세대 포함)가 대상이에요. 재개발 구역의 빌라·단독주택은 보통 해당하지 않지만, 서울시가 신속통합기획 후보지 등을 따로 묶은 곳이 있어요. 토지이음에 주소를 넣어 꼭 확인하세요.')+'<p class="sub rv" style="margin:-4px 4px 10px">서울 전역·경기 12곳의 지정 기간은 2026년 12월 31일까지이고, 정부가 12월에 연장 여부를 정해요. 구리·동탄·기흥은 2027년 말까지예요.</p>'
+    :vfold('ok','토지거래허가 대상이 아니에요','실거주 의무 없이 살 수 있어요. 다만 지자체가 정비구역 주변을 따로 지정하는 경우가 있어 토지이음에서 확인하세요.');
+   h+=vfold(u.houses>=1&&u.capital?'bad':'mid','대출',(u.houses>=1&&u.capital?'수도권에서 집이 있는 사람이 집을 더 사는 주택담보대출은 원칙적으로 막혀 있어요(기존 집 처분 조건 등 예외만). 현금 위주로 계산하세요.':reg?'규제지역은 LTV 40%, 주담대 최대 6억원(집값 15억 초과 4억, 25억 초과 2억)이에요.':'비규제지역 LTV는 70%예요.')+' 재개발 구역의 낡은 빌라는 감정가가 낮아 대출이 거의 안 나오는 경우가 많아요. 이주비 대출은 관리처분 뒤 조합을 통해 따로 나와요.');
+@@ -702,28 +708,38 @@ function rdJudge(){const o=$('#rdout');if(!o)return;const u=R.u,reg=u.zone==='re
+   o.innerHTML=h;const f1=o.querySelector('details.vf');if(f1)f1.open=true;reveal(o);rdStageRun()}
+ function rdCalc(u){const ap=afterPrice(u);
+   return '<section class="blk" id="s-rd-calc"><h2 class="h2 disp rv">분담금·수익 계산기</h2><p class="sub rv">매물 정보지나 조합 자료의 숫자를 넣으면 권리가액, 분담금, 총투자금, 기대 차익을 계산해요.</p>'+
+-  '<form id="rdc" class="card lcf two rv" onsubmit="return false">'+fld('rc-price','매수가 (만원)','','예: 70000')+fld('rc-appr','감정평가액 (만원)','','조합 통지서·매물 정보')+fld('rc-ratio','비례율 (%)',100,'보통 90~110')+fld('rc-sale','조합원 분양가 (만원)','','받을 평형 기준')+fld('rc-after','완공 후 예상 시세 (만원)',ap||'','주변 신축 84㎡')+fld('rc-years','입주까지 남은 기간 (년)',11)+fld('rc-rate','금리·기회비용 (%)',4.5)+'</form>'+
++  '<form id="rdc" class="card lcf two rv" onsubmit="return false">'+fld('rc-price','매수가 (만원)','','예: 70000')+fld('rc-appr','감정평가액 (만원)','','조합 통지서·매물 정보')+fld('rc-ratio','비례율 (%)',100,'보통 90~110')+fld('rc-sale','조합원 분양가 (만원)','','받을 평형 기준')+fld('rc-after','완공 후 예상 시세 (만원)',ap||'','주변 신축 84㎡')+fld('rc-years','입주까지 남은 기간 (년)','','직접 입력 (예: 8)')+fld('rc-rate','금리·기회비용 (%)',4.5)+'</form><p class="sub rv" id="rc-years-hint" style="margin:6px 4px 0"></p>'+
+   (ap?'<p class="sub rv" style="margin:6px 4px 0">예상 시세는 '+esc(u.region)+' 신축(또는 84㎡) 평균으로 채웠어요. 주변 새 아파트 실거래가로 바꿔 넣으면 더 정확해요.</p>':'')+'<div id="rcout" class="card rv"></div></section>'}
+-function rdCalcRun(){const o=$('#rcout');if(!o)return;const g=id=>+(($('#'+id)||{}).value||0),u=R.u;
+-  const price=g('rc-price'),appr=g('rc-appr'),ratio=g('rc-ratio')||100,sale=g('rc-sale'),after=g('rc-after'),yrs=g('rc-years'),rate=g('rc-rate');
+-  if(!price||!appr||!sale){o.innerHTML='<p class="sub" style="margin:0">매수가, 감정평가액, 조합원 분양가를 넣으면 계산해요. 감정평가액·분양가를 모르면 조합 정보공개 자료(서울은 정비사업 정보몽땅의 추정 분담금)에서 찾을 수 있어요.</p>';return}
+-  const reg=u.zone==='regulated',right=appr*ratio/100,prem=price-right,share=sale-right,tax=price*taxPct(price,(u.houses||0)+1,reg)/100;
+-  const total=price+Math.max(share,0)+tax-(share<0?-share:0);
+-  const run=(y,sh)=>{const t=price+sh+tax,int=(price+tax)*rate/100*y;return{t,int,gain:after?after-t-int:null}};
+-  const base=run(yrs,share),late=run(yrs+2,share),up=run(yrs,share+Math.abs(sale)*0.1),both=run(yrs+2,share+Math.abs(sale)*0.1);
++function rdMarks(res){JGRedev.fieldStates(res).forEach(f=>{const el=$('#'+f.id);if(!el)return;let m=document.getElementById(f.msgId);const show=f.kind==='error'||f.kind==='warn';
++  if(show&&!m){m=document.createElement('p');m.id=f.msgId;m.className='sub';m.style.margin='4px 0 0';el.insertAdjacentElement('afterend',m)}
++  if(m){m.textContent=show?f.message:'';m.hidden=!show;m.style.color=f.kind==='error'?'#b3261e':''}
++  if(f.invalid)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
++  const d=[show?f.msgId:'',f.id==='rc-years'?'rc-years-hint':''].filter(Boolean).join(' ');if(d)el.setAttribute('aria-describedby',d);else el.removeAttribute('aria-describedby')})}
++function rdCalcRun(){const o=$('#rcout');if(!o)return;const u=R.u,F=JGRedev.FIELDS,raw={};
++  JGRedev.KEYS.forEach(k=>{const el=$('#'+F[k].id);raw[k]=!el?null:(el.validity&&el.validity.badInput)?NaN:el.value});
++  const res=JGRedev.analyze({raw,houses:u.houses||0,regulated:rdReg(u),state:rdState(),yearsFromUser:String(raw.years||'').trim()!=='',assumed:{ratio:raw.ratio==='100',rate:raw.rate==='4.5'}},{taxPct});
++  rdMarks(res);
++  if(res.status==='invalid'){const m=Object.values(res.errors);o.innerHTML='<p class="sub" role="alert" style="margin:0"><b>계산하지 않았어요.</b> '+esc(m[0]||'')+(m.length>1?' 외 '+(m.length-1)+'곳':'')+'</p>';return}
++  if(res.status==='need-core'){o.innerHTML='<p class="sub" style="margin:0">매수가, 감정평가액, 비례율, 조합원 분양가를 넣으면 계산해요. 감정평가액·분양가를 모르면 조합 정보공개 자료(서울은 정비사업 정보몽땅의 추정 분담금)에서 찾을 수 있어요.</p>';return}
++  const c=res.core,g=res.gain,after=+raw.after||0;
+   const row=(l,r,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><span>'+l+'</span><b>'+r+'</b></li>';const sg=v=>v==null?'-':(v<0?'−':'+')+wm(Math.abs(v));
+-  let h='<div class="mrange"><span>기대 차익 (기본 시나리오)</span><b'+(base.gain!=null&&base.gain<0?' style="color:#b3261e"':'')+'>'+(base.gain==null?'예상 시세를 넣어 주세요':sg(base.gain))+'</b><small>완공 후 시세 − 총투자금 − '+yrs+'년 동안의 이자·기회비용</small></div>';
+-  if(after){h+='<p class="vhead">들어가는 돈 vs 완공 후 시세</p>'+cmpBars([{label:'들어가는 돈 (이자 포함)',val:wm(price+Math.max(share,0)+tax+base.int),parts:[[price,'s1'],[Math.max(share,0),'s2'],[tax+base.int,'s3']]},{label:'완공 후 시세',val:wm(after),cls:base.gain<0?'neg':'pos',parts:[[after,'s4']]}])+'<div class="mleg"><span><i class="l1"></i>매수가</span><span><i class="l3"></i>분담금</span><span><i class="l4"></i>세금·이자</span><span><i class="l5"></i>시세</span></div>'}
+-  h+='<ul class="mlist">'+row('권리가액 (감정평가액 × 비례율)',wm(right))+row('프리미엄 (매수가 − 권리가액)',(prem<0?'−':'')+wm(Math.abs(prem)))+row(share>=0?'추가 분담금 (분양가 − 권리가액)':'돌려받는 돈 (권리가액 − 분양가)',wm(Math.abs(share)))+row('취득세 (보유 '+(u.houses||0)+'채 기준)',wm(tax))+row('<b>총투자금</b>',wm(price+share+tax),'tot')+row('지금 필요한 돈 (매수가 + 취득세)',wm(price+tax))+row('입주 때 필요한 돈 (분담금)',share>0?wm(share):'없음')+row('이자·기회비용 ('+rate+'% × '+yrs+'년)',wm(base.int))+'</ul>';
+-  if(after)h+='<h4 class="mh">이런 일이 생기면</h4><div class="scn">'+[['기본',base],['2년 늦어지면',late],['분담금 +분양가 10%',up],['둘 다',both]].map(s=>'<div class="'+(s[1].gain<0?'neg':'')+'"><span>'+s[0]+'</span><b>'+sg(s[1].gain)+'</b></div>').join('')+'</div><p class="sub" style="margin:8px 0 0">공사비가 오르면 비례율이 떨어지고 분담금이 늘어요. 정비사업은 늦어지는 경우가 많아서 "2년 늦어지면"도 꼭 보세요.</p>';
+-  if(prem>0&&right>0)h+='<p class="sub" style="margin:8px 0 0">프리미엄이 권리가액의 '+Math.round(prem/right*100)+'%예요. 같은 구역 다른 매물과 비교해 보세요.</p>';
++  const need=res.missing.includes('after')?'예상 시세를 넣어 주세요':res.missing.includes('years')?'입주까지 기간을 넣어 주세요':res.missing.includes('rate')?'금리를 넣어 주세요':'';
++  let h='<div class="mrange"><span>기대 차익 (기본 시나리오 · '+esc(res.gainLabel)+')</span><b'+(g&&g.value<0?' style="color:#b3261e"':'')+'>'+(g?sg(g.value):need)+'</b><small>'+(g?'완공 후 시세 − 총투자금 − '+g.years+'년 동안의 이자·기회비용':'권리가액·분담금은 아래에서 먼저 볼 수 있어요')+'</small></div>';
++  if(g){h+='<p class="vhead">들어가는 돈 vs 완공 후 시세</p>'+cmpBars([{label:'들어가는 돈 (이자 포함)',val:wm(c.cashNow+Math.max(c.share,0)+g.carry),parts:[[c.cashNow-c.tax,'s1'],[Math.max(c.share,0),'s2'],[c.tax+g.carry,'s3']]},{label:'완공 후 시세',val:wm(after),cls:g.value<0?'neg':'pos',parts:[[after,'s4']]}])+'<div class="mleg"><span><i class="l1"></i>매수가</span><span><i class="l3"></i>분담금</span><span><i class="l4"></i>세금·이자</span><span><i class="l5"></i>시세</span></div>'}
++  h+='<ul class="mlist">'+row('권리가액 (감정평가액 × 비례율)',wm(c.rights))+row('프리미엄 (매수가 − 권리가액)',(c.premium<0?'−':'')+wm(Math.abs(c.premium)))+row(c.share>=0?'추가 분담금 (분양가 − 권리가액)':'돌려받는 돈 (권리가액 − 분양가)',wm(Math.abs(c.share)))+row('취득세 (보유 '+(u.houses||0)+'채 기준)',wm(c.tax))+row('<b>총투자금</b>',wm(c.total),'tot')+row('지금 필요한 돈 (매수가 + 취득세)',wm(c.cashNow))+row('입주 때 필요한 돈 (분담금)',c.share>0?wm(c.share):'없음')+row('이자·기회비용',g?wm(g.carry)+' ('+g.ratePct+'% × '+g.years+'년)':'기간·금리를 넣으면 계산')+'</ul>';
++  if(g)h+='<h4 class="mh">이런 일이 생기면</h4><div class="scn">'+res.scenarios.map(s=>'<div class="'+(s.gain<0?'neg':'')+'"><span>'+esc(s.label)+'</span><b>'+sg(s.gain)+'</b></div>').join('')+'</div><p class="sub" style="margin:8px 0 0">공사비가 오르면 비례율이 떨어지고 분담금이 늘어요. 정비사업은 늦어지는 경우가 많아서 "2년 늦어지면"도 꼭 보세요.</p>';
++  if(c.premiumPctOfRights!=null)h+='<p class="sub" style="margin:8px 0 0">프리미엄이 권리가액의 '+c.premiumPctOfRights+'%예요. 같은 구역 다른 매물과 비교해 보세요.</p>';
++  h+='<h4 class="mh">계산 가정 · 빠진 비용</h4><ul class="sub" style="margin:0;padding-left:18px">'+res.assumptions.map(a=>'<li>'+esc(a.text)+'</li>').join('')+'<li>빠진 비용: '+esc(res.excluded.join(', '))+'</li>'+Object.values(res.warns).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>';
+   o.innerHTML=h}
+ function rdStage(u){const L=D.inv.links.filter(l=>!l.only||l.only===u.region);
+   return '<section class="blk" id="s-rd-stage"><h2 class="h2 disp rv">사업 단계 진단</h2><p class="sub rv">위에서 고른 단계 기준으로, 입주까지 남은 기간과 이 단계의 위험이에요.</p><div id="stout" class="card rv"></div><p class="sub rv" style="margin:6px 4px 0">'+esc(D.inv.stageNote)+'</p>'+
+   '<div class="card rv" style="margin-top:12px"><h3 style="margin:0 0 6px">우리 지역 정비사업 바로 찾기</h3>'+L.filter(l=>!/경매|등기/.test(l.name)).map(l=>'<a class="lnk" href="'+esc(l.url)+'" target="_blank" rel="noopener"><span><b>'+esc(l.name)+'</b><span>'+esc(l.what)+'</span></span>'+EXT+'</a>').join('')+'</div>'+srcHtml(['seoul-period','seoul-cleanup'])+'</section>'}
+-function rdStageRun(){const o=$('#stout');if(!o||!$('#rd-stage'))return;const cur=$('#rd-stage').value,T=$('#rd-type').value,reg=R.u.zone==='regulated',S=D.inv.stages,ci=S.findIndex(s=>s.id===cur);
+-  o.innerHTML='<ol class="stl">'+S.map((s,i)=>'<li class="'+(i<ci?'past':i===ci?'now':'')+'"><span class="sn">'+(i+1)+'</span><div><b>'+esc(s.name)+(reg&&s[T==='redev'?'rd':'rc']==='block'&&(i===0||S[i-1][T==='redev'?'rd':'rc']!=='block')?' <span class="badge b-no">여기부터 양도 제한</span>':'')+'</b>'+(i===ci?'<p>입주까지 <b>'+esc(s.left)+'</b> · '+esc(s.risk)+'</p>':'')+'</div></li>').join('')+'</ol>';
+-  const y=$('#rc-years');if(y&&!y.dataset.touched){y.value=S[ci].yl;rdCalcRun()}}
++function rdStageRun(){const o=$('#stout');if(!o||!$('#rd-stage'))return;const st=rdState(),T=$('#rd-type').value,reg=rdReg(R.u)===true,S=D.inv.stages,ci=st.index;
++  const k=T==='redev'?'rd':'rc';
++  o.innerHTML=(st.known?'<p class="sub" style="margin:0 0 8px"><b>'+esc(st.label)+'</b> · '+esc(st.note)+'</p>':'<p class="sub" style="margin:0 0 8px"><b>사업 단계 미확인</b> · '+esc(st.note)+rdActs(JGRedev.stageCheckActions(R.u.region))+'</p>')+
++  '<ol class="stl">'+S.map((s,i)=>'<li class="'+(ci<0?'':i<ci?'past':i===ci?'now':'')+'"'+(i===ci?' aria-current="step"':'')+'><span class="sn">'+(i+1)+'</span><div><b>'+esc(s.name)+(reg&&s[k]==='block'&&(i===0||S[i-1][k]!=='block')?' <span class="badge b-no">여기부터 양도 제한</span>':'')+'</b>'+(i===ci?'<p>입주까지 <b>'+esc(s.left)+'</b> (예시 가정) · '+esc(s.risk)+'</p>':'')+'</div></li>').join('')+'</ol>';
++  const hEl=$('#rc-years-hint');if(hEl){const hint=JGRedev.stageYearsHint(st);hEl.textContent=hint?hint.text+'. 기간 칸에는 직접 넣어 주세요.':'사업 단계를 모르면 입주까지 기간을 직접 넣어야 기대 차익을 계산해요.'}
++  rdCalcRun()}
+ /* 구역 지도 (시도 → 시군구 → 구역) */
+ const ZG=[{k:'early',n:'초기 (지정·추진위)',c:'#9a8d83',ids:['pre','zone','comm']},{k:'mid',n:'중기 (조합·사업시행)',c:'#d99a0b',ids:['union','plan']},{k:'late',n:'후기 (관리처분·이주)',c:'#e8512a',ids:['mgmt','move']},{k:'post',n:'착공 이후',c:'#2f9e7a',ids:['build','done']}];
+ const zgOf=id=>ZG.find(g=>g.ids.includes(id));

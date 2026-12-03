@@ -1,0 +1,9 @@
+{
+ "_test": true,
+ "_note": "테스트용 가짜 R-ONE 결과예요. 실제 통계가 아니에요. tools/reb_weekly.py fetch 출력 모양만 흉내 냄.",
+ "source_id": "rone",
+ "week": {"sale": "202647", "jeonse": "202647"},
+ "sido": {"sale": {"서울": 0.11}, "jeonse": {"서울": 0.22}},
+ "seoulGu": {"sale": {"마포": 0.33}, "jeonse": {}},
+ "missing": {"sale": [], "jeonse": []}
+}

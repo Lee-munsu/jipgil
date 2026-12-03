@@ -251,6 +251,78 @@
    "publisher": "부동산 정보 사이트",
    "title": "전세사기 신고 4대 공식 채널",
    "url": "https://www.xn--vj4b13a.com/real-estate/jeonse-fraud-report-channels/"
+  },
+  "law-lease-3": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "주택임대차보호법 제3조(대항력 등): 인도와 주민등록을 마친 다음 날부터 효력",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1018577211&chrClsCd=010202&ancYnChk="
+  },
+  "moj-0717": {
+   "tier": 1,
+   "publisher": "법무부 보도자료 (2024-07-17)",
+   "title": "주택임대차보호법 제3조의2: 대항요건+확정일자를 갖추면 우선변제권",
+   "url": "https://www.moj.go.kr/bbs/moj/182/470597/download.do"
+  },
+  "ytn-tax-0118": {
+   "tier": 2,
+   "publisher": "YTN (2023-01-18, 기획재정부 국세징수법 시행령 개정 발표)",
+   "title": "보증금 1천만원 넘는 계약 세입자는 계약일~입주일 집주인 동의 없이 미납 국세 열람",
+   "url": "https://www.ytn.co.kr/_ln/0102_202301182151434093"
+  },
+  "korea-trust": {
+   "tier": 1,
+   "publisher": "정책브리핑",
+   "title": "신탁회사의 동의 없는 임대차계약 체결 괜찮을까? (동의 없이 계약하면 매수인에게 대항 불가)",
+   "url": "https://m.korea.kr/multi/mediaNewsView.do?newsId=148939915"
+  },
+  "khan-hug126": {
+   "tier": 2,
+   "publisher": "경향신문 (2024-06-13)",
+   "title": "HUG 전세보증 가입: 주택가격 공시가격 140% × 전세가율 90% = 공시가격 126% 이내",
+   "url": "https://www.khan.co.kr/article/202406131226001"
+  },
+  "khug-jeonse": {
+   "tier": 1,
+   "publisher": "주택도시보증공사(HUG) 안심전세포털",
+   "title": "전세보증금 반환보증 가입 가능 여부 자가진단·전세사기 예방",
+   "url": "https://www.khug.or.kr/jeonse/"
+  },
+  "khug-guarantee": {
+   "tier": 1,
+   "publisher": "주택도시보증공사(HUG) 전세보증금반환보증 안내 (2026-11-29 확인, 페이지에 시행일 표시 없음)",
+   "title": "보증금+선순위 채권이 인정 주택가격의 90% 이하 등 가입 조건(선순위 한도·주택 유형·신청 시기 별도)",
+   "url": "https://khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabMenu=Y"
+  },
+  "khug-price": {
+   "tier": 1,
+   "publisher": "주택도시보증공사(HUG) 주택가격 산정 안내 (2026-11-29 확인)",
+   "title": "공시가격 기준 산정 시 인정 주택가격 = 공시가격의 140% (126%는 이 방식에서 선순위 차감 전 값)",
+   "url": "https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp?tabId=1"
+  },
+  "law-ntax-109": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "국세징수법 제109조(미납국세 등의 열람): 계약 전 임대인 동의, 계약 후 보증금 1천만원 초과는 임대차 시작일까지 동의 없이 열람, 임대인 통지",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034421709"
+  },
+  "law-ltax-6": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "지방세징수법 제6조(미납지방세 등의 열람): 지방세는 지방자치단체에서 같은 조건으로 열람",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032052521"
+  },
+  "law-ltax-dec-8": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "지방세징수법 시행령 제8조: 미납지방세 열람 신청 절차",
+   "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033783805"
+  },
+  "law-trust-31": {
+   "tier": 1,
+   "publisher": "법제처 국가법령정보센터",
+   "title": "신탁법 제31조(수탁자의 권한): 수탁자가 신탁재산을 관리·처분할 권한, 신탁행위로 제한 가능",
+   "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%8B%A0%ED%83%81%EB%B2%95/%EC%A0%9C31%EC%A1%B0"
   }
  },
  "buyerTypes": [
